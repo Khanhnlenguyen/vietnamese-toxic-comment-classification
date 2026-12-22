@@ -1,0 +1,21 @@
+# Thu thập và gán nhãn (Tuan1, Tuan2)
+google-play-scraper
+youtube-comment-downloader
+requests
+
+# Xử lý dữ liệu và biểu đồ
+pandas
+numpy
+matplotlib
+seaborn
+tqdm
+
+# Mô hình
+scikit-learn
+torch
+transformers
+accelerate
+
+# Chỉ dùng cho phiên bản 1 (Tuan3_Tien_Xu_Ly)
+underthesea
+pyvi

@@ -1,0 +1,6 @@
+{
+  "kappa_p1_vs_p2": 0.3352,
+  "kappa_llm_vs_p1": 0.576,
+  "kappa_llm_vs_p2": 0.328,
+  "n_samples": 500
+}

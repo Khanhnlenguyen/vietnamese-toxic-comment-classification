@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# Trọng số và checkpoint mô hình
+*.safetensors
+*.pt
+*.pth
+*.bin
+4_models/
+
+*.zip
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*

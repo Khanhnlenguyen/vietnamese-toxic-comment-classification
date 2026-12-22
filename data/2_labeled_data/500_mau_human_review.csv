@@ -1,0 +1,524 @@
+﻿review_id,text,label_llm,label_person1,label_person2
+1,"M nói thế là ám chỉ NTN không tôn trọng khán giả? Cho t hỏi NTN làm cái gì không tôn trọng à? Không hết mình à? Một tiết mục nó có nhiều cách xây dựng và trình bày. Có những bài hát chỉ đứng yên thôi cũng đủ chạm vào tim khán giả, có những tiết mục càng bùng cháy lại càng thích thú, có những tiết mục nó không chỉ nằm ở việc hát ntn và kèm theo đó là khả năng giàn dựng sân khấu nó sẽ góp thêm phần làm cho tiết mục đó thêm hấp dẫn hơn..... Nó sẽ tùy vào lựa chọn của mỗi nhà. Mở mồm ra nói thì suy nghĩ giùm. Kick war rẻ tiền.",hate_speech,offensive,offensive
+2,tôi tải cái này song là không coi mà vẫn hết pin,clean,clean,clean
+3,"mình đi xe khách đến bến lúc 4h sáng, mình đặt mãi gần 2 tiếng mà không đặt được xe nào, cứ bị hủy, mình biết là trời mưa các bác tài cũng ngại nhận chuyến nhưng mình cũng là khách hàng, mình đi từ xa lên buổi sáng sớm rất mệt, cũng muốn tìm một xe để nhanh chóng đi đến chỗ nghỉ ngơi, huống chi khi đặt grab lúc trời mưa mình luôn gửi thêm cho các bác một ít, thật quá thất vọng ạ!",hate_speech,offensive,clean
+4,app j đâu mà hủy 1 đơn đặt hàng quảng cáo thì một đống đang bên app khác mà cứ bị vô đây quài luon,offensive,offensive,offensive
+5,Tiếc cho anh Hiệp thật. Đã đi nghe live của ngũ cung và cháy cùng anh Hiệp luôn,clean,clean,clean
+6,Rất tốt ai muốn phát âm được tốt hơn thì nên dùng nha cho 5 sao,spam,spam,spam
+7,ko thích đi garp nữa,spam,offensive,clean
+8,dễ dàng thanh toán,clean,clean,clean
+9,đoán đúng vlll,clean,clean,clean
+10,zalo phải mở lại tìn quanh đây để ng dùng có nhìu bạn hơn với thoát ế nhiều hơn,spam,spam,spam
+11,Quá ngon ồi,clean,clean,clean
+12,quản cáo nhiều hơn hay gì à?....,offensive,offensive,offensive
+13,chứa quảng cáo quá nhiều,spam,offensive,clean
+14,rất chất lượng học nhiều sẽ thuộc nhiều từ và tiến bộ hơn,clean,clean,clean
+15,Chỗ em sống nè,hate_speech,spam,clean
+16,cứ bắt đăng nhập nhiêu,spam,offensive,clean
+17,Ứng dụng tốt nên tải về .,spam,spam,spam
+18,hay quá hay giúp hiểu biết về những từ khó,clean,clean,clean
+19,đợi cả tuần hủy đơn không 1 lý do. gọi điện hỗ trợ thì bảo tra thông tin 5 phút không thấy đâu,hate_speech,offensive,clean
+20,"mồi mồi đăng ký grab unlimited 1 năm xong xoá hết voucher ngon, chịu kiểu kinh doanh này đấy =))))",spam,offensive,offensive
+21,Hãy wáaaaa học siêu hiệu quả và dễ hiểu nữa,spam,spam,spam
+22,cảm ơn vì ad đã rep,spam,spam,spam
+23,"trông đạo đức giả cực kỳ ấy trừ nàng mơ ra , 2 bố con đều trông đạo đức giả và có cảm nghĩ là khá thâm độc",hate_speech,offensive,offensive
+24,Toàn cho mấy người trẻ đi xem show thì thật ko công bằng cho những người lớn tuổi. Hát hay mà ko phải fan thì cũng thấp bình chọn hơn thui,hate_speech,offensive,clean
+25,Tôi iu chính tả kủa pạn :),clean,clean,clean
+26,Ứng dụng tuyệt cú mèo,spam,spam,spam
+27,Zalo dùng ok hơn FB trải nghiệm tốt hơn các mạng xã hội khác tôi tin dùng mạng Zalo,spam,spam,spam
+28,càng ngày thấy kiểm duyệt tk như qq zậy. Lỗi thì nhiều,offensive,offensive,offensive
+29,đang buồn k biết nói với ai có app này nói chuyện cùng rất chi là vui luôn 🥰😄,clean,clean,clean
+30,thường xuyên mua phải hàng giả hàng nhái kém chất lượng,hate_speech,offensive,clean
+31,"tôi đã mua gói pro vĩnh viễn nhưng dạo này app quá chán, lag k thể lmj đc trong khi mạng của t vẫn bthg, vẫn lướt mạng chơi game đc nhưng k học được",spam,offensive,clean
+32,Học hơn tiếng ko đủ 20 phút,hate_speech,offensive,clean
+33,Lấm quảng cáo,spam,spam,spam
+34,ny giới thiệu tuyệt doi,offensive,offensive,clean
+35,tốt cũng êm,clean,clean,clean
+36,loại cty rác,hate_speech,hate_speech,offensive
+37,sao không mua được 4g vậy,spam,spam,clean
+38,hay lắm mn ôi dễ hỉu cực,clean,clean,clean
+39,"Đồ ăn đặt ck trước, ship gọi k được cũng k thèm nhắn, cứ v mà đi đơn khác. Làm ăn quá tệ",offensive,offensive,offensive
+40,"Chắc bạn hoàn cảnh khó khăn,thôi không sao đâu bạn,bạn có gắng lên",clean,clean,clean
+41,"Ứng dụng khá hay nhé,muốn học nhiều hơn thì m.n đki phí nhé Cho những ai chưa biết là muốn học nhiều hơn thì m.n lên google gõ memrise tiếng...(mình muốn học) rồi tìm kiếm sẽ thấy rất nhiều khoá học khác nhau do người khác tạo ra nhé",spam,spam,spam
+42,nó có thể giúp tui học kiên trì hơn,clean,clean,clean
+43,Combank đi a,spam,spam,spam
+44,"nuốt tiền của khách,báo cáo thì không xử lí",offensive,offensive,offensive
+45,"Cố lên bro 
+Chúc b thành công",clean,clean,clean
+46,@HânPhanGia-n2f đêm đang buồn ngủ vch mà mở yt dính ngay quả clip này tỉnh ngủ luôn,clean,clean,clean
+47,"Rất rất ngưỡng mộ đạo diễn. Mỗi anh trai chỉ có khoảng 5-7s lên hình thôi, đúng là phải cực kỳ tài năng để sáng tạo, dựng và chắt lọc những khung hình đắt giá nhất để thể hiện từng người. Thật sự quá tài giỏi ❤ Vừa cảm nhạc vừa cảm hình ảnh vừa hiểu được cá tính mỗi người.",clean,clean,clean
+48,"Mình đã học tiếng Anh trên app này từ con số 0 , bây giờ mình đã học đc khá nhiều,mặc dù thời gian mình dành cho việc học rất ít. Cảm ơn tất cả các thầy cô.",clean,clean,clean
+49,Ngon lắm tải về là aotu có nhiều đồ trong nha,spam,spam,spam
+50,"Lỗi, ko đăng nhập đc",clean,offensive,clean
+51,"Khoa Đập Chai Khoai To Sáu Múi 
+Ồ!!!
+HAY HAY...😆😆",clean,clean,clean
+52,Mk là 2 người đc ko QH và Dương do ic,offensive,offensive,offensive
+53,Bài If hát v mà còn nói k đc vocal cho lắm thì cũng chịu mấy fan TH 🤧,offensive,offensive,offensive
+54,tạo tài khoản khác kh dc à???? cho 1sao kh nói nhiều!!!!,spam,offensive,offensive
+55,Ê t y chang,offensive,offensive,spam
+56,nghe hay thật luôn,clean,clean,clean
+57,thằng kiên vẫn đang gaugau kìa,offensive,offensive,offensive
+58,Rất hữu ích cho người học tiếng anh.,clean,clean,clean
+59,May có phụ kiện che mặt k thì a ăn đủ miệng cát 😂😂😂,offensive,offensive,clean
+60,chất lượng sản phẩm tốt,clean,clean,clean
+61,Mong app có thêm tiếng Trung ạ 😍,spam,spam,clean
+62,cho nó 1 sao thôi ép chạy giảm giá cước toàn bên tài xế bị giảm còn nó thì vẫn giữ yên số tiền chia lợi nhuận giờ 48% rồi cho nó rút khỏi VN mẹ đi ae qua xanh sm chạy,hate_speech,hate_speech,offensive
+63,quá kém .dang ký tk quá lâu,hate_speech,offensive,clean
+64,Đang cày đây,spam,spam,spam
+65,Ứng dụng này rất tốt giúp người dùng biết tiếng Anh và các ngôn ngữ khác,clean,clean,clean
+66,Rất vui vì mình khắp dược ban,clean,clean,clean
+67,vẫn k gửi mã,spam,spam,clean
+68,"bảo mật kém, tài khoản bị hack làm mọi cách cũng không khôi phục được",clean,offensive,clean
+69,Học không được,offensive,offensive,clean
+70,YouTube là ứng dụng để giải trí mà chứa quá nhiều quảng cáo quá tệ hại,spam,offensive,clean
+71,tôi thấy shopee làm ăn rất kì lạ rõ ràng shopee để giá 0 đồng có con số bên cạnh gạch đi rồi sao vẫn tính tiền là sao mất uy tính cực,hate_speech,offensive,clean
+72,tui lạy mấy ông nào cập nhật bản mới này luôn. không vào tivi được,hate_speech,offensive,offensive
+73,"Thái độ giải quyết sự cố cực tệ, khuyên mọi người chuyển qua ứng dụng của việt nam.",hate_speech,offensive,clean
+74,"Tôi rất thích học trên Duolingo nhưng nó hơi hơi lag và có lỗi khá phức tạp như bị kick khỏi bài học và tôi khi được vào Dimond Tournament thì nó bị lỗi đến ngày thứ Tư thì hết. Tôi thấy Dimond Tournament khá ít người nên mong cho thêm người vào đó. Tôi cũng rất thích khoá Chess và khi check mate con vua nổ luôn nên rất hay. Tôi cũng đang làm ""rarest Duolingo account"" ở đây. Nhưng nó ko dạy ngữ pháp nên chưa cho 5 sao được.",hate_speech,offensive,clean
+75,"Shopee từ năm 2026 cảm giác giao hàng chậm cực luôn mk ở HP đặt đơn HN 5 ngày mới giao. Nhiều shop tự ý hủy đơn của khách? Không có một lý do hay lời giải thích hợp lý nào cả, bán không được thì dẹp tiệm đi",hate_speech,offensive,offensive
+76,tôi vào Facebook cứ bị thoát ra hoài dạo này tôi thấy Facebook càng tệ tôi ko thể chấp nhận được,hate_speech,offensive,clean
+77,lỗi k thanh toán được là qq gi?,hate_speech,offensive,offensive
+78,"Rất thân thiện, trực quan, dễ dùng",clean,clean,clean
+79,"📢Gia Đình Haha tập 11 đã có trên Yeah1 Show rồi cả nhà iu ơi
+❤Một like, một share, một subscribe của bạn là động lực cực lớn cho tụi mình đó <3 
+=> Cả nhà nhớ nhấn nút thông báo 🔔để không bỏ lỡ Tập 11 đong đầy cảm xúc này nhé 
+⏰ Hẹn gặp bạn lúc [20h30 - 23.08.2025] để cùng xem tập mới nè
+▶ https://youtu.be/2Mv3GJygGPw",spam,spam,spam
+80,rất lỏ đặt hàng áp mã 13% cx khoá acc,spam,offensive,clean
+81,kh liên quan nhma chị xinh vãi chị ơi oh goddd,offensive,offensive,offensive
+82,Duolingo rất hay và rất hay nhắc nhở về việc học .,clean,clean,clean
+83,Đang học bắt trả phí làm t bỏ ngang luôn,spam,offensive,clean
+84,Rấc hayy ạ,offensive,spam,clean
+85,thằng oscar sĩ vãi dolingo ngu như bò ấy hơi tí là bực mình cho người khác bị rớt hạng ý,hate_speech,hate_speech,offensive
+86,Tui cung v....nhà thiếu nhi vui thiệt,clean,clean,clean
+87,ứng dụng dở tệ Tốn tiền như cái gì vậy đó,offensive,offensive,offensive
+88,Vì quang hùng mà đến với chương trình mà tiếc là ảnh ko có thi,spam,spam,clean
+89,Ở miền bắc chảy vậy còn đỡ.,hate_speech,offensive,clean
+90,NTN chết rồi mà,hate_speech,hate_speech,offensive
+91,fb làm ăn kiểu gì để đối mk thì sà quần,spam,offensive,offensive
+92,lúc nick mới tạo có voucher giảm này kia kêu đăng nhập sđt đăng nhập xong thì voucher ko dùng đc,spam,offensive,clean
+93,lễ phép đâu trước đổ oan người làm ăn trộm nhẫn :face-orange-raised-eyebrow:,hate_speech,hate_speech,offensive
+94,grab theo dõi điện thoại của người dùng,hate_speech,hate_speech,clean
+95,Coi cái QC concert ứa gan thiệt chứ :'(((,spam,spam,clean
+96,Rất tệ . Học không được. Ngu gì mà ngu. Video xoay vòng vòng quài trong khi đó nhà có mạng . Điên,hate_speech,hate_speech,offensive
+97,"Memrise học rất tốt. Sau khi học xong phát âm kĩ lưỡng, mình được học kĩ năng nghe, rồi viết. Mình rất thích chế độ ôn tập siêu tốc, giúp mình phản xạ nhanh và ghi nhớ được lâu. Nhờ có Memrise mà tiếng Hàn của mình cũng ổn rồi, cần học kết hợp giáo trình là oke ngay. 감사합니다 맴라이스. P/s: Nhỡ đâu mình có vt sai hai từ trên thì bỏ qua nha",clean,clean,clean
+98,"Dễ học, nhưng học phí cao...",clean,clean,clean
+99,"+1 
+Cố lên bro",spam,spam,spam
+100,Rất tốt nên thử nho,clean,spam,clean
+101,t sẽ đẩy view cho Phai và Rơi nhà Tinh Hoa. Gai mẹ tung video đi,offensive,offensive,clean
+102,"Nấu cơm mở nghe, ăn cơm nghe, đi tắm nghe, full time nghe",spam,spam,clean
+103,tạo tài khoản mà hoài ko gửi mã otp cho ngta nhắn tin xong mất 5k cũng ko thấy gì luôn,clean,offensive,clean
+104,Các cụ có câu=) các cậu có......=))))),hate_speech,spam,offensive
+105,Bản đồ ko hiển thị rõ 2 Quần đảo Trường Sa và Hoàng Sa của Việt Nam.,hate_speech,offensive,clean
+106,học ổn hơn Duo nhiều,clean,clean,clean
+107,Không cho vô học :),hate_speech,offensive,clean
+108,"wtf , ảnh bụm mía của Lộc ở đâu v :)",offensive,offensive,offensive
+109,lỗi đánh giá 1sao nhé,hate_speech,offensive,clean
+110,"Mình hơi thất vọng khi mới xài thử app. App dạy mình nói như một con bot. Mặc dù có làm bài test rồi nhưng app generate lesson cơ bản quá, làm từ đầu thấy hơi sốt ruột. Trải nghiệm app rườm rà.",offensive,offensive,clean
+111,Chả có cái feedback nào về app có tâm hết,offensive,offensive,clean
+112,cần cái là có cái đấy rất hưu ích,spam,spam,spam
+113,Chả hiểu khán giả chọn kiểu gì chứ ạ ấy hát từ đầu ct đến cuối k ai có thể vượt qua dk ạ ấy về giọng hát siêu đỉnh,hate_speech,offensive,clean
+114,Quá hay quá sáng tạo ap này xứng đáng top 1 😘😘,clean,spam,clean
+115,Ko học theo lớp học trên lớp,spam,spam,clean
+116,Tôi ghét mẹ tôi lúc nào mẹ tôi cũng quan tâm em tôi thiên vị em,hate_speech,offensive,offensive
+117,cập nhật xong deo vao dc vcl,offensive,offensive,offensive
+118,Đủ ₫ấy bn.. Tại chuối nó... Chuyển tua video cho qua khúc nhanh.. Để video ngắn gọn hơn ₫ấy,offensive,offensive,offensive
+119,ứng dụng vui và tuyệt vời,clean,clean,clean
+120,youtube là một nơi rất thú vị có thể xem video tải video mà bạn muốn xem về cũng được hoặc có thể sáng tạo nội dung của mình và đăng lên youtube cũng đc .,clean,clean,clean
+121,ko trã mã otp,offensive,offensive,clean
+122,fb kì cục vậy t Kh làm gì cũng bị cấm,offensive,offensive,offensive
+123,"Nền tảng kém chất lượng lại còn áp đặt, thao túng dữ liệu người dùng. Ép người dùng tốn 5k để tạo tk và lại còn mất thêm tiền cho tk cấp lại mật khẩu. Đúng là trơ trẽn vô độ. Tẩy chay Zalo dùng nền tảng khác thôi.",hate_speech,hate_speech,offensive
+124,cx đc mà,offensive,offensive,clean
+125,"tìm tài xế nguyên 1 tiếng nhưng ko cho hủy, bị điên à, làm đc thì làm ko làm được đánh sập app đi, cải tiến như gì ý, khách đói mốc người ra đợi ko đc",offensive,offensive,offensive
+126,Ntn mà chết làm gì có video này,offensive,offensive,offensive
+127,2024 còn ai xem ko😅,spam,spam,spam
+128,dạy hay nhất là cv,offensive,spam,clean
+129,Nhìu tym phết nhỉ,offensive,spam,clean
+130,"Tôi cũng thấy bất công cho HH. Tới đoạn phỏng vấn thì cảm động quá 😢 tội ổng, trong tiết mục đó, theo cá nhân tôi thì HH cháy nhất",hate_speech,offensive,clean
+131,Bài học có từ cơ bản đến bài giao tiếp hàng ngày .Rất hữu ích,clean,clean,clean
+132,"K hay viết bình luận, mà    thật sự chú Đỗ Hoàng Hiệp có 1 giọng hát rất hay và năng lượng bùng nổ, rất là nỗ lực và nhiệt huyết. Đặc biệt là tình cảm của chú cho con trai mình r đáng trân trọng. Mong rằng chú sẽ nhận được kết quả xứng đáng k chỉ trong chương trình mà sau này nữa!",clean,clean,clean
+133,Cũng tốt... còn một sao để trải nghiệm,spam,spam,clean
+134,Quá thất vọng với grap.Đối xử với tài xế không công bằng chút nào.Từ giờ sẽ không bao giờ đi hãng này nữa,hate_speech,offensive,clean
+135,"không làm gì mà tự dưng cái cảnh báo xong đình chỉ nick luôn, bảo t vi phạm cộng đồng mà t làm méo gì đâu, 2 lần rồi đều mất acc 1 cách oan uổn luôn. Ngồi không cũng dính đạn nữa, ĐỀ NGHỊ MỞ ACC RA CHO TÔI!!!!!! NGƯÒI KHÔNG LÀM GÌ SAI MÀ TỰ DƯNG DÍNH ĐẠN",offensive,offensive,offensive
+136,Cố lên nào,clean,clean,clean
+137,"đánh giá sản phẩm, quay video là quá phức tạp, mà có 600xu là ko hợp lý. cần thay đổi....",offensive,offensive,clean
+138,Rất hay Mọi người hãy học,clean,spam,clean
+139,rất tốt gia sư dễ tính,clean,clean,clean
+140,"Ứng dụng nên phân 2 book grab oto xăng và điện cho khách chọn, cứ đinh ninh book grab sẽ đi xe xăng xong khi thấy xe điện hồn vía lên mây, nên chia ra để ng mạnh dạn ngt dám mạo hiểm thì họ book điện, yếu tim như tui chọn đc xe xăng mà gọi. hài chỉ cho đặt xe điện k cho đặt xe xăng vậy thì app này vô dụng rồi gỡ là hợp lý, xe điện ngt muốn đặt xanh sm rồi ai điên đặt grab ứng dụng tồi",hate_speech,offensive,clean
+141,cứ bị bản quyền âm thanh,clean,clean,clean
+142,Me minh ngay nao cung  la minh mot ngay khong la minh la tuc lam  luc nao me cung chi  thuong mot minh em thoi cha quan tâm toi tôi    tôi ghet me😣😣😣😣😣😣😣😣😣,offensive,offensive,offensive
+143,ứng dụng rất hay nha mn .,spam,spam,spam
+144,"ok tốt, rất thích",clean,clean,clean
+145,"tệ , giao hàng thì lâu , nhân viên hỗ trợ thì tệ , không có ưu điểm nào .",hate_speech,offensive,clean
+146,"Các ad ơi, cái app lúc trước quá ok.. dạo này hút máu quá.. théc cái ảnh tải lên làm avatar mà chất lượng bị mờ hẳng đi luôn tệ hơn cả fb nữa.... app Việt mà sao tệ quá, cải thiện đi ạ",hate_speech,offensive,clean
+147,"Ê đúng luôn, lướt fb tự nhiên thấy mặt bà yo bae hiện lên quài, tui kiểu 🤨🤨 xong cũng ko quan tâm. Cái giờ vô ytb vid của bả hiện lên đầu trang luôn, tò mò bấm coi 😂😂😂",clean,clean,clean
+148,Chán quá học tiếng anh mà lại bị giới hạn chức năng mất hứng học luôn mong nhà phát triển hủy giới hạn :(,offensive,offensive,clean
+149,"Giờ đăng nhập zalo có được nữa đâu ,chẳng hiểu dữ liệu ra sao mà gỡ gần hết ứng dụng cần thiết rồi vẫn không đăng nhập, đăng ký za lo được . Giờ cài đặt ứng dụng nào đó như messenger cũng không xoá được là sao ???",hate_speech,offensive,clean
+150,trừ tiền bạn t t ko thích t đánh giá 1 sao,spam,offensive,clean
+151,Đây là chỗ cmt ý kiến về video của ae chứ ko phải chỗ để cho tụi bây vào cãi nhau ok,clean,clean,clean
+152,Giao hàng lâu,clean,clean,clean
+153,Em nè =)),clean,clean,clean
+154,"Góc máy bài ""Rơi"" của chú Thư đỉnk quá trời quá đấc luôn á 🥹🥹🥹",clean,clean,clean
+155,37 mại đỉnh ❤😊,spam,spam,spam
+156,Mất tài khoản vì việc mà mình không hề làm,hate_speech,offensive,clean
+157,"Thích, dễ dùng",clean,clean,clean
+158,mạng full cột mà del load dc bài viết cứ xoay mãi d hiểu kiểu j,offensive,offensive,offensive
+159,đợi săn mã mấy ngày liền thì đến lúc săn được thì thanh toán bị lỗi bùm công sức săn như không :) hay lắm,spam,offensive,clean
+160,Rất Ok vừa hc đc nhiều tiếng dễ học,clean,clean,clean
+161,Ứng dụng tuyệt vời để học các ngôn ngữ.,clean,clean,clean
+162,"vid hay điên
++1 fan
+W yo bae",hate_speech,spam,clean
+163,Không có mở được yêu cầu mơ cho tôi ưng dụng YouTube ngay.,spam,spam,spam
+164,App dùng chán lắm nên lưu ý khi tải nha,clean,clean,clean
+165,nó giúp tôi học càng giỏi vi nhờ em nó,spam,spam,spam
+166,nó ko cho toii xem Youtube,spam,offensive,clean
+167,"Ồ, giống tui",clean,clean,clean
+168,"học khá hiệu quả nếu bt cách vận dụng ạ, k tệ như mng nghĩ đâu nên cứ thử học nhé",clean,clean,clean
+169,Hai căn Masteri view hồ của chị TT khả năng là Masteri West Height ở Smart City:)))),spam,spam,spam
+170,Sau concert và CK2 khóc lụt nhà thì bây giờ t bắt đầu xem lại Tập 1 🥲T bị luỵ chương trình quá rồi,clean,clean,clean
+171,sử dụng Zalopay đã giúp mình có 1 trải nghiệm tuyệt vời,clean,clean,clean
+172,giờ ta mua tik tok ko à ko ai mua shopee nữa zay mà vô mua đồ cái để lỗi này lỗi kia ko mua đc ối giời ơi 🙄,offensive,offensive,clean
+173,24 giờ ở,spam,spam,spam
+174,Cố lên nha bạn,clean,clean,clean
+175,Rất tuyệt vời 👍,clean,clean,clean
+176,Kieu Chinh ban dung noi trên đây me ban nghe ko được đâu ban nên ns ngoai doi nha,offensive,offensive,offensive
+177,"RẤT HAY BỊ LỖI, wifi thì đầy đủ mà tới khi vô app học thì lag, k load được bài, mà lúc thoát ra vô lại thì vẫn trừ energy mặc dù CHƯA HỌC XONG BÀI??? rồi lúc coi qc lấy energy lại ăn chặn của ngt mấy lần, coi mà kh thêm được tí energy nào🤡 app làm ăn hề vl",hate_speech,hate_speech,offensive
+178,tôi tạo ních nhưng cứ báo lỗi tôi kg mua đc tôi thấy thất vọng về shopee quá tôi tin tưởng thì tôi mới tải về dùng mà tôi thấy sự thấy rất là khó chịu mong sớm đc mua hàng nếu đc mua hàng tôi sẽ chỉnh sửa đánh giá,offensive,offensive,clean
+179,shipper lộn địa chỉ đúng hết tất cả địa chỉ mà nó giao cho người khác nó nói đã hoàn thành,offensive,offensive,clean
+180,Ráng chờ nó còn 1* là đẹp,hate_speech,offensive,offensive
+181,App bổ ích cho bạn nào cần luyện ielts nhé,spam,spam,spam
+182,cứ lỗi máy chủ,offensive,offensive,clean
+183,"good , nhiều mã giảm giá",spam,spam,spam
+184,"Nghe mà t muốn bay về nước luôn á....😢 xa nhà mấy năm nay r mà cứ cho nghe mấy bài nt muốn khóc ghê,nhưng mà yêu chú TL nhất❤",hate_speech,clean,clean
+185,tôi cần cập nhật,spam,spam,clean
+186,youtube nay lỗi nhiều quá xóa đi cài lại cũng vậy,offensive,offensive,clean
+187,Cat Tuong Nguyen xin chia buồn vs bạn,hate_speech,clean,clean
+188,rất thích và rất vui,clean,clean,clean
+189,app rất ổn nhưng rất hay lỗi điển hình như khi học xong lỗi k hiển thị đc hay những bài nghe đến lúc chọn đáp án vẫn k hiện rất hay lỗi và phải ao ra làm lại từ đầu. Rất kchịu,offensive,offensive,clean
+190,hc dễ thiệt,offensive,clean,clean
+191,tạo tài khoản mà lấy phí 5k thì dẹp,spam,offensive,clean
+192,Sao cứ phải mua gói,spam,offensive,clean
+193,duolingo dí chuỗi tui hơn dí nợ nữa á mà duolingo dí bằng cách để mấy cái hình dthw lắm 🥰,spam,spam,spam
+194,Quá cảm động và rất thương bé cá 😢😢😢,hate_speech,clean,clean
+195,Thành công báo ae tụi tui với,clean,clean,clean
+196,"ai chăm là thấy ham nha có nhắc mình học bài nè tạo động lực bằng chuỗi , hỏi mình thích học j nè , lập mục tiêu , học mà thấy mê li luôn",offensive,spam,clean
+197,app như lol chờ cái mã xác nhận lâu vcl ko thấy,offensive,offensive,offensive
+198,Khá hay nhưng hơi ít tim cho 1 ngày,clean,clean,clean
+199,Mình ko thích cường 7 tý nào luôn mọi người à,offensive,offensive,clean
+200,Facebook quá lỗi khóa tài khoản một cách vô lý. mở khóa thì bị lỗi không thật hiện được. Đăng ký mới dùng chưa tới 2 ngày. thì báo tài khoản Facebook của bạn bị hạn chế khả năng quảng cáo. tôi mới đăng ký chưa làm gì thì nó báo thế. tôi nghĩ mọi người nên rời Facebook đi qua nền tản khác đi. Facebook giờ không dùng con người để sửa lỗi mà dùng ai. để sửa chữa.ia là thứ rác không nên lạm dụng.,hate_speech,hate_speech,offensive
+201,thật tuyêt vời,spam,spam,spam
+202,Tốt hơn nếu app có phần học luyện âm,clean,clean,clean
+203,ko miễn phí học,offensive,offensive,clean
+204,"1 cái mã OTP thu phí 5k, thu phí cắt cổ",offensive,offensive,offensive
+205,"ép người quá đáng mới chỉ vào đăng nhập xong học thì học đúng 1 bài là nó không cho học nữa,app này dành cho những người có tiền để học còn không thì không học được đâu:))",offensive,offensive,clean
+206,xem được nhiều nội dung hay nhưng tui bị mã lỗi 400 ko bt bị j,offensive,offensive,clean
+207,như l tự hủy hàng mất cả voucher,offensive,offensive,offensive
+208,kết quả bình chọn cho Hoàng Hiệp thật sự không xứng đáng :(,clean,clean,clean
+209,k đặt được hàng là s nữa tr đổi bao nhiêu địa chỉ r cx k đc là s dạo này shopee lm ăn chán thế,spam,offensive,clean
+210,"Làm ăn láo nháo lắm, từ shop bán hàng, đến nhân viên shopee và nhân viên vận chuyển. ứng dụng lỗi lên lỗi xuống mà suốt ngày bắt người chơi đấu đá với nhau, tró thật...... Lại đổi giao diện, lag lòi luôn. Đ.é.o giúp ích gì cho người dùng thì bớt ngốn tài nguyên điện thoại lại.",hate_speech,hate_speech,offensive
+211,"Mấy Youtuber Kia Làm 24H vài phút hết Video Mà Mặt còn Tươi Lắm
+Còn Anh Nam Làm Dài, Mặt Mệt Mỏi khi về
+-> Thật :)))",hate_speech,offensive,clean
+212,"Rất tuyệt vời nha mn,nó giúp mk nhớ đi nhớ lại những gì mk đã học.Mặc dù mới học nhưng nhưng mình thấy rất okie.",clean,clean,clean
+213,"Vì người mẹ này quá vất vả thôi mà,bà ấy lo lắng cho con nên mới nổi cáu với cô ấy!",hate_speech,clean,clean
+214,"ở chỗ ""dành cho người nói tiếng Việt"" không có ngôn ngữ Hàn Quốc luôn ấy",hate_speech,offensive,clean
+215,"Tự động gia hạn, tự động trừ tiền của khách hàng, bọn lừa đảo.",hate_speech,hate_speech,offensive
+216,Khá hữu ích,hate_speech,clean,clean
+217,rất mong luôn luôn được tiếp xúc you tube,spam,spam,spam
+218,HH đúng kiểu gánh team luôn mà điểm thấp quá,offensive,offensive,clean
+219,Nhìn a Nam nhìn lại mấy youtuber khác nói thử thách 24h nhưng số thật khi quay chắc tầm 5-10h là cùng và ghi tiêu đề là thử thách 24h... Tôi cảm Thấy a Nam xứng đáng số 1 youtuber VN!,hate_speech,offensive,clean
+220,Đọc lại đúng r mà vẫn ko chịu đánh giá đúng,offensive,offensive,clean
+221,"Mình thấy app này học đc , hướng dẫn mình đọc đúng hay đọc sai. Các bạn nên thử app này nhé !!!",spam,spam,spam
+222,cướp tiền.sao cướp tiền này k bị cấm??,hate_speech,hate_speech,offensive
+223,dolingo rất tốt và học rất dễ,clean,clean,clean
+224,"sao mà dùng từ chiêu trò nhỉ, tinh thần cùng nhau như vậy mà ta",offensive,offensive,clean
+225,"Quá tệ, đã bật đầy đủ thông báo, cho phép nhắn tin và nhận cuộc gọi từ người lạ nhưng 5 lần 7 lượt đều không thông báo cuộc gọi đến. Đợi tới khi ngưng chuông mới thấy có cuộc gọi nhỡ",offensive,offensive,clean
+226,"cái app rất là tệ, tự nhiên dính cái tài khoản teen trong khi già đầu vkl rồi, vào cài đặt thì đen thui, chả thấy cái vẹo gì để cài đặt",hate_speech,hate_speech,offensive
+227,chán quá shipper cứ tự ý hủy đơn,offensive,offensive,clean
+228,Suốt ngày quảng cáo,spam,spam,spam
+229,"Nghe giọng ông Tee  vang đã ghê , giọng của Suboi đúng chất rap rất đời của su. Karik , Thai VG  , Bray , big daddy & MC tài hoa Tran thành làm nên Thương hiệu Rap Việt vô cùng hấp dẫn đáng được yêu mến",hate_speech,clean,clean
+230,Hơn 4tr view r :)) chỉ nhận đc voucher của Nala boutique retreat chưa dạ,clean,clean,clean
+231,Ứng dụng học tiếng anh này rất hay và vui ! :)))😆😆😆💪❤,clean,clean,clean
+232,tôi đã học đc hai ngày từ ngày hôm qua đến ngày hôm nay tôi đã cảm thấy dễ dàng hơn hôm qua tôi yêu Duolingo 💗💗,clean,clean,clean
+233,Trả phí sạc lâu 2sao ♪～(´ε｀ ),spam,spam,clean
+234,lỗi quá nhiều,clean,clean,clean
+235,giúp cải thiện các tiếng nhưng mik ko thik cái năng lượng mỗi khi học một bài học,hate_speech,offensive,clean
+236,"Sau khi update quá tệ, tôi đã chuyển qua dùng quizlet, tháng 2 các bạn thay đổi, bị nhiều phản đối, các bạn quay lại phiên bản cũ, giờ các bạn lại đòi cuối tháng 3 thay đổi, các bạn hình như không biết tôn trọng khách hàng, chính thức xóa ứng dụng",hate_speech,offensive,clean
+237,Ứng dụng này rất hay và rất hiệu quả nên tôi đánh giá năm sao ứng dụng có thể giúp bạn nhỏ học tiếng anh một cách dễ dàng,hate_speech,spam,clean
+238,"​ @duyhoa-go3bz Văn hoá dân tộc không chỉ riêng là 1 thể loại đó, nên đừng gán ghép vào tình yêu nước. Ố dề thì nói ố dề thôi...",offensive,offensive,clean
+239,mình lỡ thành toán trước cái voucher đc giảm giá 10% của dookki.Trong khi mình ch đến nhà hàng và mình liên hệ nhà hàng thì nói mình liên hệ grap hoàn tiền mình bấm hoàn tiền rồi mà grap kiu mình liên hệ nhà hàng .là sao nữa vậy cũng gần 1 tháng r đó mà hoài ko đc mất toi 200 mấy,offensive,offensive,clean
+240,muốn xóa bớt video đã xem mà vào không xóa được trợ giúp thì chỉ vào mục đó mà có xóa được đâu . video toàn hiện cái gì đâu không nhấn không quan tâm để khỏi hiện lên mà còn hiện nhiều hơn.,offensive,offensive,clean
+241,quảng cáo nhức cả đầu,spam,spam,spam
+242,Phan Đinh Tùng chứ k phải Phan Đình Tùng,offensive,offensive,clean
+243,ad ơi em tải ứng dụng Zalo về dùng tự nhiên bóng chat Zalo em ko hiện trên điện thoại nữa vậy ạ mong ad lập trình bóng chát hiện trên điện thoại em với ạ mong rằng Zalo em sử dụng hoàn tất ạ,spam,spam,clean
+244,quá hữu ích,clean,clean,clean
+245,Bạn ơi cho tớ xin link mua áo đc k,spam,spam,spam
+246,Cố lên bro,clean,clean,clean
+247,ứng dụng học rất tốt và nhà phát hành vô cùng uy tín và chu đáo,clean,spam,clean
+248,có tôi ở đây,clean,clean,clean
+249,thật tuyệt vời khi tôi được biết đến tên Elsa speak nó giúp tôi được bằng khen,hate_speech,clean,clean
+250,"Thề, Oscar gà vãi lol. Nó chơi với t, xg t sắp chiếu hết r thì nó lại đầu hàng. GÀ GÀ GÀ GÀ EZ EZ EZ EZ EZ",offensive,offensive,offensive
+251,có nhiều ưu đãi lắm tạo nhiều tài khoản thì đc nhiều voucher :)))),spam,spam,spam
+252,Giờ chỉ lặn đi đâu r =))))),hate_speech,offensive,clean
+253,số điện thoại đăng dùng giờ đăng nhập vào báo số điện thoại chưa đăng ký,spam,spam,clean
+254,"điều phối tài xế quá lâu, đặt đơn hơn 20 phút vẫn chưa có tài xế",offensive,offensive,clean
+255,"Tôi cho rằng dịch vụ của Shopee là khoa học và an toàn cho các bên. Hàng hóa cũng ngày càng đa dạng. Hệ thống dễ sử dụng, cách tìm hàng hóa và nhà cung cấp cũng tiện dụng và khoa học. Tuy nhiên, đến thời gian hiện tại (2026) thì chất lượng giao hàng bắt đầu cẩu thả, dịch vụ support cho việc trả hàng hoàn tiền cũng không chu đáo.",hate_speech,offensive,clean
+256,quá nhiều lỗi đăng nhập,spam,spam,clean
+257,tạo tài khoản còn mất 5k gửi mã thì lâu,offensive,offensive,clean
+258,"Đúng xứng là ctr chiếu đài truyền hình quốc gia, từ âm thay đến hình ảnh nét đỉnh cao. Chiếu trên đài quốc gia cũng là niềm tự hào của mỗi anh tài, thể hiện tài năng không bị lồng ghép, bị chèn art hay mất hình",spam,spam,clean
+259,Chị này luận điểm đỉnh v,offensive,offensive,clean
+260,Lỗi lặp nội dung bài học đã hoàn thành,spam,spam,clean
+261,"lừa đảo , ăn tiền , bắt buộc nạp nọ nạp kia , nhiều dữ liệu ko sao lưu đc",hate_speech,hate_speech,offensive
+262,App có những từ có phong cách mới,clean,clean,clean
+263,Mẹ đã bỏ bạn ik chắc chắn sẽ gặp lại bạn nhưng nếu mẹ bạn ko quay lại thì hãy bỏ những cảm giác ấy,hate_speech,clean,clean
+264,Dễ học ok nha,clean,clean,clean
+265,rất hay nghe bạn,offensive,spam,clean
+266,THỨ TAO CẦU LÀ CÀI ĐẶT RIÊNG TƯ KHI ĐẶT ẢNH HÌNH BÌA!! LÀM ƠNNN,offensive,offensive,offensive
+267,cho mình mở được fabook nha mình có làm j đâu,spam,spam,clean
+268,Ứng dụng học tiếng Anh rất tốt👍,clean,clean,clean
+269,Ko có đâu,spam,spam,spam
+270,"Học rất thú vị, mọi người nên thử nhé",clean,clean,clean
+271,con tui tích mà mỗi tội ko biết học thế nào để vô hạn,offensive,offensive,clean
+272,không nên mua hàng trên shop này vì shop làm ăn quả cẩu thả,offensive,offensive,clean
+273,phần thu âm của app tệ quá app ơi. làm bài đọc lần nào cũng đau đầu vì đọc sao cũng chả thấy dc ghi nhận đúng là sao v :))))),offensive,offensive,clean
+274,"đăng nhập k đc, thật sự rất tức giận,các ap giao hàng khác mình đều đăng nhập đc, riêng ứng dụng này thì không",hate_speech,offensive,clean
+275,HẮC PHONG TV thế nên t mới bảo là tưởng,hate_speech,offensive,clean
+276,"@natran6351  Chiêu trò là chiêu gì nói thử xem nào? Còn kêu khán giả chấm điểm công tâm lên, ý là màn perform nhà bạn thích thắng thì là công tâm, màn vocal thua thì là không công tâm đúng không? Cùng là nhóm khán giả trường quay đó mà sao lúc công tâm lúc không được hay vậy ta?",hate_speech,offensive,clean
+277,Xin những cánh tay giờ mới cày -),spam,spam,spam
+278,Hằng Thu p,spam,spam,spam
+279,sáng thì e kháng nghị fb trưa khoá fb ls ?? k cs tội mà khoá hết tất cả fb đag sử dụng r quên mk thì k đc,hate_speech,offensive,clean
+280,"thà sài con oppo f3 + chạy android6 tải về sài bản duolingo cũ thì hơn là sài cái bản mới này , trái tim thì đổi thành năng lượng, lm đúng hay sai vẫn mất1 cục, sạc thì lâu vaizz pịa, 1 ngày học chả có phần thưởng là kc, kc của t cứ im im ở mức 2370 t ko dám bỏ 300 ra để sạc đầy vì kc t có tăng miếng nào đou? Vì cái năng lượng này nên t ko thể hc bài liên tục đc 25⚡️ít nhất hc đc 2 bài ko đủ để đứng top 1 có super 1 tuần free t vc kh mua vì nó vẫn mất tìn mong app cho lại tính năng trái tim 🥺😞",offensive,offensive,clean
+281,"dùng ứng dụng khác cho nhanh. tin nhắn xác nhận cố ý không gửi để ép người dùng gửi tin nhắn tổng đài câu 5k của người dùng, đúng rẻ rách...",hate_speech,hate_speech,offensive
+282,ứng dụng như lon. đk thì k gửi mã. gọi cũng k đọc mã. nhắn tin cũng không gửi mã lại. tìm cách rút tiền người khác,offensive,offensive,offensive
+283,2019 ai còn xem ko nếu xem thì cho like nha,spam,spam,spam
+284,"app làm mất tiền user, chuyển rồi nhưng không nhận tiền, đề nghị app trả lại 300k tiền truyển thất bại.",offensive,offensive,offensive
+285,Bro sủi kèo r à,offensive,offensive,clean
+286,Hơi quảng cáo tí mà hông sao,spam,clean,spam
+287,Lấy người mẹ đã mất của mình ra làm trò đùa bộ vui à?,hate_speech,hate_speech,offensive
+288,Điểm danh 23h37😂😂😂,spam,spam,spam
+289,Zalo đang có nhiều người lạ xóa tài khoản của bạn và lấy hết tiền tài khoản cho nên các bạn nên xóa Zalo đi không là người lạ có thể bỏ virus hoặc những thứ khác vào máy bạn cho nên bạn phải xóa nhanh chóng,spam,spam,spam
+290,"tạm được , chẳng có thứ gì áp dụng vào tình huống đời thực ngoài từ vựng cả , ngữ pháp thì đôi lúc còn mắc những lỗi sai rất cơ bản , không giải thích rõ ràng về ngữ pháp , cách dùng , tình huống,..., nhưng hình thức học cũng khá mới mẻ và thú vị",hate_speech,offensive,clean
+291,Có những kênh chặn rồi mà còn xuất hiện nhiều hơn (cụ thể là sz food). Rất phiền,hate_speech,offensive,clean
+292,"Chất lượng dịch vụ bây giờ tệ hơn hẳn so với khoảng 2019 - 2020: hiện nay, tài xế khó chịu ra mặt khi bị nhắc nhở là ghé sai địa chỉ, tiếp tục khó chịu khi bị nhắc đưa nón bảo hiểm, sau đó còn giựt nón lại khi chuyến xe kết thúc. 1/5 sao.",hate_speech,offensive,clean
+293,tin nhanh 24h để ảnh đại diện thấy là đã giống phát ngôn còn ghê gấp 10 lần,spam,spam,clean
+294,lúc nào cũng học học gửi tin nhắn loạn xạ .mà đã thế còn phá nữa.,hate_speech,offensive,clean
+295,"T cũng thích NTN, beat cuốn, stage dàn dựng công phu. Nhưng bên kia đông fan hơn nên b biết sao r đó",clean,clean,clean
+296,ứng dụng zalo chỉ cần đăng nhập sđt rồi vô nhập mật khẩu thôi mà làm khó người dùng quá,offensive,offensive,clean
+297,có thể học tốt,hate_speech,clean,clean
+298,pacbook gần đây Kỳ vậy.. những âm bum không xóa sau không thấy gì hết Á.. muốn vào lấy lại những ảnh đã mất vào chia sẻ lại không được gì hết Á.. mong cái tien nha..,spam,spam,clean
+299,"mẹ ứng dụng bắt phải cập nhật, xác thực để dùng. trong khi người ta đang có việc gấp. cay vl",spam,offensive,offensive
+300,ứng dụng tự nạp tiền thanh toán bên thứ 3,spam,spam,clean
+301,tốt lợi ích cho người dùng,spam,spam,clean
+302,Học đến cuối bài unit 1 rồi con bắt dùng miễn phí,offensive,offensive,clean
+303,acc của toi có để ảnh meme nhưng đã bị cảnh cáo và roi đã xóa bỏ tuy nhiên acc đột nhiên vị vô hiệu hóa vĩnh viễn!yêu cầu facebook xem xét và kiểm tra kỹ lại các tài khoản bị vô hiệu quá?lỗi k do ng sử dụng nhưng khi bị quét fb lại báo vi phạm tiêu chuẩn dù k làm gì sai cả mong sớm nhận phản hồi tốt nhất từ đội ngũ an ninh facebok,hate_speech,offensive,clean
+304,"cái này tôi thích trái tim hơn chứ không phải là cái năng lượng, cái năng lượng sài như cái quần què như vẫn thích trái tim hơn cái năng lượng này.😡😡😡",offensive,offensive,clean
+305,Thời buổi nào rồi thằng CEO còn sử dụng 100điểm=100đồng nữa. Đúng là ngu mà tỏ ra nguy hiểm về nhà mày thử cho con mày 5000 không biết nó lấy không nữa vậy mà để nhận 100 đồng cho 100 điểm đúng là t hần k inh phân l ệt mà điều hành quá một app lớn quá n hục....,offensive,hate_speech,offensive
+306,hc cũng đc,offensive,clean,clean
+307,app mua hàng tốt nhất.,hate_speech,spam,clean
+308,"Không muốn quảng cáo này. Nói hoài không bỏ, đồ mất dạy!",offensive,offensive,offensive
+309,"Tui fan nhà sao sáng mà k thể k nói rằng nhà thiếu nhi quáaaa xuất sắc,xem mà replay hoài lun",clean,clean,clean
+310,rất ok nha,clean,clean,clean
+311,"Thực sự phải nói một điều là không phải tên nào cũng xứng đáng với nòi giống của mình . Cặn bã lệch lạc , những đứa trẻ không có tội , người có tội là kẻ dạy chúng làm thế . Chúng ta nên có nhận thức đúng , và chuẩn mực , có trách nhiệm với con của mình . Là một ông bố tương lai chúng ta cần có trách nhiệm để không còn đứa con gái nào khổ sở như nàng mơ nữa , dính vào drama này coi như tương lai khép lại. Con gái tôi có lẽ cũng tầm tuổi cô này nên tôi thấy rất thương và đau xót . Nma tôi năm nay ms 18tuổi:))",hate_speech,offensive,offensive
+312,Excuse me wtf is thíd,offensive,offensive,offensive
+313,không có gói trả phí cho gia đình/nhóm,spam,offensive,clean
+314,đang ráng từ bỏ chấp niệm anh trai say hi để xem rap việt:))),spam,spam,clean
+315,"nếu xe đã đến rất chậm xin app đừng báo sắp đến, khách lỡ rất nhiều thứ",offensive,offensive,clean
+316,"Xem concert về vẫn phải vào xem lại MV. Concert 1 đêm là chưa đủ, một chương trình sạch đem đến những trải nghiệm mãn nhãn, mãn nhĩ, lần đầu tiên cách truyền tải văn hóa truyền thống, những nhạc điệu dân gian theo cách rất hiện đại, bắt tai nhưng vẫn rất hào hùng, bi tráng. Lần đầu tiên cảm nhận genz nhưng đồng ca cùng các anh tài không thiếu một từ nào. Mọi thứ là giao thoa cảm xúc, tuyệt đỉnh thăng hoa. Một chương trình gây thương nhớ mãi về sau. Respect",hate_speech,clean,clean
+317,Áp giúp tôi học tốt hơn nhưng học được một chút thì phải tốn tiền nên rất tốn kém,spam,offensive,clean
+318,có cái gì cũng có thể,clean,clean,clean
+319,kiểm soát ngườu dùng,hate_speech,offensive,clean
+320,AI của Facebook đã kiểm duyệt bài viết của tôi không chính xác.,hate_speech,offensive,clean
+321,đăng nhập vào ních cú của mình khó quá,offensive,offensive,clean
+322,quảng cáo nhiều vailoz,spam,spam,spam
+323,shipper điện từ 1 giờ đến 3 giờ vẫn chưa giao đơn đến kho là kẹt mất 2 ngày mới đi tiếp,clean,offensive,clean
+324,"yêu cầu hủy mẹ cái video shopee đi, vào ứng dụng cứ nhảy vào video ,làm cl gì không biết ,phiền phức",spam,offensive,offensive
+325,"đang dùng thử, thấy khá tốt",clean,clean,clean
+326,app giáo đồ ăn tệ nhất từng sd đặt hàng thành toán trước nhưng quán hủy đơn sau 4 ngày vẫn chưa dsuowcj hoàn tiền ko hiểu nổi,hate_speech,hate_speech,offensive
+327,sao chục ngày del vô đc vì del nhận đc mã zalo thì hôm nay t vô acc đc ma kh cần mã😍,clean,clean,clean
+328,vào toàn bị lỗi,offensive,offensive,clean
+329,ko có mạng tức giận đang coi lúc hấp dẫn lắm luôn mà có quản cáo,offensive,offensive,clean
+330,app học ta rất được,spam,spam,spam
+331,Fb L vào ACC cứ để phiên hết hạn rồi cứ uot ra tự vô lại dell làm đc c gì,offensive,offensive,offensive
+332,"Sau concert 2 xem lại với một tâm thế khác, yêu thương nhiều hơn",clean,clean,clean
+333,Đừng buồn nữa nha bạn,clean,clean,clean
+334,Tuyệt vời 🫶🏻🫶🏻🫶🏻,clean,clean,clean
+335,Hát rất tuyệt nhưng không có đột phá vượt qua chong gai nên điểm ít hơn cả thành trung,offensive,offensive,clean
+336,"bắt gửi tin nhắn để nhận mã otp, trừ 5000đ rồi có thấy gửi đâu. Làm ăn thất đức",offensive,offensive,offensive
+337,Hạn chế nhiều thứ quá. nói chung là bắt đóng tiền đi rồi cho dô ứng dụng chặn vậy làm gì. giờ đầy ứng dụng free kìa,spam,offensive,clean
+338,chưa làm gì tự nhiên k chuyển đc tiền.muốn chuyển tiền nó cứ trắng trơn k chuyển đc.Yêu cầu th sx ra ứng dụng này xem lại cách sống👍👍👍👍👍👍👍👍,hate_speech,offensive,clean
+339,"vào tk cũ k thấy tiền, gouj thì mất tiền để giải quyết tôi đang bị mất tiền bởi app, làm ăn chẳng ra gì",offensive,offensive,offensive
+340,Có ai giống tôi nghe đi nghe lại Trống Vắng của A Hoàng Hiệp k ???ĐỈNH CỦA CHÓP👍👍👍👍.Show tuyệt vời quá🥰,clean,clean,clean
+341,Lặn nào drama chìm thì c ngoi lên,clean,clean,clean
+342,cập nhập giao diện mới là tốt. Nhưng đội ngũ phát triển không biết có bị dí deadline không mà không có một cái phần giới thiệu giao diện mới nào cho người dùng cả. khiến người dùng lâu năm tưởng bị mất acc. phải làm quen lại từ đầu với tâm thế như người mới sài. Cần cập nhập lại trong thời gian sớm để người dùng lâu người làm quen dễ hơn.,offensive,offensive,clean
+343,app như củ cải,spam,offensive,offensive
+344,Trao giải r t mới bắt đầu xem,spam,spam,spam
+345,cho 1 sao vì kh có enhypen và txt,offensive,offensive,clean
+346,ứng dụng này giúp tôi giao tiếp bằng tiếng Anh tốt hơn,clean,clean,clean
+347,phải mua premium mới đc học nhiều còn miễn phí phải đợi cả chục tiếng mới đc học,spam,offensive,clean
+348,@S.TSonThachOfficial  Cảm ơn Etti vì đã đến,spam,spam,spam
+349,dỡ quá 🤮,offensive,offensive,clean
+350,làm ăn mất nết ở trên lãnh thổ Việt Nam cút khỏi Vietnam,hate_speech,hate_speech,hate_speech
+351,App học rất tốt luôn ạ có từ nâng cao đến cơ bản lun bị ume app nầy ruiii:33,hate_speech,spam,clean
+352,giúp mình học tiếng ngoai ngu tốt hon,spam,spam,spam
+353,chả làm gì cũng bị đình chỉ acc kh lí do ?,clean,offensive,clean
+354,cút cỏi Việt Nam không bảo tài xế nên cút đi ngay,hate_speech,hate_speech,hate_speech
+355,app rất oke học được . tôi rất thích ❤️,spam,spam,spam
+356,rất vừa ý,clean,clean,clean
+357,Chịu đấy. Đúng là con giống cha,offensive,offensive,offensive
+358,tự nhiên văng khỏi app,spam,spam,clean
+359,Có ai bị Say sóng như tui k@@  mà vẫn mún coi,offensive,offensive,clean
+360,cậq nhựt là lỏi 400 ?????,offensive,offensive,offensive
+361,ủa cứ tưởng là có toán cờ vua Âm nhạc,clean,clean,clean
+362,tôi ít mua trên trang này hơn vì không mua hàng tụt thứ hạng không mua sắm mấy trò chơi cập nhật 12h đêm vv thời gian đó để nghỉ nghơi thức đêm hại sức khỏe hơn nữa cứ vào ứng dụng bắt phải xem cái video live vớ vẩn,hate_speech,offensive,clean
+363,"app rác, lỗi nhiều, không tôn trọng quyền riêng tư người dùng, hên công ty đã bỏ và bắt xoá app :)",offensive,offensive,offensive
+364,"Hãy luôn trân trọng cuộc sống khi có mẹ , lúc mất rồi mới hối hận , hối hận rồi cũng không có đâu 😔😔😔",clean,clean,clean
+365,mua hàng nch là okk tiện lợi,clean,clean,clean
+366,Em học được tiếng Trung Quốc rùi ạ cảm ơn nph nhé:3 xia xịa:)),clean,clean,clean
+367,lừa đảo người dùng,hate_speech,hate_speech,offensive
+368,hút máu ngừoi dân,hate_speech,hate_speech,offensive
+369,"Phần kiểm tra phát âm chưa được, nói sai nhưng máy vẫn báo đúng",offensive,offensive,clean
+370,trò chơi bốn người,spam,spam,spam
+371,Trả cái ghim nhạc lại cho t :)),clean,clean,clean
+372,Tôi rất thích ứng dụng này Vì nó rất hay và bổ ích chứ tôi không đăng kí,spam,spam,spam
+373,"khó thực hiện,chụp nhiều lần cứ báo thất bại",offensive,offensive,clean
+374,"Nói thì hay lắm, lúc cần hỗ trợ thì không thấy đâu, mọi người tẩy chay app này nhé",hate_speech,hate_speech,offensive
+375,ghét nhất qcao shopee,hate_speech,offensive,clean
+376,Mong mn cổ vũ cho a Hoàng Hiệp nhiều hơn nhé. A ấy ko buồn vì mn vote thấp mà lại sợ con trai anh ấy thất vọng. Respect!!!!,offensive,offensive,clean
+377,tôi thấy shopee tuyệt vời,spam,spam,spam
+378,Như lòn Wifi căng đét mà cứ xoay xoay xoay....như lon kiểu như chx bh đc lắc ý mịa vl,offensive,offensive,offensive
+379,feeder mobile mình yêu bạn,clean,clean,clean
+380,kêu xác thực lại zalo có lm theo như yêu cầu lm hơn chục lần như 0,offensive,offensive,clean
+381,Ko ổn nếu tôi ko đánh giá bài này Học hay gặp sự cố,offensive,offensive,clean
+382,"Mình làm ở Honda, nếu được 10like mình sẽ mở bài này cho tất cả anh em khách hàng Honda nghe",spam,spam,spam
+383,vâng okey lắm ad,clean,clean,clean
+384,"Tự động trừ tiền của khách, trong khi không hề đồng ý mua gói. Mất 1.2tr vô duyên, nghĩ mà tức do liên kết momo đó mọi người. Cẩn thận với app này",hate_speech,hate_speech,offensive
+385,Học xong tự tin giao tiếp ngang luôn👉👈,spam,spam,spam
+386,nhiệt tình co trách nhiệm,clean,clean,clean
+387,"Hôm qua đọc com mà thấy NTN bị kêu chiêu trò mà thấy tức á các bạn ạ, thực ra mình hiểu họ muốn để các thành viên trong nhà đc làm điều mà họ mong muốn thôi vì biết đâu đây là cd cuối cùng của họ ấy, respect tinh thần này",hate_speech,offensive,clean
+388,"Lúc đầu mình học thì lúc nhớ, quên. Mà khi học lâu thì có hiệu quả, còn thành thạo tiếng hàn. Cái này 10 điểm. :)))",clean,clean,clean
+389,"Hay lắm, con tui có 2 tài khoản có tên y xì nhau nè🤣🤣🤣",offensive,clean,clean
+390,"đừng có gửi thông báo kiểu khiêu nhã như vậy được không, thực sự nhìn thông báo bạn tôi chả muốn học luôn, xóa ngay con lily dùm",clean,offensive,clean
+391,App hay Giải quyết tình trạng lừa đảo rất nhanh chóng 10đ cho sự chuyên nghiệp 👍,spam,spam,spam
+392,chơi 1 quảng cáo 1 phiền vãi,spam,spam,spam
+393,"lần mày là thuyền dân. góp ý cho anh nếu mún 1 lần nữa. làm thuyền vua . dùng rau mát ( lục bình) trôi trên sông á. gôm thật nhiều và dùng lưới chài đánh cá kết chúng lại thành 1 khối thật to. diện tích 3×3m là ok. chiều cao tầm 1m. rồi anh cho chuối lên kết lại như lót thảm vậy đó. đảm bảo không ngấm nước . nếu anh làm được như vậy có thể đem cả than lên mà thổi cơm ăn cho nó dân dã 1 tí  . nếu có gặp anh đánh cá thì có thể xin cá ăn sống qua đêm.kiểu như nhà trôi trên sông ấy. 
+---- khuyến khích nếu có làm nhớ:
+1. mang theo thuốc 
+2.chuẩn bị củi lữa đầy đủ.gạo nữa
+3.ăn rác bỏ ngược lại balo
+4.đem theo 2 cây dầm . dùng để láy thuyền.vì sức tay không .không láy đk
+5.khuyến khích đi 3 người.vì thuyền to.
+6.hết",spam,spam,spam
+394,Tui ko khóc chả có gì để khóc cả chán thế này sao mà khóc đc,offensive,offensive,clean
+395,Không Tôn Ngộ Official lạy thánh,hate_speech,spam,clean
+396,Ứng dụng rất hay nhưng mình muốn học thêm cả tiếng nhật nux mong nsx sửa giúp❤❤❤❤❤,spam,spam,spam
+397,"tôi thấy nó so well , mọi người nên tải về nhé kí tên skibidi",spam,spam,spam
+398,Tôi không thích elsa bởi vì cái phần nhấn âm tui đọc đúng mà elsa cho sai.,hate_speech,offensive,clean
+399,""" (M02:Do2):Rất tiếc, ưu đãi này hiện chưa thể áp dụng cho tàu khoản của bạn.Vui lòng ưu đãi khác nhé. "" Ngứa đít không hiểu là lỗi hay làm sao mà giờ dell dùng được voucher nữa liệu liệu shopee sửa đi chứ còn gì nữa nhỉ để vậy là không có ổn đâu à nha",offensive,offensive,offensive
+400,"Cái này gọi là nhân khí, vì những người bỏ phiếu ở đó thích TT ko quan trọng hát hay hơn, truyền hình thực tế là vậy mà bạn.",offensive,clean,clean
+401,"Lúc đầu thấy app cực tốt, gì cũng free, càng ngày các tính năng free bị khoá dần, kể cả luyện speaking cũng vậy, quá thất vọng. Tb =((",offensive,offensive,clean
+402,zalo bây giờ cái gì cũng tính phí lấy lại mật khẩu cũng tính phí và đăng ký cũng tính phí ko tính phí thì ko có mã OTP. nghĩ mẹ,hate_speech,hate_speech,offensive
+403,quá nhiều quảng cáo về ứng dụng này,spam,spam,spam
+404,vì lí do nào đó Zalo yêu cầu đổi số điện thoại nếu không sẽ xóa tài khoản Có vấn đề gì mà sao không nói rõ ra? Tìm hiểu thì page không có mà cảnh báo to đùng.,hate_speech,offensive,clean
+405,toàn bộ các số liệu của nông dân.ngân hàng.hệ thống chính trị của thôn hợp hoà xã Chư prông tỉnh gia Lai nằm trong đó. Zalo rất quan trọng Zalo rất quan trọng Zalo rất quan trọng,spam,spam,spam
+406,Tui từ tik tok qua đây coi mà khóc hết nước mắt 😭😭😭,spam,spam,spam
+407,"huhu mình coi ctr trên tinh thần vui vẻ và bài nào hay hơn thì công nhận, fan 2 nhà đừng đấu đá nhau đc hom, dù gì đều là gai con cả, bỏ qua mấy thành phần fan toxic thì hoan hỉ đi ạ",hate_speech,offensive,clean
+408,ung dung tiẹn lọi uu dãi hap dan toi rat thich,hate_speech,spam,clean
+409,"⁠ @kuducmh những người như bạn chính là lý do c Yobae nói trong video đấy: yên tâm, không ai triệt đường sống của c jelly cả",hate_speech,offensive,clean
+410,"26/1/2024 đánh giá 5* giờ 1* vì app tệ,1,2 tuần ko vô là hiện không tải được mất wifi dù có wifi chuyển sang 5g vẫn bị thèm đặt đồ quỉ",offensive,offensive,offensive
+411,"đang bơi , ra bật app ổ điện , và kể từ đó kênh ntn sẽ chỉ còn là kỉ niệm của 1 huyền thoại hi sinh vì Sự Nghệp Youtube",offensive,offensive,offensive
+412,Dễ học và trình độ nói của mình ổn hơn r ạ 모든 것에 감사드립니다 😉,clean,clean,clean
+413,Khúc sau nói jeffrey dahmer nữa má cười xễu 😂,offensive,clean,clean
+414,tuyệt vời 💝💝💝💝💝,spam,spam,spam
+415,"Làm quá tệ, giá cước quá thấp dịch vụ ngày một lao dốc.",offensive,offensive,clean
+416,"Cần lên án truyền thông bẩn, thực sự quá bẩn thỉu và bất chấp không mang lại gì tốt đẹp cho xã hội. Mọi người nên lên án và ngưng quan tâm đến những đối tượng bệnh hoạn này.",hate_speech,hate_speech,offensive
+417,ghét.chen ngang .. làm tao không xem phim,hate_speech,offensive,clean
+418,nhờ cái này tiếng Anh 9.0,clean,clean,clean
+419,"Cảm nhận nghệ thuật là của mỗi người. Rất khó để áp đặt ai đó phải thích giống mình. Với tôi, thì nhà Tinh Hoa thực sự nghiêm túc và tôn vinh nghệ thuật hơn, 2 ca khúc Phai và Rơi đều rất kén người nghe, nhưng nhà Tinh Hoa đã đưa tôi vào 1 thế giới khác, một thế giới ẩn sâu trong con người tôi bấy lâu nay. Tôi như đồng cảm và đắm chìm trong từng câu hát, sự giằng xé trong nội tâm sâu thẳm của chính mình. Bài Phai đã đưa tôi đi đến thứ cảm xúc mà chưa bao giờ tôi chạm tới. Thực sự thấm, cảm ơn nhà Tinh Hoa",clean,clean,clean
+420,Khi đã liên kết zalopay với google chplay thì một app bất kì có thể trừ tiền trong tài khoản thông qua google mà không cần tạo liên kết. Mọi người cần lưu ý kiểm tra kĩ trước khi tin tưởng sử dụng.,spam,spam,clean
+421,áp rất ok,clean,clean,clean
+422,Sao cái app này phải đóng tiền z,spam,offensive,clean
+423,"tạm được, có vài từ khó nghe một khúc, nên tải nha",spam,spam,spam
+424,"vui vẻ, buồn cười",clean,clean,clean
+425,đợi gửi mã để đổi mk mà đợi lòi lol 8m chưa có,spam,offensive,spam
+426,tài xế nhiệt tình vui tính,clean,clean,clean
+427,sau 3 năm vẫn là trải nghiệm tồi tệ quảng cáo quá nhiều cành ngày càng tệ ước gì có âm sao chứ ko phải @ sao như bây h,offensive,offensive,offensive
+428,"Chuẩn á~~ đúng kiểu rạch ròi đâu là giọng hát, đâu là trình diễn",clean,clean,clean
+429,grap app thì sài như gì v,hate_speech,offensive,offensive
+430,tài khoản của t tự dưng đag ko theo dõi ai mà mấy ngày sau vào soi thì thấy theo dõi tùm lum còn bị ng khác đăng nhập đc vào mặc cho t cs đổi mật khẩu hơn chục lần thì nó vẫn thế?? lm ăn kiểu j đấy fb ơi ?!,spam,offensive,clean
+431,"từ lúc Zalo chiếm quyền xem dữ liệu cá nhân của khách hàng tao đả xóa bỏ Zalo ,mọi người cân nhắc zalo trộm dữ liệu cá nhân của mọi người đó",hate_speech,hate_speech,offensive
+432,G iao hàng đúng sản phẩm.,clean,clean,clean
+433,k thích ngừoi giao hàng,hate_speech,offensive,clean
+434,yo đó là tôi,spam,spam,spam
+435,Rất nhiều chủ đề hay,clean,clean,clean
+436,cx đc nhưng phải chờ giao hơi lâu,hate_speech,offensive,clean
+437,"Nó rất hay ko thể diễn tả nổi, nếu có ai khó khăn học tiếng hàn thì tôi khuyên hay nên tải về và trải nghiệm thử^^",hate_speech,spam,clean
+438,vào chuyển tiền thì loat mãi không xog,offensive,offensive,clean
+439,Tiện lợi để tôi rèn luyện Phải nói là nó thật thú vị 😘😘😘♥️💐,clean,clean,clean
+440,cập nhật lại theo địa chỉ mới tại Việt Nam đi để địa chỉ cũ bố thằng tây nào nhớ lại vậy.thay đổi để đổi mới đi.cứ quay về quá khứ vậy.phải nhìn về tương lai,hate_speech,offensive,offensive
+441,Phí cho người bán quá cao,clean,clean,clean
+442,Trung bình cứ 5 phút là quảng cáo,spam,spam,spam
+443,"Giờ tư bản quá, hết nội dung free rồi",hate_speech,offensive,clean
+444,"đặt giao hàng 4h, tài xế đã nhận đơn, đợi 2,3 tiếng ko đến lấy rồi hủy đơn không đến nhận, mất thời gian của tôi",offensive,offensive,clean
+445,"khoá tài khoản không lý do, liên hệ không giải quyết, vẽ chuyện để khó thanh lý số dư, yêu cầu chờ để câu giờ làm vấn đề không giải quyết được",hate_speech,hate_speech,offensive
+446,ý nói oops banana hả,spam,spam,spam
+447,"Ứng dụng khá hay nhưng khuyên mọi người trc khi tải vì sau khi hc xong dc vài bài thì app bắt mua nâng cấp, giờ mới biết ko ai dạy ko cho ai cái j nếu mọi người muốn hc tiếng anh bắt đầu thì nên tải Duolingo thì hơn vì nó ko bắt mình phải nâng cấp j thật tồi tệ khi tốn thời gian để sử dụng ứng dụng này",offensive,offensive,clean
+448,"Đk tài khoản mới đợi rất lâu k gửi mã OTP về, yêu cầu nhiều lần k đc, bắt ng dùng phải nt/ gọi điện mới có mã",hate_speech,offensive,clean
+449,vì tôi không thể tạo nick,spam,spam,clean
+450,"bị khóa 180 ngày vì lỗi vô lý dù dùng để lướt facebook xem video thôi, đã vậy nhấn kháng nghị rồi 15 phút sau khóa acc vĩnh viễn luôn",hate_speech,offensive,clean
+451,"ứng dụng tốt , chỉ có vấn đề lâu lâu gặp shop rất tệ không hoàn chả hoặc không hỗ trợ",offensive,offensive,clean
+452,tốt nhanh 👍,clean,clean,clean
+453,"Ê ai để ý khúc 43:10 đoạn hợp đồng đó không? Ghi bằng số thì là 6.500.000 mà ghi bằng chữ thì là SÁU MƯƠI LĂM TRIỆU =))
+Ê giỡn mặt hả ý là vô tình hay cố ý mà nhầm kiểu gì buồn cười vậy? Thế mà hợp đồng vẫn đc bên quán cf V đồng ý thoả thuận mới ghê chứ, có mù cũng phải thấy mờ mờ chứ ta, bảo lắm số 0 quá nhầm còn nghe được chứ nó là chữ tiếng Việt mà. Khôn cỡ này thì nhanh giàu lắm=)))",hate_speech,offensive,clean
+454,Đọc hoài k chuẩn lên gg dịch đọc ra vẫn sai từ bag khó hiểu. Dù đã thử nhiều lần,clean,clean,clean
+455,Cho tròn 700 com,spam,spam,spam
+456,cho người mới đặt cái shoppe hủy xàm lol,offensive,offensive,offensive
+457,cứ qc rồi ko nhận đ super vô tận điện,spam,spam,spam
+458,"Nói thật thì nó đã ít năng lượng còn lắm qc, phát âm đúng thì sai, phát âm sai thì đúng :[",offensive,offensive,offensive
+459,ko đc đâu,spam,spam,spam
+460,ít phiếugiarm gúa,offensive,spam,clean
+461,Anh già tham gia thì hài phải biết.,offensive,offensive,clean
+462,Điểm danh 😂,clean,spam,spam
+463,xem video không còn mượt mà nữa. lắc quá đứng máy luôn kkk,clean,clean,clean
+464,"mở chậm lên ,có khi mở không được ,cứ bắt mua",hate_speech,offensive,clean
+465,Không hài lòng thường xuyên nhảy vào các việc riêng tư,offensive,offensive,clean
+466,"1. Mic ghi âm rất là khó chịu, Mình chưa nói xong đoạn tiếng Anh thì nó tự stop. 2. Phiên Bản Mới Này Nhận diện giọng khá kém, ứng dụng lại khá giật và có khi đơ luôn, 3. Đọc rát cổ họng nó vẫn báo là nói quá nhỏ. Lỗi quá nhiều. 4. Phiên Bản cũ có dịch nghĩa Tiếng Ah, Phiên bản nâng cấp này rất hạn chế dịch. Bỏ tiền ra mua gói Vip thấy rất lãng phí. Biết phát âm từ tiếng Anh và câu tiếng đó rồi cuối cùng học chán ko biết nghĩa. 5 . Phiên bản cũ trc thấy đánh giá 4.8sao nâng cấp xong còn 4.5sao.",hate_speech,offensive,clean
+467,Dùng rất oke,clean,clean,clean
+468,@blackhole-p2k dễ chạm nhưng bản gốc nó là 1 tượng đài khó phá. K phải cứ có bài hay là dễ ăn hơn nhé,hate_speech,offensive,clean
+469,Rất hay và tuyệt vời! M.ng nên tải về thử nhé!,spam,spam,spam
+470,càng ngày càng lỗi,offensive,offensive,clean
+471,mua gói pro vĩnh viễn xài mà nó lag với bị out ra liên tục cực kỳ khó chịu,hate_speech,offensive,clean
+472,App này tốt lắm 👍👍,spam,spam,spam
+473,tệ hại một đơn đồ ăn cả 1 tiếng chưa giao hủy thì không hỗ trợ chưa thấy ứng dụng nào tệ vậy kiểu ép buộc khách,offensive,offensive,offensive
+474,Này phải đưa trường giang làm mc mới đúng ak...😂😂😂😂😂😂,spam,spam,spam
+475,Dân Việt thích hóng drama thiệt.,hate_speech,offensive,offensive
+476,Đây là một ứng dụng hay :>,spam,spam,spam
+477,"App khó xài, và hình như không được free 1 khâu bài học nào hết.",hate_speech,offensive,clean
+478,Nếu không có mẹ thì làm sao để có chúng ta 😢😢,hate_speech,clean,clean
+479,"Vì bọn khán giả ở đấy trẻ nên chúng chỉ vote cho mấy anh tài trẻ, đẹp trai thôi. Chứ mình thấy anh tài nào cũng hay hết",hate_speech,offensive,offensive
+480,"App cùi, ux kém. Thu âm giọng nói kém. Quảng cáo AI nhưng thực ra không phải, phương pháp chả có gì ngoài đọc đi đọc lại.",offensive,offensive,offensive
+481,"performance ngoài choreography còn gồm concepts, instrumental showcase, stage presence, visual,.. Rock perform chất lừ ra đấy mà còn chê?!. Perform ko chỉ là nhảy. Ko ý kiến gì về kết quả nhưng làm ơn đừng nói NTN lạc đề. Cá lớn cũng từng diễn Là anh đó kết hợp múa đương đại nhưng ko thấy ai ý kiến gì mà đến NTN thì lạ lắm, tiêu chuẩn kép hả mấy người?",offensive,clean,clean
+482,"Chương trình sắp đặt quá nên điểm số không đúng thực lực. Hát hay, guitar tốt mà điểm xếp thứ 3. Ảo thật đấy.🤪",offensive,spam,clean
+483,bọn này bao che hàng giả kém chất lượng,hate_speech,offensive,hate_speech
+484,Rất thú vị. Mk đang ôn lại tiếng anh cảm thấy rất hay,clean,spam,clean
+485,có ít học bài Việt Nam ngoan hiền ngoạn ngư,hate_speech,spam,clean
+486,xem các kênh,clean,spam,clean
+487,học đi học đi,spam,spam,spam
+488,Sau atsh bà QH đi show mệt nghỉ thi thố gì nữa 🤣🤣🤣,hate_speech,spam,clean
+489,Ukm anh nam tuyệt voi,offensive,spam,clean
+490,Bump cái này lên top cmt nàoooo,spam,offensive,spam
+491,"Uy tín, dễ sử dụng, hàng lỗi được hoàn tiền",clean,clean,clean
+492,Tuyệt chiêu giúp các bạn nhanh chóng hiểu biết mọi vấn đề,spam,spam,spam
+493,chúc may mắn nhé bro,clean,offensive,clean
+494,"không ra gì, cho vch đặt hàng mà cứ hủy, điều khoản như c",offensive,clean,offensive
+495,Nhà kia...nhà kia...😢😢😢,clean,spam,clean
+496,"Đẹp phần nhìn.
+Đã phần nghe.
+Đặc biệt rõ từng lời từng chữ.
+ 💯 điểm không nhưng",clean,clean,clean
+497,mong fb cãi thiện chỗ ko cho người khác xem tin nha tại j ko cho ngta xem tin mà tìm kiếm nó cứ hiển thị là ko tìm thấy trong khi đã kb ròi sớm cải thiện giúp ạ c.ơn! trơi ơi khôi phục nhanh nhanh ngta còn xài,hate_speech,offensive,clean
+498,"@maimaile2611  chán thì b ko xem nữa, ai bắt đâu trời, gu mỗi ng mỗi khác chứ sao b còn cố tình cmt phán xét vậy",hate_speech,clean,clean
+499,Cúi 2025 r,spam,offensive,spam
+500,"Mùa này anh Karik nhìn xinh quá, đẹp xuất sắc luôn anh ơi! 😍",clean,hate_speech,clean
