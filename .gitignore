@@ -10,6 +10,7 @@ venv/
 *.pt
 *.pth
 *.bin
+!web/model/model.bin
 4_models/
 
 *.zip
@@ -17,3 +18,15 @@ venv/
 Thumbs.db
 desktop.ini
 ~$*
+
+# Dữ liệu bên thứ ba tải về khi huấn luyện
+data/external/
+
+# Checkpoint huấn luyện (bản dùng thật nằm ở web/model)
+models/
+*.npy
+
+.netlify/
+*.egg-info/
+.ruff_cache/
+.pytest_cache/
