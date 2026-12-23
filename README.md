@@ -1,243 +1,181 @@
 <div align="center">
 
-# 🛡️ Phân loại bình luận độc hại tiếng Việt
+# Chấm bình luận
 
-**Phân loại bình luận từ Google Play và YouTube thành 4 nhãn bằng các mô hình học sâu và Transformer**
+**Phân loại bình luận độc hại tiếng Việt và che đúng cụm từ độc hại, chạy ngay trong trình duyệt**
 
-![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
+[![CI](https://github.com/Khanhnlenguyen/vietnamese-toxic-comment-classification/actions/workflows/ci.yml/badge.svg)](https://github.com/Khanhnlenguyen/vietnamese-toxic-comment-classification/actions/workflows/ci.yml)
+[![Dùng thử](https://img.shields.io/badge/D%C3%B9ng%20th%E1%BB%AD-cham--binh--luan.netlify.app-3b2492)](https://cham-binh-luan.netlify.app)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)
-![Transformers](https://img.shields.io/badge/%F0%9F%A4%97%20Transformers-FFD21E)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
-![Google Colab](https://img.shields.io/badge/Google%20Colab-T4%20GPU-F9AB00?logo=googlecolab&logoColor=white)
+![Mô hình](https://img.shields.io/badge/M%C3%B4%20h%C3%ACnh%20web-2%2C7%20MB-cc1b36)
 
-`clean` · `offensive` · `hate_speech` · `spam`
+[Dùng thử](https://cham-binh-luan.netlify.app) · [Kết quả](#kết-quả) · [Cài đặt](#cài-đặt) · [Chạy lại thực nghiệm](#chạy-lại-thực-nghiệm) · [Model card](docs/MODEL_CARD.md) · [Data card](docs/DATA_CARD.md) · [Bản nộp môn học](docs/COURSEWORK.md)
 
-[Kết quả](#-kết-quả) · [Dữ liệu](#-dữ-liệu) · [Mô hình](#-mô-hình) · [Cách chạy](#-cách-chạy) · [Hạn chế](#%EF%B8%8F-hạn-chế) · [Báo cáo PDF](docs/Nhom8_BaoCaoCuoiKy.pdf)
+<a href="https://cham-binh-luan.netlify.app">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/web-dark.png">
+  <img src="docs/images/web-light.png" alt="Trang web chấm một bình luận: cho điểm văn minh, lời phê, gạch chân từ độc hại và xác suất bốn nhãn" width="88%">
+</picture>
+</a>
 
 </div>
 
-> Đồ án cuối kỳ môn **Học sâu (Deep Learning)**, Khoa Công nghệ Thông tin, Trường Đại học Công nghiệp TP.HCM (IUH), tháng 5/2026.
+## Tổng quan
 
----
+Hệ thống nhận một bình luận tiếng Việt kiểu mạng xã hội (viết tắt, teencode, không dấu, viết né) và trả về:
 
-## 📌 Tổng quan
+- **Nhãn của câu**: `clean`, `offensive`, `hate_speech` hoặc `spam`, kèm xác suất.
+- **Vị trí từng cụm từ độc hại** và bản văn bản đã che.
 
-Cho một bình luận tiếng Việt, hệ thống dự đoán một trong bốn nhãn:
+Đồ án bắt đầu từ môn Học sâu tại IUH ([bản nộp tháng 5/2026](docs/COURSEWORK.md)). Phiên bản 3 rà soát lại bản đó, sửa hai lỗi ảnh hưởng tới kết quả, rồi xây tiếp thành một sản phẩm dùng được:
 
-| Nhãn | Ý nghĩa | Ví dụ |
+| | Bản nộp môn học | Phiên bản 3 |
 |---|---|---|
-| 🟢 `clean` | Bình luận bình thường, kể cả khi chê hoặc phàn nàn | "Giao diện đẹp nhưng hay bị lag, mong được cải thiện" |
-| 🟠 `offensive` | Có từ tục, chửi thề hoặc xúc phạm một đối tượng cụ thể | "Thứ rác rưởi, xóa ngay" |
-| 🔴 `hate_speech` | Kỳ thị, thù ghét một nhóm người (vùng miền, giới tính, dân tộc...) | "Dân miền X toàn lừa đảo" |
-| ⚪ `spam` | Quảng cáo, tự quảng bá, lặp vô nghĩa | "Sub kênh mình nha mọi người" |
+| Chia tập | Tăng cường dữ liệu rồi mới chia, 76% câu `hate_speech` trong test gần trùng với train | Gộp trùng và chia trước, không còn cặp nào giống nhau từ 80% trở lên |
+| Chuẩn hóa | Thay chuỗi, làm hỏng 9,5% bình luận ("lúc chụp" thành "lúcchụp") | Xét ranh giới từ, có test cho từng trường hợp |
+| Dữ liệu học | 42.689 bình luận, nhãn LLM | Thêm 8.844 câu ViHOS do người gán và 4.537 câu chưa nhãn |
+| Đánh giá | Một tập test, nhãn LLM | Bốn thước đo, ba trong số đó dùng nhãn người, có khoảng tin cậy |
+| Đầu ra | Nhãn của câu | Nhãn của câu và cụm từ cần che |
+| Triển khai | Notebook | Trang web, REST API, dòng lệnh, Docker, CI |
 
-Khi một bình luận có nhiều yếu tố, nhãn được chọn theo thứ tự ưu tiên `hate_speech > offensive > spam > clean`. Định nghĩa đầy đủ và các trường hợp dễ nhầm nằm trong [Labeling Guideline](docs/Labeling_Guideline.md).
-
-**Điểm chính**
-
-- Tự thu thập **58.561** bình luận, còn **42.826** sau khi lọc.
-- Gán nhãn bằng **LLaMA 3.1 8B** theo guideline, đối chiếu với 2 người trên 500 mẫu.
-- So sánh **7 mô hình**: Logistic Regression, SVM, LSTM, BiLSTM, TextCNN, PhoBERT, XLM-RoBERTa.
-- Tốt nhất là **TextCNN**: F1-macro **0,6289**, chỉ huấn luyện khoảng 3,6 phút trên Tesla T4.
-
-## 🔄 Quy trình
+## Cách hoạt động
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/toxic-dataflow-dark.svg">
-  <img src="docs/images/toxic-dataflow.svg" alt="Từ 58.561 bình luận thô, qua lọc, gán nhãn và tiền xử lý còn 42.689, cân bằng về 4 nhãn, mỗi nhãn 7.500, rồi huấn luyện 7 mô hình" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/v3-pipeline-dark.svg">
+  <img src="docs/images/v3-pipeline.svg" alt="Dữ liệu được chia tập trước; ViSoBERT học từ dữ liệu của nhóm và ViHOS, rồi dạy lại cho ViToxicCNN, mạng nhỏ chạy trên web, API và Python" width="100%">
 </picture>
 
-## 🏆 Kết quả
+**Thầy** là ViSoBERT, mô hình ngôn ngữ huấn luyện sẵn trên mạng xã hội Việt Nam. ViHOS chỉ cho biết câu có độc hại hay không, nên phần này được học bằng tổng xác suất `offensive + hate_speech` (partial-label learning), song song với việc học vị trí cụm từ.
 
-Đánh giá trên tập test 3.000 bình luận (750 mẫu mỗi nhãn), xếp theo F1-macro:
+**Trò** là ViToxicCNN, mạng tích chập 2,6 triệu tham số. Mỗi từ được biểu diễn bằng embedding của nó cộng với các n-gram ký tự, nên từ viết sai vẫn đọc được. Thầy đọc câu có dấu còn trò đọc câu không dấu, nhờ vậy trò hiểu cả "app nhu cc".
 
-| # | Mô hình | Nhóm | Accuracy | F1-macro | Precision | Recall | Thời gian huấn luyện |
-|:-:|---|---|:-:|:-:|:-:|:-:|:-:|
-| 🥇 | **TextCNN** | CNN | **0,6263** | **0,6289** | **0,6348** | **0,6263** | 214,8 giây |
-| 🥈 | XLM-RoBERTa | Transformer đa ngữ | 0,6067 | 0,6063 | 0,6063 | 0,6067 | 51,8 phút |
-| 🥉 | Logistic Regression † | TF-IDF | 0,6043 | 0,6036 | 0,6037 | 0,6043 | 24,2 giây |
-| 4 | SVM † | TF-IDF | 0,5940 | 0,5937 | 0,5937 | 0,5940 | 3,7 giây |
-| 5 | BiLSTM | RNN hai chiều | 0,5930 | 0,5916 | 0,5910 | 0,5930 | 21,1 phút |
-| 6 | PhoBERT | Transformer tiếng Việt | 0,5907 | 0,5913 | 0,5937 | 0,5907 | 31,7 phút |
-| 7 | LSTM | RNN | 0,5477 | 0,5476 | 0,5590 | 0,5477 | 478,3 giây |
+**Một tệp trọng số, hai bộ suy luận.** Trọng số int8 dùng chung cho Python (NumPy) và JavaScript, luật tiền xử lý cũng nằm trong tệp đó. Test kiểm tra hai bên cho cùng token, cùng xác suất và cùng văn bản đã che.
 
-<sub>† Logistic Regression và SVM chạy ở phiên bản 1 (`data/3_processed_data_v1`), các mô hình còn lại ở phiên bản 2. Hai tập test có chung 2.621 bình luận gốc nhưng khác cách tiền xử lý và khác 379 mẫu tăng cường, nên so sánh giữa hai nhóm chỉ mang tính tham khảo.</sub>
+## Kết quả
 
-<p align="center"><img src="results/so_sanh_model.png" alt="So sánh Accuracy và F1-macro của 5 mô hình học sâu" width="90%"></p>
+### Điểm thật thấp hơn điểm đã nộp
 
-### F1-score theo từng nhãn
+Cùng mô hình, cùng cách tiền xử lý, chỉ đổi thứ tự chia tập và tăng cường dữ liệu:
 
-| Mô hình | `clean` | `offensive` | `hate_speech` | `spam` |
-|---|:-:|:-:|:-:|:-:|
-| **TextCNN** | 0,58 | **0,55** | **0,83** | 0,55 |
-| XLM-RoBERTa | **0,63** | 0,53 | 0,69 | **0,58** |
-| BiLSTM | 0,58 | 0,49 | 0,76 | 0,54 |
-| PhoBERT | 0,61 | 0,51 | 0,68 | 0,56 |
-| LSTM | 0,59 | 0,44 | 0,64 | 0,53 |
+<p align="center"><img src="reports/figures/leakage_impact.png" alt="F1 giảm khi chia tập đúng cách: SVM từ 0,60 xuống 0,46, riêng nhãn thù ghét từ 0,76 xuống 0,37" width="82%"></p>
 
-- **TextCNN dẫn đầu** nhờ bắt tốt các cụm từ ngắn mang tính phân loại mạnh.
-- **`offensive` khó nhất** với mọi mô hình học sâu, do ranh giới mờ với `clean` và `spam`.
-- **`hate_speech` cao bất thường** một phần vì dữ liệu tăng cường. Hãy đọc phần [Hạn chế](#%EF%B8%8F-hạn-chế) trước khi trích dẫn con số này.
+### So sánh mô hình
 
-### Ma trận nhầm lẫn và đường Precision-Recall của TextCNN
+<p align="center"><img src="reports/figures/model_comparison.png" alt="So sánh năm mô hình trên bốn thước đo" width="100%"></p>
 
-<p align="center"><img src="results/eval_TextCNN.png" alt="Ma trận nhầm lẫn và đường Precision-Recall của TextCNN" width="95%"></p>
+| Mô hình | Tham số | Test nhóm, F1-macro | 500 mẫu người gán, Kappa | ViHOS, F1 / AUROC | ViCTSD, AUROC | Tìm cụm từ, F1 |
+|---|--:|:-:|:-:|:-:|:-:|:-:|
+| Danh sách từ cấm | 0 | 0,143 | 0,085 | 0,613 / 0,652 | 0,510 | 0,144 |
+| TF-IDF + Logistic Regression | | **0,538** | **0,285** | 0,716 / 0,814 | 0,631 | |
+| ViToxicCNN, học nhãn gốc | 2,6 triệu | 0,481 | 0,253 | 0,877 / 0,947 | 0,682 | 0,634 |
+| **ViToxicCNN chưng cất (bản web)** | 2,6 triệu | 0,513 | 0,281 | **0,888** / **0,957** | 0,680 | 0,615 |
+| ViSoBERT tinh chỉnh | 98,2 triệu | 0,522 | 0,271 | 0,882 / **0,957** | **0,705** | **0,669** |
 
-<details>
-<summary><b>Xem biểu đồ của các mô hình khác</b></summary>
+- **Mô hình web ngang ViSoBERT với khoảng 1/38 số tham số.** Chênh lệch giữa hai mô hình nằm trong khoảng tin cậy ở ba thước đo đầu; ViSoBERT nhỉnh hơn ở ViCTSD và ở việc tìm cụm từ.
+- **Trên nhãn LLM, mô hình tuyến tính vẫn cao nhất.** Nó chỉ học nhãn LLM, còn các mạng phải dung hòa với nhãn người của ViHOS. Khi chấm bằng nhãn người trên ViHOS, thứ tự đảo ngược rõ rệt. Lưu ý mô hình tuyến tính không được học ViHOS.
+- **Chưng cất có ích**: cùng kiến trúc, F1 trên test tăng từ 0,481 lên 0,513.
+- **Che từ ưu tiên chính xác**: 83% token bị che là đúng, đổi lại chỉ tìm được 49% số token được đánh dấu.
 
-| Mô hình | Đánh giá trên tập test | Quá trình huấn luyện |
-|---|---|---|
-| TextCNN | (hình ở trên) | ![](results/history_TextCNN.png) |
-| XLM-RoBERTa | ![](results/eval_XLM-RoBERTa.png) | ![](results/history_XLM-RoBERTa.png) |
-| BiLSTM | ![](results/eval_BiLSTM.png) | ![](results/history_BiLSTM.png) |
-| PhoBERT | ![](results/eval_PhoBERT.png) | ![](results/history_PhoBERT.png) |
-| LSTM | ![](results/eval_LSTM.png) | ![](results/history_LSTM.png) |
+F1-macro ở cột đầu tính trên phân bố tự nhiên với trọng số để mỗi nhãn đóng góp ngang nhau, nên so được với tập test cân bằng của môn học. Số liệu đầy đủ, gồm khoảng tin cậy và ma trận nhầm lẫn, ở [`reports/metrics/results.json`](reports/metrics/results.json).
 
-Với PhoBERT và XLM-RoBERTa, đường "Train Acc" bằng 0 vì Hugging Face Trainer không ghi lại chỉ số này.
+### Nhãn là giới hạn lớn nhất
 
-</details>
+<p align="center"><img src="reports/figures/confusion.png" alt="Trong 125 câu LLM gán thù ghét, hai người gán lại chỉ đồng ý 22% và 2%" width="92%"></p>
 
-## 📊 Dữ liệu
+Trong 125 câu LLM gán `hate_speech`, hai thành viên chỉ đồng ý lần lượt 28 và 3 câu; hai người cũng chỉ đồng thuận với nhau ở mức Kappa 0,34. Từ tiêu biểu của nhãn `offensive` là "hủy đơn", "đặt xe", "tài xế": LLM đã xem nhiều lời phàn nàn là xúc phạm. Muốn tiến xa hơn, việc cần làm trước tiên là gán nhãn lại.
 
-| Nguồn | Thu thập | Sau khi lọc | Có nhãn hợp lệ |
-|---|--:|--:|--:|
-| Google Play | 43.649 | 30.354 | 30.281 |
-| YouTube | 14.912 | 12.472 | 12.408 |
-| **Tổng** | **58.561** | **42.826** | **42.689** |
+## Cài đặt
 
-**Ứng dụng:** Shopee, Duolingo, Grab, Facebook, LingoDeer, Zalo, ELSA Speak, YouTube, Cake, Memrise, ZaloPay.
-
-Bước lọc bỏ bình luận trùng, không có ký tự tiếng Việt, ngắn hơn 3 từ hoặc dài hơn 300 từ. Có 137 bình luận bị loại vì LLM không trả về nhãn hợp lệ.
-
-### Cân bằng nhãn
-
-| Nhãn | Trước | Sau | Cách xử lý |
-|---|--:|--:|---|
-| `clean` | 22.831 (53,5%) | 7.500 | Undersampling |
-| `offensive` | 8.479 (19,9%) | 7.500 | Undersampling |
-| `spam` | 7.769 (18,2%) | 7.500 | Undersampling |
-| `hate_speech` | 3.610 (8,5%) | 7.500 | Thêm 3.890 mẫu bằng EDA |
-
-<p align="center"><img src="data/3_processed_data/can_bang_du_lieu.png" alt="Phân bố nhãn trước và sau khi cân bằng" width="85%"></p>
-
-Dữ liệu cân bằng được chia phân tầng thành train 24.000, validation 3.000 và test 3.000.
-
-### Chất lượng nhãn
-
-500 mẫu (125 mẫu mỗi nhãn) được hai thành viên gán lại độc lập:
-
-| Cặp so sánh | Cohen's Kappa |
-|---|:-:|
-| Người 1 và Người 2 | 0,3352 |
-| LLM và Người 1 | 0,5760 |
-| LLM và Người 2 | 0,3280 |
-
-Bất đồng chủ yếu nằm ở ranh giới `clean` và `offensive`. Sau bước này, nhóm bổ sung quy tắc "phàn nàn không có từ tục thì là `clean`" và dùng nhãn của LLM làm nhãn chuẩn.
-
-## 🧠 Mô hình
-
-| Mô hình | Cấu hình | Huấn luyện |
-|---|---|---|
-| LSTM | Embedding 256, hidden 512, 2 lớp, dropout 0,4 | 15 epoch, batch 64, AdamW, lr 5e-4 |
-| BiLSTM | Như LSTM, đọc hai chiều | 15 epoch, batch 64, AdamW, lr 5e-4 |
-| TextCNN | Embedding 256, 256 filter cho mỗi kích thước 2, 3, 4, 5, dropout 0,4 | 15 epoch, batch 64, AdamW, lr 5e-4 |
-| PhoBERT | `vinai/phobert-base` | 10 epoch, batch 32, lr 1e-5, warmup 500 bước |
-| XLM-RoBERTa | `xlm-roberta-base` | 10 epoch, batch 32, lr 1e-5, warmup 500 bước |
-| Logistic Regression, SVM | TF-IDF unigram + bigram, tối đa 50.000 đặc trưng | `C=1.0`, `class_weight='balanced'` |
-
-Độ dài chuỗi tối đa của các mô hình học sâu là 128 token. Trọng số tốt nhất được chọn theo F1-macro trên tập validation.
-
-<sub>Cấu hình lấy từ notebook `Tuan4_v2.ipynb`, là lần chạy tạo ra kết quả ở trên. Báo cáo PDF ghi learning rate của PhoBERT là 2e-5; đó là cấu hình của phiên bản 1.</sub>
-
-## 📁 Cấu trúc thư mục
-
-```text
-.
-├── notebooks/
-│   ├── Tuan1_Crawl_Data.ipynb        # Thu thập và lọc dữ liệu
-│   ├── Tuan2_Gan_Nhan.ipynb          # Gán nhãn bằng LLM, tính Cohen's Kappa
-│   ├── Tuan3_v2.ipynb                # Tiền xử lý, cân bằng, chia dữ liệu (bản cuối)
-│   ├── Tuan4_v2.ipynb                # Huấn luyện 5 mô hình học sâu (bản cuối)
-│   ├── Tuan3_Tien_Xu_Ly.ipynb        # Phiên bản 1
-│   └── Tuan4_Train_Models.ipynb      # Phiên bản 1, có Logistic Regression và SVM
-├── data/
-│   ├── 1_raw_data/                   # Dữ liệu thô
-│   ├── 2_labeled_data/               # Dữ liệu đã gán nhãn, 500 mẫu kiểm tra, Kappa
-│   ├── 3_processed_data/             # Train / val / test bản cuối
-│   └── 3_processed_data_v1/          # Train / val / test phiên bản 1
-├── results/                          # Bảng so sánh và biểu đồ bản cuối
-│   └── v1/                           # Kết quả phiên bản 1
-├── docs/
-│   ├── Labeling_Guideline.md
-│   └── Nhom8_BaoCaoCuoiKy.pdf, .docx
-└── requirements.txt
+```bash
+git clone https://github.com/Khanhnlenguyen/vietnamese-toxic-comment-classification.git
+cd vietnamese-toxic-comment-classification
+pip install -e ".[api]"
 ```
 
-## 🚀 Cách chạy
-
-Các notebook được viết cho **Google Colab** và đọc dữ liệu từ Google Drive.
-
-1. Tải repo về (**Code → Download ZIP**) và giải nén.
-2. Tạo thư mục `DeepLearning_CuoiKy` trong **My Drive**, rồi chép toàn bộ nội dung của `data/` vào đó.
-3. Mở notebook bằng Colab, chọn **Runtime → Change runtime type → T4 GPU**.
-4. Chạy phần bạn cần:
-
-| Mục đích | Notebook | Cần có |
-|---|---|---|
-| Huấn luyện lại mô hình học sâu | `Tuan4_v2.ipynb` | `3_processed_data/` |
-| Chạy lại Logistic Regression và SVM | `Tuan4_Train_Models.ipynb` | Đổi `PROC_DIR` thành `3_processed_data_v1` |
-| Tạo lại tập train / val / test | `Tuan3_v2.ipynb` | `2_labeled_data/`, sửa `BASE_DIR` thành đường dẫn Drive của bạn |
-| Gán nhãn lại từ đầu | `Tuan2_Gan_Nhan.ipynb` | Khóa OpenRouter trong Colab Secrets, tên `OPENROUTER_API_KEY` |
-| Thu thập dữ liệu mới | `Tuan1_Crawl_Data.ipynb` | Kết quả sẽ khác vì bình luận thay đổi theo thời gian |
-
-Muốn dùng riêng dữ liệu trên máy:
+**Python** (chỉ cần NumPy và `regex`):
 
 ```python
-import pandas as pd
+from vitoxic import ToxicClassifier
 
-train = pd.read_csv("data/3_processed_data/train.csv")
-X, y = train["text_clean"].fillna(""), train["label"]
+clf = ToxicClassifier.load()
+r = clf.predict("App này ngu vl, bug hoài mà không chịu sửa")
+
+r.label                       # 'offensive'
+r.probabilities["offensive"]  # 0.80
+r.masked                      # 'App này n** v*, bug hoài mà không chịu sửa'
 ```
 
-> Repo không kèm trọng số mô hình vì checkpoint vượt giới hạn 100 MB mỗi tệp của GitHub. TextCNN có thể huấn luyện lại trong vài phút.
+**Dòng lệnh**
 
-## ⚠️ Hạn chế
+```bash
+vitoxic "Đ.m làm ăn kiểu gì v.c.l"
+vitoxic --file binh_luan.txt --json > ket_qua.jsonl
+```
 
-- **Rò rỉ dữ liệu ở lớp `hate_speech`.** Mẫu EDA được sinh *trước* khi chia tập, nên biến thể của cùng một câu có thể nằm ở cả train và test. Khi đối chiếu, **570/750 (76%)** mẫu `hate_speech` trong tập test trùng từ 80% trở lên với một câu cùng nhãn trong tập train; ở ba nhãn còn lại, tỷ lệ này dưới 3%. Vì vậy F1 của `hate_speech` và F1-macro chung nhiều khả năng cao hơn thực tế. Cách khắc phục là chia tập trước, rồi chỉ tăng cường trên tập train.
-- **Nhãn còn nhiễu.** Kappa giữa hai người chỉ đạt 0,3352, và nhãn huấn luyện do LLM gán.
-- **Lỗi chuẩn hóa từ tục.** Phép thay chuỗi trong `Tuan3_v2.ipynb` không xét ranh giới từ, nên làm dính hoặc biến đổi sai một số từ bình thường ("lúc chụp" thành "lúcchụp"). Lỗi này ảnh hưởng **2.003/20.883 (9,6%)** bình luận gốc trong tập train.
-- **Chưa vượt 0,7 F1-macro**, nên mô hình chưa phù hợp để kiểm duyệt tự động trong thực tế.
-- **Phạm vi hẹp**: chỉ có Google Play và YouTube, mỗi bình luận chỉ một nhãn.
+**REST API và trang web**
 
-### Hướng phát triển
+```bash
+uvicorn api.main:app            # web ở http://localhost:8000, tài liệu API ở /docs
+curl -X POST localhost:8000/predict -H "Content-Type: application/json" -d '{"text": "đồ ngu"}'
+```
 
-- Sửa bước chuẩn hóa, chia tập trước khi tăng cường, rồi đánh giá lại toàn bộ mô hình.
-- Gán nhãn với ít nhất 3 người và biểu quyết.
-- Thử back-translation hoặc paraphrasing thay cho EDA.
-- Thử focal loss và các mô hình tiếng Việt mới hơn.
-- Xây dựng demo hoặc API.
+**Docker**
 
-## 👥 Nhóm thực hiện
+```bash
+docker build -t vitoxic . && docker run -p 8000:8000 vitoxic
+```
 
-**Nhóm 8, lớp DHKHMT19A**
+## Chạy lại thực nghiệm
 
-- Huỳnh Quốc Anh
-- Trần Quang Hưng
-- Nguyễn Lê Nguyên Khánh
+```bash
+pip install -e ".[api,dev,train]"
+make train    # chia tập, đo rò rỉ, huấn luyện, đánh giá, dựng số liệu cho web
+make test
+```
 
-**Giảng viên hướng dẫn:** TS. Đặng Thị Phúc
+Toàn bộ mất khoảng 2 giờ trên CPU 2 nhân có AMX, nhanh hơn nhiều nếu có GPU. ViHOS, ViCTSD và ViSoBERT được tải từ Hugging Face khi chạy, không đi kèm repo.
 
-## 📚 Tài liệu tham khảo
+| Bước | Script | Kết quả |
+|---|---|---|
+| Chia tập | `scripts/make_splits.py` | `data/4_leakfree_v3/splits.csv` |
+| Đo rò rỉ | `scripts/audit_leakage.py` | `reports/metrics/audit.json` |
+| Huấn luyện thầy | `scripts/train_teacher.py` | `models/teacher/model.pt` |
+| Chưng cất | `scripts/train_student.py` | `models/teacher/student.pt` |
+| Đánh giá, xuất mô hình | `scripts/evaluate_all.py` | `reports/metrics/results.json`, `web/model/` |
+| Số liệu và hình | `scripts/build_site_data.py`, `scripts/make_figures.py` | `web/data/site.json`, `reports/figures/` |
 
-- Nguyen et al. (2021), [Constructive and Toxic Speech Detection for Open-domain Social Media Comments in Vietnamese](https://arxiv.org/abs/2103.10069)
-- Nguyen & Nguyen (2020), [PhoBERT: Pre-trained Language Models for Vietnamese](https://aclanthology.org/2020.findings-emnlp.92/)
-- Conneau et al. (2020), [Unsupervised Cross-lingual Representation Learning at Scale](https://arxiv.org/abs/1911.02116)
-- Kim (2014), [Convolutional Neural Networks for Sentence Classification](https://aclanthology.org/D14-1181/)
-- Wei & Zou (2019), [EDA: Easy Data Augmentation Techniques](https://aclanthology.org/D19-1670/)
+## Cấu trúc thư mục
 
-Danh sách đầy đủ nằm trong [báo cáo](docs/Nhom8_BaoCaoCuoiKy.pdf).
+```text
+├── src/vitoxic/        Thư viện: tiền xử lý, chia dữ liệu, mô hình, đánh giá, suy luận
+├── scripts/            Các bước thực nghiệm, chạy được độc lập
+├── web/                Trang web tĩnh, mô hình int8 và bộ suy luận JavaScript
+├── api/                REST API (FastAPI)
+├── tests/              35 test, gồm kiểm tra Python và JavaScript khớp nhau
+├── reports/            Số liệu và hình của phiên bản 3
+├── data/               Dữ liệu thô, đã gán nhãn, các cách chia tập
+├── notebooks/, results/  Notebook và kết quả của bản nộp môn học
+└── docs/               Model card, data card, guideline gán nhãn, báo cáo
+```
 
----
+## Giới hạn
 
-<sub>**Lưu ý về nội dung:** dữ liệu chứa ngôn từ tục tĩu, xúc phạm và thù ghét do người dùng Internet viết, chỉ dùng cho học tập và nghiên cứu, không thể hiện quan điểm của nhóm.</sub>
+- Nhãn `hate_speech` kém tin cậy nhất. Không dùng để kết luận về một người hay tự động xử phạt.
+- Hiệu năng giảm rõ ở văn phong khác: trên bình luận báo điện tử (ViCTSD), AUROC chỉ còn 0,68.
+- Khó nhận ra mỉa mai và lời xúc phạm không dùng từ tục.
+- 500 mẫu người gán chỉ có hai người, nên thước đo này có khoảng tin cậy rộng.
+- Dữ liệu chứa ngôn từ tục tĩu và thù ghét do người dùng Internet viết, chỉ dùng cho học tập và nghiên cứu.
+
+## Nhóm thực hiện
+
+Nhóm 8, lớp DHKHMT19A, Khoa Công nghệ Thông tin, Trường Đại học Công nghiệp TP.HCM: **Huỳnh Quốc Anh**, **Trần Quang Hưng**, **Nguyễn Lê Nguyên Khánh**. Giảng viên hướng dẫn: TS. Đặng Thị Phúc.
+
+## Tài liệu tham khảo
+
+- Hoang và cộng sự (2023), [ViHOS: Hate Speech Spans Detection for Vietnamese](https://aclanthology.org/2023.eacl-main.47/)
+- Nguyen và cộng sự (2023), [ViSoBERT: A Pre-Trained Language Model for Vietnamese Social Media Text Processing](https://aclanthology.org/2023.emnlp-main.315/)
+- Nguyen và cộng sự (2021), [Constructive and Toxic Speech Detection for Open-domain Social Media Comments in Vietnamese](https://arxiv.org/abs/2103.10069)
+- Wei và Zou (2019), [EDA: Easy Data Augmentation Techniques](https://aclanthology.org/D19-1670/)
+
+Tài liệu của các mô hình dùng ở môn học nằm trong [bản nộp](docs/COURSEWORK.md#-tài-liệu-tham-khảo).
