@@ -42,18 +42,10 @@ Khi một bình luận có nhiều yếu tố, nhãn được chọn theo thứ 
 
 ## 🔄 Quy trình
 
-```mermaid
-flowchart LR
-    A["Google Play<br/>11 ứng dụng"] --> C["Lọc sơ bộ<br/>42.826 bình luận"]
-    B["YouTube<br/>10 video"] --> C
-    C --> D["Gán nhãn<br/>LLaMA 3.1 8B"]
-    D --> E["Kiểm tra 500 mẫu<br/>Cohen's Kappa"]
-    D --> F["Tiền xử lý<br/>42.689 bình luận"]
-    F --> G["Cân bằng<br/>4 × 7.500"]
-    G --> H["Chia 80 / 10 / 10"]
-    H --> I["Huấn luyện"]
-    I --> J["Đánh giá<br/>F1-macro"]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/toxic-dataflow-dark.svg">
+  <img src="docs/images/toxic-dataflow.svg" alt="Từ 58.561 bình luận thô, qua lọc, gán nhãn và tiền xử lý còn 42.689, cân bằng về 4 nhãn, mỗi nhãn 7.500, rồi huấn luyện 7 mô hình" width="100%">
+</picture>
 
 ## 🏆 Kết quả
 
