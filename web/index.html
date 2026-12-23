@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chấm bình luận: phân loại bình luận độc hại tiếng Việt</title>
+    <meta
+      name="description"
+      content="Viết một bình luận tiếng Việt, mô hình xếp vào bốn nhãn và gạch chân đúng từ độc hại. Chạy ngay trong trình duyệt, không gửi dữ liệu đi đâu."
+    />
+    <meta property="og:title" content="Chấm bình luận" />
+    <meta property="og:description" content="Mô hình học sâu chấm bình luận tiếng Việt ngay trong trình duyệt." />
+    <meta property="og:image" content="https://cham-binh-luan.netlify.app/og.png" />
+    <meta property="og:url" content="https://cham-binh-luan.netlify.app/" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#eeecf8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#10231e" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/playwrite-vn.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/theme.js"></script>
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#thu">Bỏ qua, tới phần chấm thử</a>
+    <header class="bar">
+      <a class="brand" href="#thu">Chấm bình luận</a>
+      <nav aria-label="Các phần của trang">
+        <a href="#hang-loat">Chấm hàng loạt</a>
+        <a href="#ket-qua">Kết quả</a>
+        <a href="#du-lieu">Dữ liệu</a>
+        <a href="#gioi-han">Giới hạn</a>
+      </nav>
+      <button id="theme" type="button" class="quiet">Bảng đen</button>
+    </header>
+
+    <main>
+      <section id="thu" class="hero">
+        <div class="lead">
+          <h1>Viết một bình luận, máy sẽ chấm.</h1>
+          <p>
+            Mô hình đọc tiếng Việt kiểu mạng xã hội, xếp bình luận vào bốn nhãn và gạch chân đúng từ
+            khiến nó độc hại. Mọi thứ chạy trên máy bạn, không chữ nào được gửi đi.
+          </p>
+        </div>
+
+        <div class="paper">
+          <div class="verdict" aria-live="polite">
+            <div class="grade">
+              <span class="cap" id="grade-label">Điểm văn minh</span>
+              <output id="grade" class="pen" aria-labelledby="grade-label">…</output>
+            </div>
+            <div class="remark">
+              <span class="cap">Lời phê</span>
+              <p id="remark" class="pen">Đang chuẩn bị bút chấm…</p>
+            </div>
+          </div>
+          <div class="sheet">
+            <div id="mirror" class="writing" aria-hidden="true"></div>
+            <textarea
+              id="input"
+              class="writing"
+              rows="3"
+              maxlength="2000"
+              spellcheck="false"
+              aria-label="Bình luận cần chấm"
+              placeholder="Viết bình luận vào đây…"
+            ></textarea>
+          </div>
+          <div class="under">
+            <ul id="bars" class="bars" aria-label="Xác suất từng nhãn"></ul>
+            <div class="masked">
+              <span class="cap">Bản đã che</span>
+              <p id="masked"></p>
+              <div class="row">
+                <button id="copy" type="button">Chép bản đã che</button>
+                <span id="speed" class="note"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="samples">
+          <span class="note">Thử với câu có sẵn:</span>
+          <div id="samples" class="chips"></div>
+        </div>
+      </section>
+
+      <section id="hang-loat">
+        <h2>Chấm hàng loạt</h2>
+        <p class="intro">
+          Dán mỗi dòng một bình luận, hoặc mở tệp <code>.csv</code> / <code>.txt</code>. Với CSV, cột
+          tên <code>text</code>, <code>comment</code> hoặc <code>content</code> được dùng; nếu không
+          có thì lấy cột đầu tiên.
+        </p>
+        <textarea id="batch-input" rows="6" aria-label="Danh sách bình luận, mỗi dòng một câu"
+          placeholder="Mỗi dòng một bình luận"></textarea>
+        <div class="row">
+          <button id="batch-run" type="button" class="primary">Chấm tất cả</button>
+          <label class="button" for="batch-file">Mở tệp</label>
+          <input id="batch-file" type="file" accept=".csv,.txt,text/csv,text/plain" class="visually-hidden" />
+          <button id="batch-sample" type="button">Dùng danh sách mẫu</button>
+          <span id="batch-status" class="note" role="status"></span>
+        </div>
+        <div id="batch-output" hidden>
+          <div id="batch-summary"></div>
+          <div class="row">
+            <label>Chỉ xem nhãn <select id="batch-filter"></select></label>
+            <button id="batch-download" type="button">Tải kết quả CSV</button>
+          </div>
+          <div class="scroll">
+            <table id="batch-table">
+              <thead><tr><th>Nhãn</th><th class="num">Độc hại</th><th>Bình luận</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="ket-qua">
+        <h2>Điểm thật thấp hơn điểm đã nộp</h2>
+        <p class="intro" id="audit-text"></p>
+        <figure id="audit-chart"></figure>
+
+        <h3>So sánh các mô hình</h3>
+        <div class="row">
+          <label>Thước đo <select id="metric"></select></label>
+        </div>
+        <p class="intro" id="metric-text"></p>
+        <figure id="model-chart"></figure>
+
+        <h3>Mô hình nhầm ở đâu</h3>
+        <div class="row">
+          <label>Mô hình <select id="confusion-model"></select></label>
+        </div>
+        <figure id="confusion-chart"></figure>
+      </section>
+
+      <section id="du-lieu">
+        <h2>Người và máy chưa thống nhất thế nào là độc hại</h2>
+        <p class="intro" id="human-text"></p>
+        <figure id="human-chart"></figure>
+
+        <h3>Nguồn bình luận</h3>
+        <figure id="source-chart"></figure>
+
+        <h3>Từ đặc trưng của từng nhãn</h3>
+        <p class="intro">
+          Từ xuất hiện trong một nhãn nhiều hơn hẳn các nhãn khác. Từ tục được che, bấm để xem.
+        </p>
+        <div id="terms" class="terms"></div>
+        <button id="reveal" type="button" aria-pressed="false">Hiện từ bị che</button>
+      </section>
+
+      <section id="gioi-han">
+        <h2>Nên và không nên dùng vào việc gì</h2>
+        <div class="columns">
+          <div>
+            <h3>Hợp để</h3>
+            <ul>
+              <li>Sắp thứ tự bình luận cho người kiểm duyệt đọc trước.</li>
+              <li>Che từ tục trước khi hiển thị.</li>
+              <li>Học và so sánh cách làm bài toán phân loại văn bản tiếng Việt.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Không hợp để</h3>
+            <ul>
+              <li>Tự động khóa tài khoản hoặc xóa bình luận mà không có người xem lại.</li>
+              <li>Kết luận ai đó phát ngôn thù ghét. Nhãn này kém tin cậy nhất.</li>
+              <li>Đọc hàm ý mỉa mai hoặc xúc phạm không dùng từ tục.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Đồ án môn Học sâu của Nhóm 8, lớp DHKHMT19A, Trường Đại học Công nghiệp TP.HCM: Huỳnh Quốc
+        Anh, Trần Quang Hưng, Nguyễn Lê Nguyên Khánh. Phiên bản 3 mở rộng từ bài đã nộp tháng 5/2026.
+      </p>
+      <p>
+        Dữ liệu và mô hình bên thứ ba:
+        <a href="https://aclanthology.org/2023.eacl-main.47/">ViHOS</a>,
+        <a href="https://arxiv.org/abs/2103.10069">ViCTSD</a>,
+        <a href="https://aclanthology.org/2023.emnlp-main.315/">ViSoBERT</a>. Chỉ dùng cho học tập và
+        nghiên cứu.
+      </p>
+    </footer>
+    <div id="tip" role="tooltip" hidden></div>
+  </body>
+</html>
