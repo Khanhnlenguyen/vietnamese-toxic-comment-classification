@@ -3,3 +3,8 @@
 *.png binary
 *.pdf binary
 *.docx binary
+*.bin binary
+*.woff2 binary
+
+# Thanh Languages trên GitHub chỉ tính code đang chạy, không tính notebook của bản nộp môn học.
+notebooks/** linguist-documentation
