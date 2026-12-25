@@ -22,6 +22,7 @@ TRICKY = [
     "từ " * 450,
     "(+84) 912.345.678 và 113",
     "<url> <b>x</b> < >",
+    "đồ n.g.u, 𝗻𝗴𝘂 quá, ｎｇｕ thật, n̶g̶u̶ và nguу với đ*o c_h_ó",
 ]
 
 
@@ -44,12 +45,14 @@ def tiny_model(tmp_path_factory):
     for i, k in enumerate((1, 3, 5)):
         state |= {f"convs.{i}.weight": r(hidden, dim, k), f"convs.{i}.bias": r(hidden)}
     state |= {"mix.weight": r(top, 3 * hidden, 3), "mix.bias": r(top)}
+    for i in range(2):
+        state |= {f"wide.{i}.weight": r(top, top, 3), f"wide.{i}.bias": r(top)}
     state |= {"token_out.weight": r(1, top), "token_out.bias": r(1)}
     state |= {"class_out.weight": r(4, 2 * top + 1), "class_out.bias": r(4)}
     out = tmp_path_factory.mktemp("model")
     export(
         state,
-        {"dim": dim, "buckets": buckets},
+        {"dim": dim, "buckets": buckets, "wide": [2, 5]},
         vocab,
         out,
         span_rule={"low": 0.45, "high": 0.6, "gate": 0.5},

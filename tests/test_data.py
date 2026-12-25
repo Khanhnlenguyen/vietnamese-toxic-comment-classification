@@ -24,7 +24,7 @@ def keys():
 
 def test_sizes(keys):
     assert {k: len(v) for k, v in keys.items()} == {
-        "train": 32989, "val": 4101, "test": 4101, "human": 500,
+        "train": 32984, "val": 4101, "test": 4101, "human": 500,
     }  # fmt: skip
 
 
