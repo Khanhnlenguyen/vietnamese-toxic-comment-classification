@@ -17,29 +17,40 @@ LLaMA 3.1 8B gán nhãn theo [guideline của nhóm](Labeling_Guideline.md). Hai
 
 Kappa giữa hai người là 0,335. Trong những câu hai người thống nhất, LLM đúng 86%.
 
-## Cách chia tập phiên bản 3
+## Cách chia tập
 
 [`data/4_leakfree_v3/splits.csv`](../data/4_leakfree_v3/splits.csv) có ba cột `STT, label, split`, ghép với `DATA_LABELED.csv` qua `STT`.
 
 | Tập | Số câu | Ghi chú |
 |---|--:|---|
-| `train` | 32.989 | |
+| `train` | 32.984 |  |
 | `val` | 4.101 | Chọn mô hình |
 | `test` | 4.101 | Phân bố nhãn tự nhiên |
 | `human` | 500 | Có nhãn của hai người, không dùng để huấn luyện hay chọn mô hình |
-| `dropped` | 998 | Trùng hoặc gần trùng giữa các tập, hoặc không còn chữ sau chuẩn hóa |
+| `dropped` | 1.003 | Trùng hoặc gần trùng giữa các tập, hoặc không còn chữ sau chuẩn hóa |
 
-Các câu chỉ khác nhau ở dấu câu, emoji, chữ hoa hoặc ký tự lặp được gộp thành một nhóm và luôn nằm cùng một tập. Câu train có độ tương đồng Jaccard theo từ 0,8 trở lên với bất kỳ câu nào trong val, test hoặc human đều bị bỏ. `tests/test_data.py` kiểm tra điều này.
+Các câu chỉ khác nhau ở dấu câu, emoji, chữ hoa hoặc ký tự lặp được gộp thành một nhóm và luôn nằm cùng một tập. Câu train có độ tương đồng Jaccard theo từ 0,8 trở lên với bất kỳ câu nào trong val, test hoặc human đều bị bỏ. Val, test và human giữ nguyên từ phiên bản 3 để điểm các phiên bản so được với nhau. `tests/test_data.py` kiểm tra những điều này.
 
 ## Dữ liệu bên ngoài
 
 | Bộ | Vai trò | Giấy phép |
 |---|---|---|
 | [ViHOS](https://huggingface.co/datasets/phusroyal/ViHOS) | Huấn luyện, chọn ngưỡng, đánh giá | MIT |
+| [ViHSD](https://huggingface.co/datasets/visolex/ViHSD) | Huấn luyện, chọn cấu hình, đánh giá | Chỉ dùng cho nghiên cứu |
 | [ViCTSD](https://huggingface.co/datasets/tarudesu/ViCTSD) | Chỉ đánh giá | Chỉ dùng cho nghiên cứu |
 
-Hai bộ này được tải khi chạy, không phân phối lại trong repo.
+Các bộ này được tải khi chạy, không phân phối lại trong repo.
+
+ViHOS lấy câu từ chính ViHSD, nên hai bộ trùng nhau nhiều. Câu có ở cả hai được gộp làm một, giữ cả cụm từ đánh dấu lẫn mức độc hại. Mọi câu dùng để dạy trò, lấy từ nhóm hay từ hai bộ này, đều không gần trùng với câu nào trong các đề thi.
+
+Riêng thầy a được huấn luyện trước khi có bước lọc này nên đã học trọn ViHOS train. Để điểm không bị ảnh hưởng:
+
+- 30 câu ViHOS test gần trùng với phần đó bị loại khỏi đề, còn 1.076 câu.
+- Trên ViHSD test, dòng "Hai thầy" chỉ dùng thầy b. Đề giữ nguyên 6.680 câu để tỷ lệ độc hại đúng như thực tế.
+- Trò có học nhãn mềm của thầy a, nên được chấm thêm trên 5.442 câu ViHSD test không gần trùng với ViHOS train: AUROC 0,905, so với 0,917 trên cả đề. Phần so sánh với bản 3 dùng 5.442 câu này.
 
 ## Quyền riêng tư
 
-Dữ liệu thô không có tên người đăng, nhưng nội dung bình luận có thể nhắc tên tài khoản hoặc số điện thoại. Mô hình thay các phần này bằng `<user>` và `<phone>` trước khi học. Trang web chỉ công bố số liệu tổng hợp, không có bình luận gốc. Khi dùng lại dữ liệu cho việc khác, hãy che các phần này trước; hàm `vitoxic.normalize` làm sẵn việc đó.
+Dữ liệu thô không có tên người đăng, nhưng nội dung bình luận có thể nhắc tên tài khoản hoặc số điện thoại. Mô hình thay các phần này bằng `<user>` và `<phone>` trước khi học.
+
+Trang web hiện một phần bình luận gốc ở mục Thi chấm, Trực lớp và Bản đồ (96 câu và 1.500 câu). Các câu này chỉ lấy từ đánh giá ứng dụng trên Google Play, và đã bỏ mọi câu có tài khoản, số điện thoại, đường dẫn, email, dãy số dài hoặc cụm giống tên người ([`build_site_data.py`](../scripts/build_site_data.py)). Bộ lọc dựa trên luật nên vẫn có thể sót.
