@@ -79,8 +79,9 @@ def test_security_policy_blocks_nothing_the_page_needs(play, site):
 
 def test_grading_and_tabs(page):
     page.fill("#input", "Đ.m làm ăn kiểu gì v.c.l, trả tiền đây")
+    # Câu mẫu ban đầu cũng có con dấu này, nên phải chờ đúng bản che của câu mới.
+    page.get_by_text("Đ.* làm ăn kiểu gì v.*.*, trả tiền đây", exact=True).wait_for()
     page.wait_for_selector(".stamp.bad")
-    assert page.inner_text("#masked") == "Đ.* làm ăn kiểu gì v.*.*, trả tiền đây"
     page.wait_for_selector("#inspect-panel .word")
     page.click("#tab-fix")
     page.wait_for_selector("#inspect-panel del")
