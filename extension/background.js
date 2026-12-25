@@ -34,7 +34,7 @@ chrome.runtime.onMessage.addListener((message, sender, reply) => {
     return true; // trả lời bất đồng bộ
   }
   if (message.type === "count" && sender.tab) {
-    chrome.action.setBadgeBackgroundColor({ color: "#cc1b36", tabId: sender.tab.id });
+    chrome.action.setBadgeBackgroundColor({ color: "#c8232c", tabId: sender.tab.id });
     chrome.action.setBadgeText({ text: message.count ? String(message.count) : "", tabId: sender.tab.id });
   }
   return false;

@@ -8,23 +8,23 @@
 
 :root {
   color-scheme: light;
-  --desk: #eeecf8;          /* mặt bàn */
-  --paper: #fdfdff;         /* giấy */
-  --ly: #e6e3f7;            /* ô ly nhỏ */
-  --ly-major: #cbc6ee;      /* ô ly lớn */
+  --desk: #f4f6f8;          /* mặt bàn */
+  --paper: #ffffff;         /* giấy */
+  --ly: #e6eff7;            /* ô ly nhỏ */
+  --ly-major: #c5d9ea;      /* ô ly lớn */
   --margin-line: #ef9aa6;   /* đường lề */
-  --ink: #3b2492;           /* mực tím */
-  --pen: #cc1b36;           /* bút đỏ */
-  --text: #1c1732;
-  --muted: #5d5776;
-  --line: #d6d2ea;
-  --track: #e9e7f4;
-  --clean: #00a383;
-  --spam: #257de0;
-  --offensive: #f47230;
-  --hate_speech: #a81e5f;
-  --before: #9a94b8;
-  --heat: 59 36 146;
+  --ink: #1c4e80;           /* mực bút bi xanh */
+  --pen: #c8232c;           /* bút đỏ */
+  --text: #1f2328;
+  --muted: #57606a;
+  --line: #d5dbe1;
+  --track: #e8ecf0;
+  --clean: #2ca02c;
+  --spam: #1f77b4;
+  --offensive: #ff7f0e;
+  --hate_speech: #d62728;
+  --before: #8c959f;
+  --heat: 8 81 156;
   --unit: 48px;
   --sans: "Be Vietnam Pro", system-ui, sans-serif;
   --hand: "Playwrite VN", "Be Vietnam Pro", cursive;
@@ -42,10 +42,10 @@
   --muted: #a6bdb4;
   --line: #2d4d44;
   --track: #21423a;
-  --clean: #00b896;
-  --spam: #4b97ee;
-  --offensive: #e76624;
-  --hate_speech: #b8397d;
+  --clean: #45b649;
+  --spam: #4a9fd8;
+  --offensive: #ff9233;
+  --hate_speech: #e5534b;
   --before: #7f978e;
   --heat: 244 238 194;
 }

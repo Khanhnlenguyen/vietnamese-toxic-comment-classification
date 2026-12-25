@@ -29,9 +29,9 @@ SHEETS = [
     ("Giao diện đẹp, học rất vui", "Lời lẽ sạch sẽ.", "good"),
 ]
 TOTAL = SHEET * len(SHEETS)
-PAPER, INK, PEN, TEXT = "#fdfdff", "#3b2492", "#d81f3c", "#1c1732"
-THEME = {"paper": PAPER, "ink": INK, "pen": PEN, "text": TEXT, "muted": "#5d5776", "line": "#d6d2ea",
-         "ly": "#e9e6f8", "major": "#cbc6ee"}  # fmt: skip
+PAPER, INK, PEN, TEXT = "#ffffff", "#1c4e80", "#d62728", "#1f2328"
+THEME = {"paper": PAPER, "ink": INK, "pen": PEN, "text": TEXT, "muted": "#57606a", "line": "#d5dbe1",
+         "ly": "#e6eff7", "major": "#c5d9ea"}  # fmt: skip
 
 
 class Track:
@@ -97,10 +97,10 @@ def backdrop(g: Drawing, rng: random.Random) -> None:
           '<stop offset=".45" stop-color="#0d2f2b"/><stop offset="1" stop-color="#101d2b"/></linearGradient>'
           '<radialGradient id="gl1"><stop stop-color="#22c9a5" stop-opacity=".55"/><stop offset="1" stop-color="#22c9a5" stop-opacity="0"/></radialGradient>'
           '<radialGradient id="gl2"><stop stop-color="#ff5d4d" stop-opacity=".6"/><stop offset="1" stop-color="#ff5d4d" stop-opacity="0"/></radialGradient>'
-          '<radialGradient id="gl3"><stop stop-color="#7a5cff" stop-opacity=".5"/><stop offset="1" stop-color="#7a5cff" stop-opacity="0"/></radialGradient>'
+          '<radialGradient id="gl3"><stop stop-color="#2f8fd0" stop-opacity=".5"/><stop offset="1" stop-color="#2f8fd0" stop-opacity="0"/></radialGradient>'
           '<linearGradient id="hot" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb072"/><stop offset="1" stop-color="#ff4d5e"/></linearGradient>'
           '<linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff6f80"/><stop offset=".45" stop-color="#e02643"/><stop offset="1" stop-color="#96122a"/></linearGradient>'
-          '<linearGradient id="cap" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6d53d6"/><stop offset=".5" stop-color="#3b2492"/><stop offset="1" stop-color="#1f1254"/></linearGradient>'
+          '<linearGradient id="cap" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4a90c8"/><stop offset=".5" stop-color="#1c4e80"/><stop offset="1" stop-color="#0e2c4a"/></linearGradient>'
           '<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe9a8"/><stop offset="1" stop-color="#c98b1d"/></linearGradient>'
           f'<clipPath id="all"><rect width="{W}" height="{H}" rx="26"/></clipPath>'
           '<filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>'

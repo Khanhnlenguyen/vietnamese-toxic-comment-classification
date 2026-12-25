@@ -17,7 +17,7 @@ import time
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageColor
 from playwright.sync_api import sync_playwright
 
 from vitoxic.config import ROOT
@@ -37,12 +37,10 @@ def picture(raw: bytes) -> Image.Image:
     return Image.open(io.BytesIO(raw)).convert("RGB")
 
 
-def save(image: Image.Image, name: str, colors: int = 256) -> None:
+def save(image: Image.Image, name: str) -> None:
     path = OUT / name
     path.parent.mkdir(exist_ok=True)
-    image.quantize(colors, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(
-        path, optimize=True
-    )
+    image.save(path, optimize=True)
     print(f"{path.relative_to(ROOT)}: {path.stat().st_size / 1024:.0f} KB")
 
 
@@ -59,9 +57,7 @@ def demo(browser, url: str) -> None:
     def film(ms: int) -> None:
         end = time.monotonic() + ms / 1000
         while (start := time.monotonic()) < end:
-            raw = page.screenshot(
-                type="jpeg", quality=92, clip={"x": 0, "y": 76, "width": 1120, "height": 716}
-            )
+            raw = page.screenshot(clip={"x": 0, "y": 76, "width": 1120, "height": 716})
             page.wait_for_timeout(15)
             shots.append((raw, round((time.monotonic() - start) * 1000)))
 
@@ -84,13 +80,19 @@ def demo(browser, url: str) -> None:
         last = image.tobytes()
         frames.append(image)
         times.append(ms)
-    # Bảng màu chung lấy từ ba cảnh, thêm bốn màu nhãn vốn chỉ chiếm vài điểm ảnh.
-    sheet = Image.new("RGB", (840, 537 * 3 + 160))
-    for k, color in enumerate(("#00a383", "#257de0", "#f47230", "#a81e5f")):
-        sheet.paste(color, (210 * k, 537 * 3, 210 * (k + 1), 537 * 3 + 160))
+    # Bảng màu chung: mực, bút đỏ, chữ và màu nhãn pha dần sang trắng, phần còn lại lấy từ ba cảnh.
+    inks = ("#1c4e80", "#c8232c", "#1f2328", "#2ca02c", "#1f77b4", "#ff7f0e", "#d62728")
+    ramps = [
+        tuple(round(c + (255 - c) * k / 12) for c in ImageColor.getrgb(ink))
+        for ink in inks
+        for k in range(12)
+    ]
+    sheet = Image.new("RGB", (840, 537 * 3))
     for k, i in enumerate((len(frames) // 3, len(frames) * 3 // 4, len(frames) - 1)):
         sheet.paste(frames[i], (0, 537 * k))
-    palette = sheet.quantize(160, dither=Image.Dither.NONE)
+    rest = sheet.quantize(255 - len(ramps), dither=Image.Dither.NONE).getpalette()
+    palette = Image.new("P", (1, 1))
+    palette.putpalette([c for color in ramps for c in color] + rest[: 3 * (255 - len(ramps))])
     frames = [f.quantize(palette=palette, dither=Image.Dither.NONE) for f in frames]
     path = OUT / "demo.gif"
     frames[0].save(
@@ -118,7 +120,7 @@ def features(browser, url: str) -> None:
     for name in ("why", "fix", "dodge", "inside"):
         page.click(f"#tab-{name}")
         page.wait_for_timeout(900)
-        save(picture(page.locator("#inspect").screenshot()), f"features/{name}.png", 128)
+        save(picture(page.locator("#inspect").screenshot()), f"features/{name}.png")
     settle(page, "#quiz")
     page.wait_for_selector("#quiz .primary")
     page.click("#quiz .primary")
@@ -126,15 +128,15 @@ def features(browser, url: str) -> None:
         page.locator("#quiz .choices button").nth([0, 0, 0, 0, 0, 0, 0, 0, 2, 0][k]).click()
         page.click("#quiz .primary")
     settle(page, "#quiz")
-    save(picture(page.locator("#quiz .exam").screenshot()), "features/quiz.png", 128)
+    save(picture(page.locator("#quiz .exam").screenshot()), "features/quiz.png")
     page.emulate_media(reduced_motion="no-preference")
     settle(page, ".duty")
     page.click("#feed-toggle")
     page.wait_for_timeout(11_000)
-    save(picture(page.locator(".duty").screenshot()), "features/duty.png", 128)
+    save(picture(page.locator(".duty").screenshot()), "features/duty.png")
     page.fill("#map-input", "Quảng cáo nhiều quá, đang học bị ngắt giữa chừng")
     settle(page, "#map", 4500)
-    save(picture(page.locator("#map").screenshot()), "features/map.png", 200)
+    save(picture(page.locator("#map").screenshot()), "features/map.png")
     page.close()
 
 
@@ -145,7 +147,7 @@ def pages(browser, url: str) -> None:
         page.goto(url)
         page.wait_for_function(READY)
         page.wait_for_timeout(1200)
-        save(picture(page.screenshot()), f"web-{scheme}.png", 200)
+        save(picture(page.screenshot()), f"web-{scheme}.png")
         page.close()
     page = browser.new_page(
         bypass_csp=True, viewport={"width": 1200, "height": 630}, reduced_motion="reduce"
@@ -182,14 +184,14 @@ def extension(p) -> None:
         rows = "".join(
             f"<li><i style='background:{c}'></i><div><b>{who}</b><p>{text}</p></div></li>"
             for (who, text), c in zip(
-                COMMENTS, ("#6d53d6", "#e07b2c", "#00a383", "#257de0"), strict=True
+                COMMENTS, ("#7f7f7f", "#ff7f0e", "#2ca02c", "#1f77b4"), strict=True
             )
         )
         pages.mkdir()
         (pages / "index.html").write_text(
             "<!doctype html><meta charset=utf-8><style>body{margin:0;padding:26px 34px;font:19px/1.5 'Be Vietnam Pro',sans-serif;"
-            "color:#1c1732;background:#fff}h1{font-size:23px;margin:0 0 8px}ul{list-style:none;margin:0;padding:0}"
-            "li{display:flex;gap:16px;padding:13px 0;border-top:1px solid #e4e1f2}i{width:44px;height:44px;border-radius:50%;flex:none}"
+            "color:#1f2328;background:#fff}h1{font-size:23px;margin:0 0 8px}ul{list-style:none;margin:0;padding:0}"
+            "li{display:flex;gap:16px;padding:13px 0;border-top:1px solid #e1e4e8}i{width:44px;height:44px;border-radius:50%;flex:none}"
             f"b{{font-size:16px}}p{{margin:0}}</style><h1>4 bình luận</h1><ul>{rows}</ul>",
             encoding="utf-8",
         )
@@ -203,7 +205,7 @@ def extension(p) -> None:
         page.goto(f"http://localhost:{server.server_port}/")
         page.wait_for_selector(".cbl-blur")
         page.wait_for_timeout(1200)
-        save(picture(page.screenshot()), "features/extension.png", 200)
+        save(picture(page.screenshot()), "features/extension.png")
         context.close()
         server.shutdown()
 

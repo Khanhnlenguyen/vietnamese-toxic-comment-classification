@@ -4,10 +4,10 @@
 
 <p align="center">
   <a href="https://github.com/Khanhnlenguyen/vietnamese-toxic-comment-classification/actions/workflows/ci.yml"><img src="https://github.com/Khanhnlenguyen/vietnamese-toxic-comment-classification/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://khanhnlenguyen.github.io/vietnamese-toxic-comment-classification"><img src="https://img.shields.io/badge/D%C3%B9ng%20th%E1%BB%AD-tr%C3%AAn%20tr%C3%ACnh%20duy%E1%BB%87t-3b2492" alt="Dùng thử trên trình duyệt"></a>
+  <a href="https://khanhnlenguyen.github.io/vietnamese-toxic-comment-classification"><img src="https://img.shields.io/badge/D%C3%B9ng%20th%E1%BB%AD-tr%C3%AAn%20tr%C3%ACnh%20duy%E1%BB%87t-1c4e80" alt="Dùng thử trên trình duyệt"></a>
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python 3.10+">
   <img src="https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white" alt="PyTorch">
-  <img src="https://img.shields.io/badge/M%C3%B4%20h%C3%ACnh%20web-3,0%20MB-cc1b36" alt="Mô hình web 3,0 MB">
+  <img src="https://img.shields.io/badge/M%C3%B4%20h%C3%ACnh%20web-3,0%20MB-c8232c" alt="Mô hình web 3,0 MB">
 </p>
 
 <p align="center">
@@ -122,10 +122,7 @@ Và các tính năng khác trên [trang web](https://khanhnlenguyen.github.io/vi
 
 ## Cách hoạt động
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/how-it-works-dark.svg">
-  <img src="docs/images/how-it-works.svg" width="100%" alt="Ba chồng bài bay tới hai thầy ViSoBERT, hai thầy dạy cho trò ViToxicCNN nhỏ hơn nhiều, trò chạy trên trang web, tiện ích Chrome, Python và REST API; đề thi được cất riêng từ đầu">
-</picture>
+<p align="center"><img src="docs/images/how-it-works.svg" width="100%" alt="Ba chồng bài bay tới hai thầy ViSoBERT, hai thầy dạy cho trò ViToxicCNN nhỏ hơn nhiều, trò chạy trên trang web, tiện ích Chrome, Python và REST API; đề thi được cất riêng từ đầu"></p>
 
 1. **Cất đề thi trước.** Bình luận trùng và gần trùng được gộp lại, chia tập xong mới làm việc khác. Trò không được dạy câu nào gần trùng với một câu trong đề. Thầy thứ nhất thì từng học một số câu như vậy, nên các câu đó bị loại khỏi đề hoặc được chấm riêng ([chi tiết](docs/DATA_CARD.md#dữ-liệu-bên-ngoài)).
 2. **Hai thầy cùng học.** Thầy thứ nhất học nhãn của nhóm và ViHOS, thầy thứ hai học thêm ViHSD. Hai bộ sau do người gán và không có nhãn spam, nên chỉ được dùng để biết câu có độc hại hay không: câu độc hại được học bằng tổng xác suất `offensive + hate_speech` (partial-label learning). Trung bình hai thầy tốt hơn từng thầy.
@@ -134,35 +131,35 @@ Và các tính năng khác trên [trang web](https://khanhnlenguyen.github.io/vi
 
 ### Một câu đi qua mô hình
 
-Các ô dưới đây là giá trị thật lấy từ mô hình khi đọc câu này, không phải hình minh họa.
+Ảnh chụp từ [notebook trực quan](notebooks/Phien_ban_4_Truc_quan.ipynb). Mỗi cột là một từ, mỗi hàng là một đặc trưng mô hình tự học, ô càng đậm thì đặc trưng đó phản ứng càng mạnh. Hai từ tục sáng lên rõ nhất, và cũng là hai từ bị che.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/one-sentence-dark.svg">
-  <img src="docs/images/one-sentence.svg" width="100%" alt="Câu không dấu, viết tắt được chuẩn hóa, tách thành từ và mẩu ký tự, đi qua tích chập, rồi được chấm từng từ và cả câu">
-</picture>
+<p align="center"><img src="docs/images/notebook/jupyter_mot_cau.png" width="100%" alt="Notebook Jupyter: câu app nay ngu vlll được đoán là offensive 0,743, bản đồ nhiệt giá trị kích hoạt và xác suất độc hại của từng từ"></p>
+
+### Trò học ra sao
+
+<p align="center"><img src="docs/images/notebook/huan_luyen.png" width="100%" alt="Ba biểu đồ theo epoch: loss, F1 trên ViHOS dev, F1-macro trên tập val, so mô hình học từ hai thầy với mô hình học nhãn gốc"></p>
+
+Cùng kiến trúc, cùng 14 epoch: học từ hai thầy cho điểm cao hơn học thẳng nhãn gốc trên cả hai tập chọn cấu hình ở gần như mọi epoch. Epoch được chọn là epoch có tổng hai điểm cao nhất. Hai đường loss dùng hai loại nhãn khác nhau nên chỉ xem chiều đi xuống, không so độ cao.
 
 ## Dữ liệu
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/data-flow-dark.svg">
-  <img src="docs/images/data-flow.svg" width="100%" alt="Sơ đồ Sankey: số câu từ Google Play, YouTube, bình luận thô, ViHSD, ViHOS và ViCTSD chảy vào phần học, phần chọn cấu hình, đề thi và phần bỏ ra ngoài">
-</picture>
+Nhóm thu thập 42.689 bình luận có nhãn từ 11 ứng dụng trên Google Play và 10 video YouTube. Tỷ lệ nhãn khác nhau rõ theo nguồn: ứng dụng học tiếng nhận nhiều lời khen, còn Grab, Zalo và Shopee nhận nhiều lời nặng.
 
-Nhóm thu thập 42.689 bình luận có nhãn từ 11 ứng dụng trên Google Play và 10 video YouTube. Tỷ lệ nhãn khác nhau rõ theo nguồn: ứng dụng học tiếng nhận nhiều lời khen, còn Grab và Shopee nhận nhiều lời nặng.
+<p align="center"><img src="docs/images/notebook/jupyter_du_lieu.png" width="100%" alt="Notebook Jupyter: bảng số câu theo nguồn và nhãn, biểu đồ số bình luận mỗi nhãn và tỷ lệ nhãn theo nguồn"></p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/chart-sources-dark.svg">
-  <img src="docs/images/chart-sources.svg" width="100%" alt="Tỷ lệ bốn nhãn theo từng nguồn bình luận">
-</picture>
+Câu càng nặng lời thì càng dài: một nửa số câu `clean` có không quá 8 từ, còn `hate_speech` là 19 từ.
+
+<p align="center"><img src="docs/images/notebook/do_dai.png" width="100%" alt="Phân phối số từ của bình luận và biểu đồ hộp độ dài theo bốn nhãn"></p>
+
+Cộng thêm ba bộ dữ liệu do người gán và bình luận thô chưa nhãn, mỗi nguồn được dùng như sau. Phần xám là câu trùng nhau hoặc gần trùng với đề thi, nhiều nhất ở ViHSD vì ViHOS lấy câu từ chính bộ này:
+
+<p align="center"><img src="docs/images/notebook/chia_du_lieu.png" width="92%" alt="Số câu của Google Play, YouTube, bình luận thô, ViHSD, ViHOS và ViCTSD dùng để học, chọn cấu hình, đánh giá hoặc bỏ ra ngoài"></p>
 
 ### Nhãn là giới hạn lớn nhất
 
-Nhãn huấn luyện do LLaMA 3.1 8B gán. Hai thành viên gán lại độc lập 500 câu, mỗi nhãn 125 câu. Dải màu cho thấy câu LLM gán nhãn đó thì người gán nhãn gì:
+Nhãn huấn luyện do LLaMA 3.1 8B gán. Hai thành viên gán lại độc lập 500 câu, mỗi nhãn 125 câu. Mỗi hàng là 125 câu LLM gán cùng một nhãn, mỗi cột là nhãn người gán lại; đồng ý hoàn toàn thì mọi câu nằm trên đường chéo:
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/label-flow-dark.svg">
-  <img src="docs/images/label-flow.svg" width="100%" alt="Trong 125 câu LLM gán thù ghét, người thứ nhất đồng ý 28 câu, người thứ hai đồng ý 3 câu">
-</picture>
+<p align="center"><img src="docs/images/notebook/nguoi_va_llm.png" width="100%" alt="Ba ma trận: LLM so với người thứ nhất, LLM so với người thứ hai, và hai người so với nhau"></p>
 
 Trong 125 câu LLM gọi là thù ghét, hai người chỉ đồng ý lần lượt 28 và 3 câu. Chính hai người cũng chỉ thống nhất với nhau ở mức Kappa 0,34. Muốn tiến xa hơn, việc đầu tiên cần làm là gán nhãn lại.
 
@@ -172,17 +169,11 @@ Trong 125 câu LLM gọi là thù ghét, hai người chỉ đồng ý lần lư
 
 Bài nộp môn học tăng cường dữ liệu trước khi chia tập, nên 76% câu thù ghét trong tập test gần trùng với câu đã học. Cùng mô hình, cùng tiền xử lý, chỉ đổi thứ tự hai bước đó:
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/chart-leakage-dark.svg">
-  <img src="docs/images/chart-leakage.svg" width="100%" alt="F1 giảm khi chia tập đúng cách; mạnh nhất là SVM với nhãn thù ghét, từ 0,76 xuống 0,37">
-</picture>
+<p align="center"><img src="docs/images/notebook/ro_ri.png" width="92%" alt="F1 giảm khi chia tập đúng cách; mạnh nhất là SVM với nhãn thù ghét, từ 0,76 xuống 0,37"></p>
 
 ### So sánh mô hình trên năm thước đo
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/chart-models-dark.svg">
-  <img src="docs/images/chart-models.svg" width="100%" alt="Năm mô hình trên test của nhóm, 500 câu người gán, ViHOS, ViHSD và ViCTSD, kèm khoảng tin cậy 95%">
-</picture>
+<p align="center"><img src="docs/images/notebook/so_sanh.png" width="100%" alt="Bản đồ nhiệt điểm của năm mô hình trên sáu thước đo và biểu đồ cột AUROC kèm khoảng tin cậy 95%"></p>
 
 | Mô hình | Tham số | Test nhóm<br>F1-macro | 500 câu người gán<br>Kappa | ViHOS<br>AUROC | ViHSD<br>AUROC | ViHSD<br>F1-macro | ViCTSD<br>AUROC | Tìm cụm từ<br>F1 |
 |---|--:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -200,12 +191,13 @@ Bài nộp môn học tăng cường dữ liệu trước khi chia tập, nên 7
 - **Mức đồng thuận với hai người gán gần như ngang nhau** ở mọi mô hình học máy, vì khoảng tin cậy trên 500 câu còn rộng.
 - Trên ViHSD, dòng hai thầy chỉ dùng thầy b, lý do nằm ở [data card](docs/DATA_CARD.md#dữ-liệu-bên-ngoài).
 
+Đường ROC và Precision-Recall của mô hình web, chạy lại trên từng tập:
+
+<p align="center"><img src="docs/images/notebook/roc_pr.png" width="100%" alt="Đường ROC trên ViHOS, ViHSD, ViCTSD và đường Precision-Recall của bốn nhãn trên tập test của nhóm"></p>
+
 ### Viết né có qua mặt được không
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/chart-robustness-dark.svg">
-  <img src="docs/images/chart-robustness.svg" width="100%" alt="Tỷ lệ phát hiện của danh sách từ cấm và mô hình web khi câu độc hại được viết né theo chín kiểu">
-</picture>
+<p align="center"><img src="docs/images/notebook/viet_ne.png" width="100%" alt="Tỷ lệ câu độc hại vẫn bị phát hiện và câu bình thường bị chặn nhầm theo chín kiểu viết né, so danh sách từ cấm, bản 3 và bản 4"></p>
 
 Phần câu độc hại vẫn bị phát hiện sau khi mọi từ bị đánh dấu được bẻ chữ:
 
@@ -228,10 +220,7 @@ Bắt được nhiều chưa chắc đã tốt. Bản 3 bắt được 97% câu 
 
 ### Bản 4 hơn và kém bản 3 ở đâu
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/chart-versions-dark.svg">
-  <img src="docs/images/chart-versions.svg" width="100%" alt="Chín thước đo của bản 3 và bản 4 đặt cạnh nhau, cả những chỗ bản 4 kém hơn">
-</picture>
+<p align="center"><img src="docs/images/notebook/hai_ban.png" width="88%" alt="Tám thước đo của bản 3 và bản 4 đặt cạnh nhau, cả những chỗ bản 4 kém hơn"></p>
 
 Bản 4 không hơn ở mọi mặt. Khả năng xếp hạng câu (AUROC) và điểm trên nhãn LLM gần như giữ nguyên. Khác biệt nằm ở chỗ **đáng tin hơn**: chặn nhầm câu bình thường giảm từ 21,9% xuống 15,9% trên ViHSD, từ 19% xuống 10% khi câu bình thường có từ bị bẻ chữ, và tìm đúng từ độc hại tốt hơn (F1 0,61 lên 0,65). Cái giá phải trả là bắt được ít hơn: 80,5% so với 86,1% câu độc hại trên ViHSD.
 
@@ -239,21 +228,21 @@ Hàng ViHSD ở biểu đồ này chỉ gồm 5.442 câu không gần trùng v�
 
 ### Nghiêm tới đâu thì vừa
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/chart-strictness-dark.svg">
-  <img src="docs/images/chart-strictness.svg" width="100%" alt="Tỷ lệ bắt được và chặn nhầm khi thay đổi độ nghiêm, đo trên ViHSD test">
-</picture>
+<p align="center"><img src="docs/images/notebook/nguong.png" width="100%" alt="Phân phối điểm độc hại của câu bình thường và câu độc hại, và tỷ lệ bắt được, chặn nhầm khi đổi ngưỡng, đo trên ViHSD test"></p>
 
 Ngưỡng mặc định là 0,5. Muốn ít chặn nhầm, đặt ngưỡng 0,7: chỉ còn 5% câu bình thường bị chặn, nhưng bắt được 63% câu độc hại. Muốn không bỏ sót, đặt 0,3: bắt được 94%, đổi lại chặn nhầm 32%. Kéo thử ở mục [Sao đỏ trực lớp](https://khanhnlenguyen.github.io/vietnamese-toxic-comment-classification/#truc-lop).
 
 ### Mô hình nhầm ở đâu
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/chart-confusion-dark.svg">
-  <img src="docs/images/chart-confusion.svg" width="100%" alt="Ma trận nhầm lẫn của mô hình web trên 4.101 câu test">
-</picture>
+<p align="center"><img src="docs/images/notebook/jupyter_nham_lan.png" width="100%" alt="Notebook Jupyter: ma trận nhầm lẫn của mô hình web trên 4.101 câu test, theo số câu và theo tỷ lệ từng hàng"></p>
 
 Nhãn thù ghét bị đoán thành sạch nhiều nhất. Một phần là do nhãn gốc: hai người gán lại chỉ đồng ý với 28 và 3 trong 125 câu mà LLM gọi là thù ghét. Phần còn lại nằm ở ranh giới mờ giữa spam với câu bình thường, giữa xúc phạm với thù ghét. Số liệu đầy đủ kèm khoảng tin cậy nằm ở [`reports/metrics/results.json`](reports/metrics/results.json).
+
+### Mô hình nhìn các bình luận ra sao
+
+<p align="center"><img src="docs/images/notebook/tsne.png" width="80%" alt="Biểu đồ t-SNE của 1.500 đánh giá ứng dụng, bốn màu theo nhãn mô hình đoán"></p>
+
+Mỗi chấm là một đánh giá ứng dụng trong tập test, câu được mô hình hiểu giống nhau thì nằm gần nhau. `clean` và `spam` tách khá rõ, còn `hate_speech` nằm sát `offensive`, đúng chỗ mô hình hay nhầm. Bản bấm được có trên [trang web](https://khanhnlenguyen.github.io/vietnamese-toxic-comment-classification/#ban-do).
 
 ## Cài đặt
 
@@ -355,10 +344,11 @@ Toàn bộ mất khoảng 4 giờ trên CPU 2 nhân có AMX, nhanh hơn nhiều 
 | Dạy trò | [`train_student.py`](scripts/train_student.py) | `models/teacher/student.pt` |
 | Đánh giá, xuất mô hình | [`evaluate_all.py`](scripts/evaluate_all.py) | `reports/metrics/results.json`, `web/model/` |
 | Dữ liệu cho web | [`build_site_data.py`](scripts/build_site_data.py) | `web/data/*.json` |
-| Sơ đồ, biểu đồ, banner | [`make_diagrams.py`](scripts/make_diagrams.py), [`make_charts.py`](scripts/make_charts.py), [`make_banner.py`](scripts/make_banner.py) | `docs/images/*.svg` |
+| Biểu đồ | [`Phien_ban_4_Truc_quan.ipynb`](notebooks/Phien_ban_4_Truc_quan.ipynb) | `docs/images/notebook/*.png` |
+| Sơ đồ, banner | [`make_diagrams.py`](scripts/make_diagrams.py), [`make_banner.py`](scripts/make_banner.py) | `docs/images/{how-it-works,banner}.svg` |
 | Ảnh và GIF trang web | [`make_screens.py`](scripts/make_screens.py) | `docs/images/` |
 
-Mọi hình trong README này đều do các script trên vẽ từ số liệu thật, nên chạy lại là hình tự cập nhật.
+Biểu đồ trong README là kết quả chạy notebook bằng Matplotlib và Seaborn, ba hình có khung cửa sổ là ảnh chụp JupyterLab. Notebook đọc số liệu của các bước trên nên chạy lại là hình tự cập nhật.
 
 ## Cấu trúc thư mục
 
@@ -372,7 +362,7 @@ Mọi hình trong README này đều do các script trên vẽ từ số liệu 
 ├── reports/metrics/      Số liệu của mọi lần đánh giá
 ├── data/                 Dữ liệu thô, đã gán nhãn, các cách chia tập
 ├── docs/                 Model card, data card, guideline gán nhãn, báo cáo, hình
-└── notebooks/, results/  Notebook và kết quả của bản nộp môn học
+└── notebooks/, results/  Notebook trực quan của bản 4; notebook và kết quả của bản nộp môn học
 ```
 
 ## Giới hạn
