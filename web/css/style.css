@@ -27,6 +27,7 @@
   --heat: 8 81 156;
   --unit: 48px;
   --sans: "Be Vietnam Pro", system-ui, sans-serif;
+  --plot: Arial, Helvetica, sans-serif; /* biểu đồ dùng font mặc định */
   --hand: "Playwrite VN", "Be Vietnam Pro", cursive;
 }
 :root[data-theme="dark"] {
@@ -303,6 +304,8 @@ details { margin-top: 16px; font-size: 15px; }
 summary { cursor: pointer; color: var(--muted); }
 details .scroll { max-height: none; }
 
+figure, .legend, .inside, #strict-chart, .map-tip { font-family: var(--plot); }
+
 /* Biểu đồ hiện dần khi cuộn tới: điểm trượt vào trục, thanh chạy từ trái sang. */
 .js figure .mark { transition: r 0.45s cubic-bezier(.3,1.6,.5,1) 0.15s; }
 .js figure:not(.seen) .mark { r: 0; }
@@ -322,7 +325,7 @@ details .scroll { max-height: none; }
 .lines .group { grid-column: 1 / -1; font-weight: 600; margin-top: 12px; }
 .lines .group:first-child { margin-top: 0; }
 svg { display: block; width: 100%; height: auto; overflow: visible; }
-svg text { font: 400 14px var(--sans); fill: var(--text); paint-order: stroke; stroke: var(--paper); stroke-width: 5px; stroke-linejoin: round; }
+svg text { font: 400 14px var(--plot); fill: var(--text); paint-order: stroke; stroke: var(--paper); stroke-width: 5px; stroke-linejoin: round; }
 svg .m { fill: var(--muted); font-size: 13px; }
 svg .b { font-weight: 600; }
 .heat { display: grid; grid-template-columns: max-content repeat(4, minmax(56px, 1fr)); gap: 2px; font-size: 15px; }

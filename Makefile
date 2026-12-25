@@ -27,7 +27,6 @@ train:             ## Chạy lại toàn bộ thực nghiệm (khoảng 4 giờ 
 
 site:              ## Dựng lại số liệu và hình cho web, README
 	python scripts/build_site_data.py
-	python scripts/make_diagrams.py
 	jupyter nbconvert --to notebook --execute --inplace notebooks/Phien_ban_4_Truc_quan.ipynb
 	python scripts/make_banner.py
 

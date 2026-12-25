@@ -9,16 +9,21 @@ Chạy: ``python scripts/make_banner.py`` (cần ``fonttools`` và ``brotli``).
 
 from __future__ import annotations
 
+import base64
+import io
 import itertools
 import math
 import random
+from html import escape
 
+from fontTools import subset
 from fontTools.ttLib import TTFont
 
-from make_diagrams import FONTS, Drawing, vn
+from facts import vn
 from vitoxic.config import ROOT
 from vitoxic.inference import ToxicClassifier
 
+FONTS = ROOT / "web" / "fonts"
 W, H = 1600, 760
 SHEET = 5.0  # giây cho mỗi tờ bài
 SHEETS = [
@@ -32,6 +37,58 @@ TOTAL = SHEET * len(SHEETS)
 PAPER, INK, PEN, TEXT = "#ffffff", "#1c4e80", "#d62728", "#1f2328"
 THEME = {"paper": PAPER, "ink": INK, "pen": PEN, "text": TEXT, "muted": "#57606a", "line": "#d5dbe1",
          "ly": "#e6eff7", "major": "#c5d9ea"}  # fmt: skip
+
+
+class Drawing:
+    """Gom các mảnh SVG, nhớ chữ đã dùng để nhúng đúng phần phông cần thiết."""
+
+    def __init__(self, width: int, height: int, theme: dict, title: str, desc: str):
+        self.w, self.h, self.c, self.title, self.desc = width, height, theme, title, desc
+        self.parts: list[str] = []
+        self.used: dict[tuple[str, int], set[str]] = {}
+        self.css = ""
+
+    def add(self, *parts: str) -> None:
+        self.parts += parts
+
+    def color(self, name: str) -> str:
+        return self.c.get(name, name)
+
+    def text(
+        self, x, y, s, size=17, color="text", weight=400, anchor="start", hand=False, extra=""
+    ):
+        family, weight = ("Hand", 300) if hand else ("Sans", weight)
+        self.used.setdefault((family, weight), set()).update(s)
+        self.add(
+            f'<text x="{x:.1f}" y="{y:.1f}" font-family="{family}" font-weight="{weight}" '
+            f'font-size="{size}" fill="{self.color(color)}" text-anchor="{anchor}" {extra}>'
+            f"{escape(s)}</text>"
+        )
+
+    def fonts(self) -> str:
+        files = {"Hand": ["playwrite-vn.woff2"],
+                 "Sans": ["be-vietnam-pro-latin-{w}-normal.woff2", "be-vietnam-pro-vietnamese-{w}-normal.woff2"]}  # fmt: skip
+        css = ""
+        for (family, weight), chars in sorted(self.used.items()):
+            left = {ord(c) for c in chars}
+            for name in files[family]:
+                font = TTFont(FONTS / name.format(w=weight))
+                have = left & set(font.getBestCmap())
+                left -= have
+                if not have:
+                    continue
+                options = subset.Options(flavor="woff2", layout_features=["*"], notdef_outline=True)
+                tool = subset.Subsetter(options)
+                tool.populate(unicodes=have)
+                tool.subset(font)
+                font.flavor = "woff2"
+                buffer = io.BytesIO()
+                font.save(buffer)
+                data = base64.b64encode(buffer.getvalue()).decode()
+                span = ",".join(f"U+{c:X}" for c in sorted(have))
+                css += (f"@font-face{{font-family:{family};font-weight:{weight};unicode-range:{span};"
+                        f"src:url(data:font/woff2;base64,{data}) format('woff2')}}")  # fmt: skip
+        return css
 
 
 class Track:
