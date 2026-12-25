@@ -39,7 +39,7 @@ export function chart(map, model, input) {
     raf = 0;
     g.clearRect(0, 0, W, H);
     // Các chấm rơi từ một chồng bài ở giữa ra đúng chỗ của mình.
-    const t = start === null ? 0 : calm.matches ? 1 : Math.min(1, (now - start) / 1400);
+    const t = start === null ? 0 : calm.matches ? 1 : Math.max(0, Math.min(1, (now - start) / 1400));
     const radius = W < 600 ? 2.6 : 3.6;
     points.forEach((p, i) => {
       const local = ease(Math.max(0, Math.min(1, t * 1.5 - (i % 97) / 194)));
@@ -65,7 +65,7 @@ export function chart(map, model, input) {
       g.strokeStyle = colors.pen;
       g.lineWidth = 1.2;
       for (const i of pin.near) g.beginPath(), g.moveTo(x, y), g.lineTo(px(points[i]), py(points[i])), g.stroke();
-      const age = calm.matches ? 1 : Math.min(1, (now - pin.at) / 900);
+      const age = calm.matches ? 1 : Math.max(0, Math.min(1, (now - pin.at) / 900));
       if (age < 1) {
         moving = true;
         g.globalAlpha = 1 - age;

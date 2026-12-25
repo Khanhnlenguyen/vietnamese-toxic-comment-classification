@@ -227,8 +227,8 @@ def comment_map(limit: int = 1500, dim: int = 24) -> dict:
 
 def main() -> None:
     site = {
-        "audit": json.loads((METRIC_DIR / "audit.json").read_text()),
-        "results": json.loads((METRIC_DIR / "results.json").read_text()),
+        "audit": json.loads((METRIC_DIR / "audit.json").read_text(encoding="utf-8")),
+        "results": json.loads((METRIC_DIR / "results.json").read_text(encoding="utf-8")),
         "data": {"total": len(load_labeled()), "sources": sources(), "terms": terms()},
     }
 
@@ -243,7 +243,9 @@ def main() -> None:
     folder.mkdir(exist_ok=True)
     for name, value in {"site": tidy(site), "quiz": quiz(), "map": comment_map()}.items():
         out = folder / f"{name}.json"
-        out.write_text(json.dumps(value, ensure_ascii=False, separators=(",", ":")))
+        out.write_text(
+            json.dumps(value, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+        )
         print(f"{out.relative_to(ROOT)}: {out.stat().st_size / 1024:.0f} KB")
 
 

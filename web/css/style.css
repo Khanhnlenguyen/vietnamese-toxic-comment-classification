@@ -352,7 +352,9 @@ footer a { color: inherit; }
   .bar nav { order: 3; width: 100%; margin: 0; gap: 18px; overflow-x: auto; white-space: nowrap; padding-bottom: 4px; }
   #theme { margin-left: auto; }
   section { padding-top: 56px; }
-  .verdict { grid-template-columns: 116px 1fr; }
+  .verdict { grid-template-columns: max-content 1fr; }
+  .grade .cap { white-space: nowrap; }
+  .row label, .row select { max-width: 100%; }
   .verdict > div { padding: 10px 12px; }
   #grade { font-size: 32px; }
   #remark { font-size: 16px; }
@@ -393,8 +395,13 @@ footer a { color: inherit; }
   .under { padding: 18px 16px 22px; }
   .terms { grid-template-columns: 1fr 1fr; }
   figure { padding: 16px 14px; }
-  .lines { grid-template-columns: 96px 1fr max-content; font-size: 14px; gap: 9px 10px; }
+  .lines { grid-template-columns: minmax(64px, 26%) minmax(0, 1fr) max-content; font-size: 14px; gap: 9px 10px; }
   .heat { font-size: 13px; grid-template-columns: max-content repeat(4, 1fr); }
   .heat > div { padding: 10px 2px; }
   .heat .r { padding-right: 8px; }
+}
+
+/* Màn hình rất hẹp: thanh không đủ chỗ cho số, xem số trong bảng bên dưới. */
+@media (max-width: 350px) {
+  .stack > * { font-size: 0 !important; }
 }

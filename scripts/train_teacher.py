@@ -281,7 +281,9 @@ def main() -> None:
             torch.save(model.state_dict(), out_dir / f"{args.name}.pt")
         checkpoint(epoch + 1, 0, 0.0, 0.0)
     resume.unlink(missing_ok=True)
-    (METRIC_DIR / f"teacher_{args.name}_history.json").write_text(json.dumps(history, indent=2))
+    (METRIC_DIR / f"teacher_{args.name}_history.json").write_text(
+        json.dumps(history, indent=2), encoding="utf-8"
+    )
 
 
 if __name__ == "__main__":

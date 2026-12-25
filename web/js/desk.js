@@ -24,7 +24,8 @@ let result = null;
 let marks = [];
 let worst = -1;
 let seen = new Set();
-let shownScore = null;
+let shownScore = null; // số đang hiện
+let nextScore = null; // số đang chạy tới
 let shownStamp = "";
 
 const bars = Object.fromEntries(ORDER.map((label) => {
@@ -75,14 +76,16 @@ const redPen = () => (seen = correct(by("pen-layer"), sheet, marks, worst, seen)
 
 function showScore(score) {
   const out = by("grade");
+  const show = (x) => (out.firstChild.data = num((shownScore = x), 1));
   const from = shownScore ?? score;
-  shownScore = score;
-  if (calm.matches || Math.abs(from - score) < 0.05) return void (out.firstChild.data = num(score, 1));
-  const t0 = performance.now();
+  nextScore = score;
+  if (calm.matches || Math.abs(from - score) < 0.05) return void show(score);
+  let start;
   const step = (now) => {
-    if (shownScore !== score) return;
-    const t = Math.min(1, (now - t0) / 420);
-    out.firstChild.data = num(from + (score - from) * (1 - (1 - t) ** 3), 1);
+    if (nextScore !== score) return;
+    // Đếm từ khung hình đầu tiên: mốc của nó có thể sớm hơn performance.now().
+    const t = Math.min(1, (now - (start ??= now)) / 420);
+    show(from + (score - from) * (1 - (1 - t) ** 3));
     if (t < 1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
@@ -103,7 +106,7 @@ export function grade() {
     redPen();
     if (!model) return;
     by("grade").firstChild.data = "…";
-    shownScore = null;
+    shownScore = nextScore = null;
     showStamp("");
     by("remark").textContent = "Chờ bài viết.";
     by("masked").textContent = "";

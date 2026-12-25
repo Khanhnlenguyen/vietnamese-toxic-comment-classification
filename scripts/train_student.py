@@ -200,7 +200,9 @@ def main() -> None:
             best = score
             torch.save({"state": model.state_dict(), "config": model.config, "vocab": vocab},
                        out_dir / f"{name}.pt")  # fmt: skip
-    (METRIC_DIR / f"{name}_history.json").write_text(json.dumps(history, indent=2))
+    (METRIC_DIR / f"{name}_history.json").write_text(
+        json.dumps(history, indent=2), encoding="utf-8"
+    )
 
 
 if __name__ == "__main__":

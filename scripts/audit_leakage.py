@@ -167,7 +167,9 @@ def main() -> None:
             }
             print("  ", json.dumps(result["impact"][name][protocol]), flush=True)
     METRIC_DIR.mkdir(parents=True, exist_ok=True)
-    (METRIC_DIR / "audit.json").write_text(json.dumps(result, ensure_ascii=False, indent=2))
+    (METRIC_DIR / "audit.json").write_text(
+        json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
 
 
 if __name__ == "__main__":

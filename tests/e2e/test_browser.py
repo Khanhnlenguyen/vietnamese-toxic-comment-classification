@@ -93,6 +93,37 @@ def test_grading_and_tabs(page):
     page.wait_for_function("document.querySelector('#grade').textContent.trim() === '…'")
 
 
+def test_moving_score_stays_between_0_and_10(play, site):
+    """Máy chậm hay đưa cho trang khung hình cũ hơn đồng hồ; điểm đang chạy vẫn phải nằm trong thang."""
+    browser = play.chromium.launch(args=["--no-sandbox"], **CHROME)
+    page = browser.new_page(bypass_csp=True)
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.add_init_script("""
+        const frame = requestAnimationFrame;
+        window.requestAnimationFrame = (f) => frame((now) => f(now - 200));
+        window.seen = [];
+        addEventListener("DOMContentLoaded", () => new MutationObserver(() =>
+            seen.push(document.querySelector("#grade").textContent)
+        ).observe(document.querySelector("#grade"), { childList: true, characterData: true, subtree: true }));
+    """)
+    page.goto(site)
+    page.wait_for_selector(".stamp.bad")
+    page.click("#samples button:has-text('Giao diện đẹp')")
+    page.wait_for_selector(".stamp.good")
+    page.locator("#map").scroll_into_view_if_needed()
+    page.wait_for_timeout(2500)
+    scores = [
+        float(x.replace(",", "."))
+        for x in page.evaluate("seen")
+        if x[:1].isdigit() or x[:1] in "-−"
+    ]
+    browser.close()
+    assert len(scores) > 10
+    assert min(scores) >= 0 and max(scores) <= 10
+    assert not errors
+
+
 def test_link_opens_with_the_same_comment(page, site):
     text = "app như cứt & 100% lừa đảo #1"
     page.goto(f"{site}?a#cau={quote(text)}")
@@ -136,10 +167,12 @@ def test_batch_feed_and_map(page):
     assert page.locator("#near li").count() == 5
 
 
-def test_no_sideways_scroll_on_phone(page):
-    page.set_viewport_size({"width": 360, "height": 780})
+@pytest.mark.parametrize("width", [320, 390])
+def test_no_sideways_scroll_on_phone(page, width):
+    page.set_viewport_size({"width": width, "height": 780})
     page.reload()
     page.wait_for_function("/\\d/.test(document.querySelector('#grade').textContent)")
+    page.wait_for_selector("figure .lines")
     assert page.evaluate("document.documentElement.scrollWidth - innerWidth") <= 0
 
 

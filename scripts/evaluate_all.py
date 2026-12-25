@@ -391,7 +391,9 @@ def main() -> None:
                   "llm_person2": float(cohen_kappa_score(llm, p2))},
         "consensus_accuracy_llm": float((llm[both] == p1[both]).mean()),
     }  # fmt: skip
-    (METRIC_DIR / "results.json").write_text(json.dumps(results, ensure_ascii=False, indent=2))
+    (METRIC_DIR / "results.json").write_text(
+        json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
 
 
 if __name__ == "__main__":

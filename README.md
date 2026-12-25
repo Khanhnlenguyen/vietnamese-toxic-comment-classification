@@ -45,7 +45,7 @@ Khi một câu có nhiều yếu tố, thứ tự ưu tiên là `hate_speech`, `
 | **0,951** | AUROC trên ViHOS test, do người gán nhãn (hai thầy: 0,955) |
 | **60% đến 87%** | câu độc hại vẫn bị phát hiện khi viết né theo 9 kiểu; danh sách từ cấm chỉ còn 3% đến 31% |
 | **0,76 → 0,37** | F1 nhãn thù ghét của SVM sau khi sửa lỗi rò rỉ dữ liệu trong bài nộp môn học |
-| **81** | bài kiểm thử tự động, gồm cả mở trang web và tiện ích trong Chromium thật |
+| **83** | bài kiểm thử tự động, gồm cả mở trang web và tiện ích trong Chromium thật |
 
 ## Tính năng
 
@@ -57,7 +57,7 @@ Khi một câu có nhiều yếu tố, thứ tự ưu tiên là `hate_speech`, `
       Mỗi từ được tô theo mức kéo điểm lên hay xuống. Bấm để gạch bỏ một từ và xem điểm đổi ngay.
     </td>
     <td width="50%" valign="top">
-      <img src="docs/images/features/dodge.png" width="100%" alt="Bảng chín kiểu viết né, mỗi kiểu có điểm và kết quả nhận ra hay bị lọt">
+      <img src="docs/images/features/dodge.png" width="100%" alt="Bảng các kiểu viết né, mỗi kiểu có điểm và kết quả nhận ra hay bị lọt">
       <h4>Thử viết né</h4>
       Bẻ chữ theo 9 kiểu (<code>n.g.u</code>, <code>n9u</code>, <code>𝗻𝗴𝘂</code>…) rồi chấm lại, để biết bộ lọc có bị qua mặt không.
     </td>
@@ -334,7 +334,13 @@ make test     # kiểm thử thư viện, mô hình, API, Python khớp JavaScri
 make e2e      # mở trang web và tiện ích trong Chromium
 ```
 
-Toàn bộ mất khoảng 4 giờ trên CPU 2 nhân có AMX, nhanh hơn nhiều nếu có GPU. ViHOS, ViHSD, ViCTSD và ViSoBERT được tải từ Hugging Face khi chạy, không đi kèm repo.
+Chỉ muốn xem lại biểu đồ thì không cần huấn luyện, mở notebook rồi bấm Run All, mất một đến hai phút:
+
+```bash
+jupyter lab notebooks/Phien_ban_4_Truc_quan.ipynb
+```
+
+Huấn luyện lại toàn bộ mất khoảng 4 giờ trên CPU 2 nhân có AMX, nhanh hơn nhiều nếu có GPU. ViHOS, ViHSD, ViCTSD và ViSoBERT được tải từ Hugging Face khi chạy, không đi kèm repo.
 
 | Bước | Script | Kết quả |
 |---|---|---|
