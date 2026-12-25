@@ -25,7 +25,7 @@ function dotRows({ rows, min, max, ticks, fmt, draw, label }) {
 }
 
 const circle = (x, y, color, text) =>
-  hint(s("circle", { cx: x, cy: y, r: 7, fill: `var(--${color})`, stroke: "var(--paper)", "stroke-width": 2 }), text);
+  hint(s("circle", { cx: x, cy: y, r: 7, class: "mark", fill: `var(--${color})`, stroke: "var(--paper)", "stroke-width": 2 }), text);
 
 // ------------------------------------------------------------------ rò rỉ dữ liệu
 
@@ -59,7 +59,7 @@ export function auditChart(audit) {
 const METRICS = {
   test: {
     name: "Test của nhóm (nhãn do LLM gán)",
-    text: "F1-macro trên 4.101 bình luận chưa từng thấy, mỗi nhãn có trọng số như nhau; vạch ngang là khoảng tin cậy 95%. Mô hình tuyến tính nhỉnh nhất ở đây; các mạng còn học thêm nhãn người của ViHOS, vốn không phải lúc nào cũng khớp với LLM.",
+    text: "F1-macro trên 4.101 bình luận chưa từng thấy, mỗi nhãn có trọng số như nhau; vạch ngang là khoảng tin cậy 95%. Mô hình tuyến tính nhỉnh nhất ở đây; các mạng còn học thêm nhãn người của ViHOS và ViHSD, vốn không phải lúc nào cũng khớp với LLM.",
     get: (m) => [m.test.balanced.f1_macro, m.test.f1_macro_ci95.balanced], min: 0.1, max: 0.7,
   },
   human: {
@@ -70,8 +70,13 @@ const METRICS = {
   },
   vihos: {
     name: "ViHOS (người gán, mạng xã hội)",
-    text: "Khả năng tách câu độc hại khỏi câu thường (AUROC) trên 1.106 câu test, mức đoán mò là 0,5. Các mạng học thêm từ nhãn người của ViHOS bỏ xa mô hình tuyến tính.",
+    text: "Khả năng tách câu độc hại khỏi câu thường (AUROC) trên 1.076 câu test, mức đoán mò là 0,5. Các mạng học thêm từ nhãn người bỏ xa mô hình tuyến tính.",
     get: (m) => [m.vihos.auroc, m.vihos.auroc_ci95], min: 0.5, max: 1,
+  },
+  vihsd: {
+    name: "ViHSD (người gán, tỷ lệ tự nhiên)",
+    text: "AUROC trên 6.680 bình luận mạng xã hội, trong đó 17% là độc hại, gần với thực tế hơn các bộ khác; mức đoán mò là 0,5. Hàng của hai thầy ở đây chỉ dùng một thầy, vì thầy kia đã học nhiều câu gần trùng với đề này.",
+    get: (m) => [m.vihsd.auroc, m.vihsd.auroc_ci95], min: 0.5, max: 1,
   },
   victsd: {
     name: "ViCTSD (người gán, báo điện tử)",
@@ -140,6 +145,26 @@ export function confusionChart(results) {
   };
   select.addEventListener("change", draw);
   draw();
+}
+
+// ------------------------------------------------------------------ viết né
+
+export function robustChart(results) {
+  const { kinds, models, seen } = results.robustness;
+  const rows = kinds.map(([id, name]) => ({ name: seen.includes(id) || id === "none" ? name : `${name} (chưa từng học)`, a: models.keyword[id], b: models.student[id], strong: id === "none" }));
+  const svg = dotRows({
+    rows, min: 0, max: 1, ticks: [0, 0.25, 0.5, 0.75, 1], fmt: (v) => pct(v), label: "Tỷ lệ câu độc hại vẫn bị phát hiện khi viết né",
+    draw(g, r, y, x) {
+      g.append(s("line", { x1: x(r.a), x2: x(r.b), y1: y, y2: y, stroke: "var(--before)", "stroke-width": 2 }));
+      g.append(circle(x(r.a), y, "before", `${r.name}\nDanh sách từ cấm: ${pct(r.a)}`));
+      g.append(circle(x(r.b), y, "pen", `${r.name}\nMô hình web: ${pct(r.b)}`));
+      g.append(s("text", { x: x(r.b) + (r.b >= r.a ? 14 : -14), y: y + 5, "text-anchor": r.b >= r.a ? "start" : "end", class: "b" }, pct(r.b)));
+    },
+  });
+  by("robust-chart").replaceChildren(
+    legend([["before", "Danh sách từ cấm", 1], ["pen", "Mô hình đang chạy trên trang này", 1]]), svg,
+    h("figcaption", {}, `Tỷ lệ phát hiện trên ${num(results.robustness.n)} câu độc hại của ViHOS test, sau khi bẻ mọi từ bị đánh dấu theo từng kiểu.`),
+    table(["Kiểu viết", "Danh sách từ cấm", "Mô hình web"], rows.map((r) => [r.name, pct(r.a), pct(r.b)])));
 }
 
 // ------------------------------------------------------------------ dữ liệu

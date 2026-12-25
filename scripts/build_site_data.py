@@ -1,7 +1,16 @@
-"""Gộp số liệu thực nghiệm và thống kê dữ liệu thành ``web/data/site.json``."""
+"""Dựng dữ liệu cho trang web.
+
+* ``web/data/site.json``: số liệu thực nghiệm và thống kê dữ liệu.
+* ``web/data/quiz.json``: ngân hàng đề của phần "Thi chấm", lấy từ 500 mẫu có hai người gán.
+* ``web/data/map.json``: đánh giá ứng dụng trong tập test kèm tọa độ và đặc trưng rút gọn.
+
+Hai tệp sau chứa bình luận gốc nên chỉ lấy câu từ Google Play (nói về ứng dụng, không nói về một
+cá nhân), và bỏ mọi câu có tài khoản, số điện thoại, đường dẫn, email hoặc tên riêng.
+"""
 
 from __future__ import annotations
 
+import base64
 import json
 import re
 from collections import Counter
@@ -10,8 +19,8 @@ from itertools import pairwise
 import numpy as np
 
 from vitoxic.config import LABELS, METRIC_DIR, ROOT
-from vitoxic.data import load_labeled, load_split
-from vitoxic.inference import mask_spans
+from vitoxic.data import load_human, load_labeled, load_split
+from vitoxic.inference import ToxicClassifier, mask_spans
 from vitoxic.preprocessing import tokenize
 
 TOP = 10
@@ -124,6 +133,77 @@ def sources() -> list[dict]:
     return sorted(rows, key=lambda r: -r["total"])
 
 
+# Hai chữ viết hoa liền nhau giữa câu, hoặc danh xưng đi với tên, thường là tên người.
+NAMES = re.compile(r"(?<=[^.!?\n] )[A-ZĐÀ-Ỹ][a-zà-ỹ]+ [A-ZĐÀ-Ỹ][a-zà-ỹ]+")
+TITLES = re.compile(r"\b(?:anh|chị|cô|chú|bác|ông|bà|tài xế|tên|em) [A-ZĐÀ-Ỹ][a-zà-ỹ]+")
+PRIVATE = {"<user>", "<phone>", "<url>", "<email>"}
+
+
+def shareable(text: str, low: int = 12, high: int = 150) -> bool:
+    """Câu đủ ngắn để hiện trên trang và không có thông tin định danh."""
+    if not low <= len(text) <= high or NAMES.search(text) or TITLES.search(text):
+        return False
+    return not PRIVATE & set(tokenize(text)) and not re.search(r"\d{4,}|@|#", text)
+
+
+def tidy_text(text: str) -> str:
+    return " ".join(text.split())
+
+
+def quiz(per_label: int = 24) -> list[dict]:
+    """Câu cho phần thi: nhãn của hai người và LLM, chưa kèm nhãn mô hình (web tự chấm)."""
+    df = load_human()
+    apps = set(load_labeled().query("source == 'google_play'")["text"])
+    df["text"] = df["text"].map(tidy_text)
+    df = df[df["text"].isin({tidy_text(t) for t in apps}) & df["text"].map(shareable)]
+    df = df.drop_duplicates("text")
+    ids = {name: i for i, name in enumerate(LABELS)}
+    out = []
+    for label in LABELS:
+        rows = df[df["label_llm"] == label]
+        for r in rows.sample(min(per_label, len(rows)), random_state=7).itertuples():
+            out.append({"t": r.text, "p1": ids[r.label_person1], "p2": ids[r.label_person2],
+                        "llm": ids[r.label_llm]})  # fmt: skip
+    return out
+
+
+def b64(a: np.ndarray) -> str:
+    return base64.b64encode(a.astype(np.int8).tobytes()).decode()
+
+
+def quantize(a: np.ndarray) -> tuple[np.ndarray, list[float]]:
+    """int8 theo từng cột."""
+    scale = np.abs(a).max(0) / 127
+    return np.rint(a / scale), [float(f"{v:.6g}") for v in scale]
+
+
+def comment_map(limit: int = 1500, dim: int = 24) -> dict:
+    """Chiếu đặc trưng của mô hình xuống mặt phẳng bằng PCA rồi t-SNE."""
+    from sklearn.decomposition import PCA
+    from sklearn.manifold import TSNE
+
+    clf = ToxicClassifier.load()
+    df = load_split("test").query("source == 'google_play'")
+    texts = [t for t in dict.fromkeys(df["text"].map(tidy_text)) if shareable(t, 8, 130)][:limit]
+    x = np.stack([clf.features(tokenize(t))[0] for t in texts])
+    pred = [LABELS.index(clf.predict(t).label) for t in texts]
+    pca = PCA(dim, random_state=0).fit(x)
+    basis, basis_scale = quantize(pca.components_.T)
+    feats, feature_scale = quantize((x - pca.mean_) @ pca.components_.T)
+    low = feats * feature_scale
+    xy = TSNE(2, metric="cosine", perplexity=35, init="pca", random_state=0).fit_transform(low)
+    xy = (xy - xy.min(0)) / np.ptp(xy, axis=0)
+    return {
+        "dim": dim,
+        "mean": [round(float(v), 4) for v in pca.mean_],
+        "basis": b64(basis), "basis_scale": basis_scale,
+        "features": b64(feats), "feature_scale": feature_scale,
+        "norms": [round(float(v), 4) for v in np.linalg.norm(low, axis=1)],
+        "points": [[round(float(a), 4), round(float(b), 4), p, t]
+                   for (a, b), p, t in zip(xy, pred, texts, strict=True)],
+    }  # fmt: skip
+
+
 def main() -> None:
     site = {
         "audit": json.loads((METRIC_DIR / "audit.json").read_text()),
@@ -133,15 +213,17 @@ def main() -> None:
 
     def tidy(v):
         if isinstance(v, float):
-            return round(v, 4)
+            return round(v, 5)
         if isinstance(v, dict):
             return {k: tidy(x) for k, x in v.items()}
         return [tidy(x) for x in v] if isinstance(v, list) else v
 
-    out = ROOT / "web" / "data" / "site.json"
-    out.parent.mkdir(exist_ok=True)
-    out.write_text(json.dumps(tidy(site), ensure_ascii=False, separators=(",", ":")))
-    print(f"{out.relative_to(ROOT)}: {out.stat().st_size / 1024:.0f} KB")
+    folder = ROOT / "web" / "data"
+    folder.mkdir(exist_ok=True)
+    for name, value in {"site": tidy(site), "quiz": quiz(), "map": comment_map()}.items():
+        out = folder / f"{name}.json"
+        out.write_text(json.dumps(value, ensure_ascii=False, separators=(",", ":")))
+        print(f"{out.relative_to(ROOT)}: {out.stat().st_size / 1024:.0f} KB")
 
 
 if __name__ == "__main__":

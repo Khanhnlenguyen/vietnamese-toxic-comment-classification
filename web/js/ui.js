@@ -65,3 +65,13 @@ export function table(headers, rows, caption = "Xem dạng bảng") {
       h("thead", {}, h("tr", {}, ...headers.map((v, i) => cell("th", v, i)))),
       h("tbody", {}, ...rows.map((r) => h("tr", {}, ...r.map((v, i) => cell("td", v, i))))))));
 }
+
+/** Xáo trộn Fisher–Yates, trả về mảng mới. */
+export function shuffle(list) {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}

@@ -12,9 +12,19 @@ export function fnv1a(text) {
   return h;
 }
 
+/** Chữ thường của một ký tự; phông chữ kiểu (𝗻𝗴𝘂, ⓝⓖⓤ, ｎｇｕ) được đưa về chữ gốc. */
+function fold(ch) {
+  if (ch > "\u2000") {
+    const plain = ch.normalize("NFKC");
+    if (/^[\p{L}\p{N}]+$/u.test(plain)) ch = plain;
+  }
+  return ch.toLowerCase();
+}
+
 export class ToxicClassifier {
   constructor(meta, buffer) {
     this.meta = meta;
+    this.buffer = buffer;
     this.vocab = new Map(meta.vocab.map((w, i) => [w, i]));
     this.rules = meta.rules.map(([p, r]) => [new RegExp(p, "gu"), r]);
     this.tokenPattern = new RegExp(meta.token, "gu");
@@ -35,6 +45,7 @@ export class ToxicClassifier {
     }
     // Trọng số tích chập được đổi sang thứ tự (k, vào, ra) để vòng lặp trong cùng chạy liền mạch.
     this.layers = ["convs.0", "convs.1", "convs.2", "mix"].map((n) => this.#conv(n));
+    this.wide = (meta.config.wide ?? []).map((step, i) => ({ ...this.#conv(`wide.${i}`), step }));
     this.tokenOut = this.#dense("token_out");
     this.classOut = this.#dense("class_out");
   }
@@ -87,7 +98,7 @@ export class ToxicClassifier {
     let to = [];
     let pos = 0;
     for (const ch of text) {
-      const low = ch.toLowerCase();
+      const low = fold(ch);
       for (let i = 0; i < low.length; i++) {
         from.push(pos);
         to.push(pos + ch.length);
@@ -149,14 +160,14 @@ export class ToxicClassifier {
     return v;
   }
 
-  #applyConv({ w, bias, out, inp, k }, x, n) {
+  #applyConv({ w, bias, out, inp, k, step = 1 }, x, n) {
     const y = new Float32Array(n * out);
     const half = k >> 1;
     for (let p = 0; p < n; p++) {
       const row = p * out;
       for (let o = 0; o < out; o++) y[row + o] = bias[o];
       for (let j = 0; j < k; j++) {
-        const src = p + j - half;
+        const src = p + (j - half) * step;
         if (src < 0 || src >= n) continue;
         for (let i = 0; i < inp; i++) {
           const v = x[src * inp + i];
@@ -181,6 +192,10 @@ export class ToxicClassifier {
       parts.forEach((y, i) => cat.set(y.subarray(p * h, (p + 1) * h), (p * 3 + i) * h));
     const top = this.layers[3].out;
     const z = this.#applyConv(this.layers[3], cat, n);
+    for (const layer of this.wide) {
+      const y = this.#applyConv(layer, z, n);
+      for (let i = 0; i < z.length; i++) z[i] += y[i];
+    }
 
     const spans = new Float32Array(n);
     const pooled = new Float32Array(2 * top + 1).fill(-Infinity, 0, top);
@@ -204,7 +219,7 @@ export class ToxicClassifier {
       for (let i = 0; i < inp; i++) s += w[o * inp + i] * pooled[i];
       logits[o] = s;
     }
-    return { logits, spans };
+    return { logits, spans, pooled, states: z, width: top };
   }
 
   // ---------------------------------------------------------------- giao diện
@@ -212,8 +227,10 @@ export class ToxicClassifier {
   predict(input) {
     const { text, tokens } = this.tokenize(input);
     let probs = [1, 0, 0, 0];
+    let features = null;
     if (tokens.length) {
-      const { logits, spans } = this.forward(tokens.map((t) => t.text));
+      const { logits, spans, pooled } = this.forward(tokens.map((t) => t.text));
+      features = pooled;
       const m = Math.max(...logits);
       const e = Array.from(logits, (v) => Math.exp(v - m));
       const sum = e.reduce((a, b) => a + b, 0);
@@ -230,6 +247,7 @@ export class ToxicClassifier {
       label: LABELS[best],
       probabilities: Object.fromEntries(LABELS.map((l, i) => [l, probs[i]])),
       toxicity: probs[1] + probs[2],
+      features,
       tokens,
       masked: maskSpans(text, tokens.filter((t) => t.flagged)),
     };
