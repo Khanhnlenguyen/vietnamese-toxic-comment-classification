@@ -45,7 +45,7 @@ Khi một câu có nhiều yếu tố, thứ tự ưu tiên là `hate_speech`, `
 | **0,951** | AUROC trên ViHOS test, do người gán nhãn (hai thầy: 0,955) |
 | **60% đến 87%** | câu độc hại vẫn bị phát hiện khi viết né theo 9 kiểu; danh sách từ cấm chỉ còn 3% đến 31% |
 | **0,76 → 0,37** | F1 nhãn thù ghét của SVM sau khi sửa lỗi rò rỉ dữ liệu trong bài nộp môn học |
-| **72** | bài kiểm thử tự động, gồm cả mở trang web và tiện ích trong Chromium thật |
+| **81** | bài kiểm thử tự động, gồm cả mở trang web và tiện ích trong Chromium thật |
 
 ## Tính năng
 
@@ -325,6 +325,8 @@ Mỗi câu trả về như sau:
 ```bash
 docker build -t vitoxic . && docker run -p 8000:8000 vitoxic
 ```
+
+Ảnh nặng khoảng 320 MB, chạy bằng người dùng thường và cần chừng 60 MB RAM. Mở `http://localhost:8000` để dùng web, `/docs` để thử API. CI build và gọi thử container ở mỗi lần đẩy code.
 
 **Tiện ích trình duyệt**: tải từ [trang web](https://khanhnlenguyen.github.io/vietnamese-toxic-comment-classification/#mang-ve), hoặc tự đóng gói rồi nạp ở `chrome://extensions` (bật Chế độ dành cho nhà phát triển, bấm Tải tiện ích đã giải nén):
 

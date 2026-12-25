@@ -48,3 +48,21 @@ jobs:
       - run: playwright install --with-deps chromium
       - name: Thử trang web và tiện ích trong Chromium
         run: pytest -q tests/e2e
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t vitoxic .
+      - name: Chạy container rồi gọi thử
+        run: |
+          docker run -d --name vitoxic -p 8000:8000 vitoxic
+          for i in $(seq 20); do curl -sf localhost:8000/health && break; sleep 1; done
+          result=$(curl -sf -X POST localhost:8000/predict -H "Content-Type: application/json" -d '{"text": "đồ ngu"}')
+          echo "$result"
+          grep -qF '"masked":"đồ n**"' <<< "$result"
+          curl -sf localhost:8000/ | grep -q "Chấm bình luận"
+          curl -sfo /dev/null localhost:8000/cham-binh-luan-extension.zip
+      - if: failure()
+        run: docker logs vitoxic
