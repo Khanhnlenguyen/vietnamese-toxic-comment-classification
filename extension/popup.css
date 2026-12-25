@@ -1,0 +1,14 @@
+:root { color-scheme: light dark; --desk: #eeecf8; --paper: #fdfdff; --ink: #3b2492; --text: #1c1732; --muted: #5d5776; --line: #d6d2ea; }
+@media (prefers-color-scheme: dark) { :root { --desk: #10231e; --paper: #17302a; --ink: #f4eec2; --text: #edf4f0; --muted: #a6bdb4; --line: #2d4d44; } }
+* { box-sizing: border-box; }
+body { width: 312px; margin: 0; padding: 18px; background: var(--desk); color: var(--text); font: 14px/1.5 "Be Vietnam Pro", system-ui, sans-serif; display: grid; gap: 12px; }
+h1 { margin: 0; font-size: 19px; line-height: 1.2; }
+p { margin: 0; }
+label { display: block; }
+.switch { display: flex; gap: 9px; align-items: center; }
+input { accent-color: var(--ink); }
+input[type="range"] { width: 100%; margin: 8px 0 0; }
+button { font: inherit; font-weight: 600; padding: 9px 12px; color: var(--paper); background: var(--ink); border: 0; border-radius: 4px; cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: default; }
+:focus-visible { outline: 3px solid #257de0; outline-offset: 2px; }
+.note { color: var(--muted); font-size: 13px; }

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <title>Chấm bình luận</title>
+    <link rel="stylesheet" href="popup.css" />
+    <script type="module" src="popup.js"></script>
+  </head>
+  <body>
+    <h1>Chấm bình luận</h1>
+    <p id="count">Chưa làm mờ gì trên trang này.</p>
+    <label class="switch"><input id="enabled" type="checkbox" /> Làm mờ lời độc hại</label>
+    <label class="switch"><input id="whole" type="checkbox" /> Làm mờ cả câu, không chỉ từ tục</label>
+    <label id="strict-row">Độ nghiêm khi làm mờ cả câu: <b id="word"></b>
+      <input id="strict" type="range" min="10" max="90" step="10" /></label>
+    <button id="here" type="button">Bật trên trang đang mở</button>
+    <p class="note">Tự chạy trên YouTube, Facebook, TikTok và Google Play. Ở trang khác, bấm nút trên. Không có gì rời khỏi máy bạn.</p>
+  </body>
+</html>

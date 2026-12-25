@@ -7,6 +7,9 @@ COPY src ./src
 RUN pip install --no-cache-dir numpy regex fastapi uvicorn
 COPY api ./api
 COPY web ./web
+COPY extension ./extension
+COPY scripts/build_extension.py ./scripts/
+RUN python scripts/build_extension.py
 
 RUN useradd --create-home app
 USER app

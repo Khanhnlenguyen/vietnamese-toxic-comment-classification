@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Chấm bình luận: làm mờ lời độc hại",
+  "short_name": "Chấm bình luận",
+  "version": "4.0.0",
+  "description": "Làm mờ từ tục và lời xúc phạm tiếng Việt trên trang web. Mô hình chạy trên máy bạn, không gửi dữ liệu đi đâu.",
+  "minimum_chrome_version": "116",
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": { "default_popup": "popup.html", "default_title": "Chấm bình luận" },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": [
+    "https://*.youtube.com/*",
+    "https://*.facebook.com/*",
+    "https://*.tiktok.com/*",
+    "https://play.google.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.youtube.com/*",
+        "https://*.facebook.com/*",
+        "https://*.tiktok.com/*",
+        "https://play.google.com/*"
+      ],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
