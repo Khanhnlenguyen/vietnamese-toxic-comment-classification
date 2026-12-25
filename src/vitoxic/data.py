@@ -88,6 +88,20 @@ def build_splits(df: pd.DataFrame | None = None, seed: int = SEED) -> pd.DataFra
     return df[["STT", "label", "split"]]
 
 
+def refresh_splits(splits: pd.DataFrame) -> pd.DataFrame:
+    """Giữ nguyên val, test, human; bỏ thêm câu train vừa thành gần trùng khi luật chuẩn hóa đổi.
+
+    Nhờ vậy điểm của các phiên bản vẫn so được với nhau trên cùng một tập test.
+    """
+    df = load_labeled().drop(columns="label").merge(splits, on="STT")
+    keys = df["text"].map(dedup_key)
+    train = df["split"] == "train"
+    held = keys[df["split"].isin(["val", "test", "human"])]
+    near = max_jaccard(keys[train].tolist(), held.tolist()) >= NEAR_DUP
+    df.loc[df.index[train][near], "split"] = "dropped"
+    return df[splits.columns]
+
+
 def load_split(name: str | list[str]) -> pd.DataFrame:
     """Đọc một hoặc nhiều tập của phiên bản 3, kèm cột ``norm`` đã chuẩn hóa."""
     names = [name] if isinstance(name, str) else name

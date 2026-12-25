@@ -1,14 +1,22 @@
 """Tinh chỉnh ViSoBERT (Nguyen và cộng sự, EMNLP 2023) làm mô hình "thầy".
 
-Hai đầu ra được học đồng thời:
+Ba đầu ra được học đồng thời:
 
-* Nhãn của câu, từ tập train của nhóm (nhãn LLM) và từ ViHOS. ViHOS chỉ cho biết câu có độc hại
-  hay không, nên câu độc hại được học bằng tổng xác suất ``offensive + hate_speech``, câu còn lại
-  bằng ``clean + spam`` (partial-label learning).
+* Bốn nhãn của câu, từ tập train của nhóm (nhãn LLM) và từ hai bộ người gán ViHOS, ViHSD. Hai bộ
+  này không có nhãn spam và định nghĩa "thù ghét" khác guideline của nhóm, nên chỉ được dùng để
+  biết câu có độc hại hay không: câu độc hại học bằng tổng xác suất ``offensive + hate_speech``,
+  câu còn lại bằng ``clean + spam`` (partial-label learning).
+* Ba mức CLEAN, OFFENSIVE, HATE theo đúng định nghĩa của ViHSD, để so với kết quả đã công bố.
 * Mức độc hại của từng token, từ các cụm được đánh dấu trong ViHOS.
 
-Chạy: ``python scripts/train_teacher.py --epochs 2``. Khoảng 30 phút mỗi epoch trên CPU 2 nhân có
-AMX, vài phút trên GPU T4.
+Có hai thầy, khác nhau ở phần dữ liệu người gán; trung bình của hai thầy tốt hơn từng thầy trên cả
+ba tập dev::
+
+    python scripts/train_teacher.py --name a --pool vihos --epochs 2
+    python scripts/train_teacher.py --name b --pool all --epochs 3
+
+Khoảng 40 phút mỗi epoch trên CPU 2 nhân có AMX, vài phút trên GPU T4. Bị ngắt giữa chừng thì chạy
+lại đúng lệnh cũ để học tiếp.
 """
 
 from __future__ import annotations
@@ -26,7 +34,7 @@ from transformers import AutoModel, AutoTokenizer, get_linear_schedule_with_warm
 from vitoxic.config import LABEL2ID, METRIC_DIR, MODEL_DIR, SEED
 from vitoxic.data import load_split
 from vitoxic.evaluation import f1_macro_balanced
-from vitoxic.external import load_vihos
+from vitoxic.external import load_human_pool, load_own_train, load_vihos, load_vihsd
 from vitoxic.neural import bucket_batches
 from vitoxic.preprocessing import tokenize
 
@@ -35,6 +43,8 @@ MAX_PIECES = 128
 MAX_TOKENS = 2048  # mỗi batch
 TOXIC = [LABEL2ID["offensive"], LABEL2ID["hate_speech"]]
 BENIGN = [LABEL2ID["clean"], LABEL2ID["spam"]]
+# Tỷ trọng của từng thầy, chọn theo tổng F1 trên val của nhóm, ViHOS dev và ViHSD dev.
+TEACHERS = {"a": 0.6, "b": 0.4}
 
 
 class Teacher(nn.Module):
@@ -44,13 +54,14 @@ class Teacher(nn.Module):
         size = self.encoder.config.hidden_size
         self.drop = nn.Dropout(dropout)
         self.class_out = nn.Sequential(nn.Linear(2 * size, size), nn.Tanh(), nn.Linear(size, 4))
+        self.level_out = nn.Sequential(nn.Linear(2 * size, size), nn.Tanh(), nn.Linear(size, 3))
         self.token_out = nn.Linear(size, 1)
 
     def forward(self, ids, mask):
         h = self.drop(self.encoder(input_ids=ids, attention_mask=mask).last_hidden_state)
         m = mask.unsqueeze(2).to(h.dtype)
         pooled = torch.cat([h[:, 0], (h * m).sum(1) / m.sum(1)], 1)
-        return self.class_out(pooled), self.token_out(h).squeeze(2)
+        return self.class_out(pooled), self.token_out(h).squeeze(2), self.level_out(pooled)
 
 
 class Encoder:
@@ -81,23 +92,43 @@ def pad(rows, value):
 
 
 def run(model, encoder, token_lists, batch_size=128):
-    """Trả về logits câu và xác suất độc hại theo từng token."""
+    """Trả về logits bốn nhãn, xác suất độc hại theo từng token và logits ba mức của ViHSD."""
     enc = [encoder(t) for t in token_lists]
     logits, tags = np.zeros((len(enc), 4), np.float32), [None] * len(enc)
+    levels = np.zeros((len(enc), 3), np.float32)
     model.eval()
     rng = np.random.default_rng(0)
     device = next(model.parameters()).device
     with torch.no_grad(), torch.autocast(device.type, dtype=torch.bfloat16):
         for b in bucket_batches([len(e[0]) for e in enc], batch_size, rng, False, 4096):
             ids = pad([enc[i][0] for i in b], 1).to(device)
-            out, tok = model(ids, (ids != 1).long())
+            out, tok, lev = model(ids, (ids != 1).long())
+            levels[b] = lev.float().cpu().numpy()
             out, tok = out.float().cpu().numpy(), torch.sigmoid(tok.float()).cpu().numpy()
             for r, i in enumerate(b):
                 logits[i] = out[r]
                 p = np.zeros(len(token_lists[i]), np.float32)
                 p[: len(enc[i][1])] = tok[r, enc[i][1]]
                 tags[i] = p
-    return logits, tags
+    return logits, tags, levels
+
+
+def run_teachers(token_lists, weights=TEACHERS):
+    """Xác suất bốn nhãn và xác suất từng token, trung bình có trọng số của các thầy.
+
+    Kèm logits ba mức ViHSD của thầy ``b``, thầy duy nhất học đầu ra này.
+    """
+    encoder = Encoder(AutoTokenizer.from_pretrained(NAME))
+    probs, tags, level = 0.0, None, None
+    for name, weight in weights.items():
+        model = Teacher()
+        path = MODEL_DIR / "teacher" / f"{name}.pt"
+        # Thầy "a" không học ViHSD nên có thể thiếu trọng số của đầu ra ba mức.
+        model.load_state_dict(torch.load(path, map_location="cpu"), strict=name != "a")
+        logits, t, level = run(model, encoder, token_lists)
+        probs = probs + weight * softmax(logits)
+        tags = [weight * x if tags is None else tags[i] + weight * x for i, x in enumerate(t)]
+    return probs, tags, level
 
 
 def softmax(x):
@@ -107,7 +138,9 @@ def softmax(x):
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--epochs", type=int, default=2)
+    ap.add_argument("--name", choices=TEACHERS, required=True)
+    ap.add_argument("--pool", choices=["vihos", "all"], default="all")
+    ap.add_argument("--epochs", type=int, default=3)
     ap.add_argument("--batch", type=int, default=64)
     ap.add_argument("--lr", type=float, default=5e-5)
     args = ap.parse_args()
@@ -119,18 +152,23 @@ def main() -> None:
     if tokenizer.pad_token_id != 1:
         raise ValueError("ViSoBERT dùng pad id = 1")
     encoder = Encoder(tokenizer)
-    own = load_split("train")
-    val, dev = load_split("val"), load_vihos("dev")
-    vihos = load_vihos("train")
+    own, human = load_own_train(), load_human_pool()
+    if args.pool == "vihos":
+        human = load_vihos("train").assign(level=-1)
+    val, dev, hsd = load_split("val"), load_vihos("dev"), load_vihsd("dev")
     val_tokens = [tokenize(t, normalized=True) for t in val["norm"]]
     val_y = val["label"].map(LABEL2ID).to_numpy()
 
-    tokens = [tokenize(t, normalized=True) for t in own["norm"]] + vihos["tokens"].tolist()
-    y = np.concatenate([own["label"].map(LABEL2ID), np.where(vihos["toxic"], -2, -1)])
-    tags = [None] * len(own) + vihos["tags"].tolist()
+    tokens = [tokenize(t, normalized=True) for t in own["norm"]] + human["tokens"].tolist()
+    y = np.concatenate([own["label"].map(LABEL2ID), np.where(human["toxic"], -2, -1)])
+    level = np.concatenate([np.full(len(own), -1), human["level"]])
+    tags = [None] * len(own) + human["tags"].tolist()
     enc = [encoder(t) for t in tokens]
     counts = np.bincount(y[y >= 0], minlength=4)
     prior = torch.tensor(np.sqrt(counts.max() / counts), dtype=torch.float32, device=device)
+    counts = np.maximum(np.bincount(level[level >= 0], minlength=3), 1)
+    level_prior = torch.tensor(np.sqrt(counts.max() / counts), dtype=torch.float32, device=device)
+    print(f"{len(own)} câu của nhóm, {len(human)} câu người gán", flush=True)
 
     model = Teacher().to(device)
     lengths = [len(e[0]) for e in enc]
@@ -147,15 +185,37 @@ def main() -> None:
     history, best = [], -1.0
     out_dir = MODEL_DIR / "teacher"
     out_dir.mkdir(parents=True, exist_ok=True)
+    resume, state = out_dir / f"{args.name}_resume.pt", None
+    if resume.exists():  # bị ngắt giữa chừng thì chạy lại lệnh cũ là học tiếp
+        state = torch.load(resume, map_location=device, weights_only=False)
+        model.load_state_dict(state["model"])
+        opt.load_state_dict(state["opt"])
+        sched.load_state_dict(state["sched"])
+        history, best = state["history"], state["best"]
+        print(f"học tiếp từ epoch {state['epoch'] + 1}, bước {state['step']}", flush=True)
 
-    for epoch in range(args.epochs):
-        t0, total = time.time(), 0.0
-        batches = bucket_batches(lengths, args.batch, rng, True, MAX_TOKENS)
+    def checkpoint(epoch, step, total, minutes):
+        torch.save(
+            {"model": model.state_dict(), "opt": opt.state_dict(), "sched": sched.state_dict(),
+             "history": history, "best": best, "epoch": epoch, "step": step, "total": total,
+             "minutes": minutes}, out_dir / "resume.tmp",
+        )  # fmt: skip
+        (out_dir / "resume.tmp").replace(resume)
+
+    for epoch in range(state["epoch"] if state else 0, args.epochs):
+        t0, total, skip = time.time(), 0.0, 0
+        if state:
+            skip, total, t0 = state["step"], state["total"], t0 - 60 * state["minutes"]
+            state = None
+        epoch_rng = np.random.default_rng(SEED + epoch)
+        batches = bucket_batches(lengths, args.batch, epoch_rng, True, MAX_TOKENS)
         model.train()
         for step, b in enumerate(batches):
+            if step < skip:
+                continue
             ids = pad([enc[i][0] for i in b], 1).to(device)
             with torch.autocast(device, dtype=torch.bfloat16):
-                logits, tok = model(ids, (ids != 1).long())
+                logits, tok, lev = model(ids, (ids != 1).long())
             logp, tok = logits.float().log_softmax(1), tok.float()
             yb = torch.tensor(y[b], device=device)
             own_mask = yb >= 0
@@ -168,6 +228,12 @@ def main() -> None:
                 m = yb == code
                 if m.any():
                     loss = loss - logp[m][:, group].logsumexp(1).sum() / len(b)
+            lb = torch.tensor(level[b], device=device)
+            m = lb >= 0
+            if m.any():
+                loss = loss + nn.functional.cross_entropy(
+                    lev.float()[m], lb[m], weight=level_prior, label_smoothing=0.05, reduction="sum"
+                ) / len(b)
             rows, cols, target = [], [], []
             for r, i in enumerate(b):
                 if tags[i] is not None:
@@ -185,13 +251,16 @@ def main() -> None:
             opt.step()
             sched.step()
             total += loss.item()
+            if (step + 1) % 250 == 0:
+                checkpoint(epoch, step + 1, total, (time.time() - t0) / 60)
             if step % 100 == 0:
                 rate = (time.time() - t0) / (step + 1)
                 print(f"e{epoch + 1} {step}/{len(batches)} loss {total / (step + 1):.4f} "
                       f"còn {rate * (len(batches) - step) / 60:.0f} phút", flush=True)  # fmt: skip
 
-        logits, _ = run(model, encoder, val_tokens)
-        dev_logits, dev_tags = run(model, encoder, dev["tokens"].tolist())
+        logits = run(model, encoder, val_tokens)[0]
+        dev_logits, dev_tags, _ = run(model, encoder, dev["tokens"].tolist())
+        levels = run(model, encoder, hsd["tokens"].tolist())[2].argmax(1)
         toxic = softmax(dev_logits)[:, TOXIC].sum(1)
         truth, guess = np.concatenate(dev["tags"].tolist()), np.concatenate(dev_tags) > 0.5
         row = {
@@ -201,15 +270,18 @@ def main() -> None:
             "vihos_dev_f1": float(f1_score(dev["toxic"], toxic > 0.5, average="macro")),
             "vihos_dev_auroc": float(roc_auc_score(dev["toxic"], toxic)),
             "vihos_dev_span_f1": float(f1_score(truth, guess)),
+            "vihsd_dev_f1": float(f1_score(hsd["level"], levels, average="macro")),
             "minutes": (time.time() - t0) / 60,
         }
         history.append(row)
         print(json.dumps(row), flush=True)
-        score = row["val_f1_balanced"] + row["vihos_dev_f1"]
+        score = row["val_f1_balanced"] + row["vihos_dev_f1"] + row["vihsd_dev_f1"]
         if score > best:
             best = score
-            torch.save(model.state_dict(), out_dir / "model.pt")
-    (METRIC_DIR / "teacher_history.json").write_text(json.dumps(history, indent=2))
+            torch.save(model.state_dict(), out_dir / f"{args.name}.pt")
+        checkpoint(epoch + 1, 0, 0.0, 0.0)
+    resume.unlink(missing_ok=True)
+    (METRIC_DIR / f"teacher_{args.name}_history.json").write_text(json.dumps(history, indent=2))
 
 
 if __name__ == "__main__":

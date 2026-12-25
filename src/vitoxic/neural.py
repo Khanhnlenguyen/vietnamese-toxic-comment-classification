@@ -48,17 +48,22 @@ class CourseTextCNN(nn.Module):
 class ViToxicCNN(nn.Module):
     """Mạng tích chập nhỏ với hai đầu ra: nhãn của câu và mức độc hại của từng token.
 
-    Biểu diễn token = embedding của từ + trung bình embedding n-gram ký tự. Hai tầng tích chập
+    Biểu diễn token = embedding của từ + trung bình embedding n-gram ký tự. Các tầng tích chập
     giữ nguyên độ dài chuỗi, nên đầu ra theo token dùng chung đặc trưng với đầu ra theo câu.
+    ``wide`` là các tầng giãn cách có đường tắt, giúp mỗi token thấy được ngữ cảnh ở xa.
     """
 
-    def __init__(self, vocab_size, buckets=16384, dim=128, hidden=128, top=192, dropout=0.3):
+    def __init__(
+        self, vocab_size, buckets=16384, dim=128, hidden=128, top=192, dropout=0.3, wide=()
+    ):
         super().__init__()
         self.config = dict(vocab_size=vocab_size, buckets=buckets, dim=dim, hidden=hidden, top=top)
+        self.config["wide"] = list(wide)
         self.word = nn.Embedding(vocab_size, dim, padding_idx=PAD)
         self.sub = nn.EmbeddingBag(buckets, dim, mode="mean", include_last_offset=True)
         self.convs = nn.ModuleList(nn.Conv1d(dim, hidden, k, padding=k // 2) for k in (1, 3, 5))
         self.mix = nn.Conv1d(3 * hidden, top, 3, padding=1)
+        self.wide = nn.ModuleList(nn.Conv1d(top, top, 3, padding=d, dilation=d) for d in wide)
         self.token_out = nn.Linear(top, 1)
         self.class_out = nn.Linear(2 * top + 1, 4)
         self.drop = nn.Dropout(dropout)
@@ -72,6 +77,8 @@ class ViToxicCNN(nn.Module):
         x = self.drop(x).transpose(1, 2) * mask
         x = torch.cat([torch.relu(conv(x)) for conv in self.convs], 1) * mask
         x = torch.relu(self.mix(self.drop(x))) * mask
+        for conv in self.wide:
+            x = (x + torch.relu(conv(self.drop(x)))) * mask
         tokens = self.token_out(self.drop(x.transpose(1, 2))).squeeze(2)
         peak = x.amax(2)
         mean = x.sum(2) / mask.sum(2).clamp(min=1)

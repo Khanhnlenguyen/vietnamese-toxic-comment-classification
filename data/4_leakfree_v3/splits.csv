@@ -7562,7 +7562,7 @@ STT,label,split
 7575,hate_speech,test
 7576,clean,train
 7577,offensive,test
-7578,clean,train
+7578,clean,dropped
 7579,clean,dropped
 7580,hate_speech,train
 7581,spam,train
@@ -42331,7 +42331,7 @@ STT,label,split
 42467,offensive,train
 42468,clean,train
 42469,spam,train
-42470,clean,train
+42470,clean,dropped
 42471,clean,train
 42472,spam,train
 42473,clean,train
@@ -42499,7 +42499,7 @@ STT,label,split
 42635,clean,train
 42636,spam,train
 42637,clean,train
-42638,clean,train
+42638,clean,dropped
 42639,clean,train
 42640,clean,train
 42641,clean,train
@@ -42569,7 +42569,7 @@ STT,label,split
 42705,clean,train
 42706,clean,test
 42707,clean,dropped
-42708,clean,train
+42708,clean,dropped
 42709,spam,dropped
 42710,offensive,train
 42711,clean,test
@@ -42657,7 +42657,7 @@ STT,label,split
 42793,spam,train
 42794,clean,train
 42795,clean,train
-42796,clean,train
+42796,clean,dropped
 42797,spam,train
 42798,offensive,train
 42799,spam,train

@@ -9,7 +9,6 @@ DATA_DIR = ROOT / "data"
 MODEL_DIR = ROOT / "models"
 REPORT_DIR = ROOT / "reports"
 METRIC_DIR = REPORT_DIR / "metrics"
-FIGURE_DIR = REPORT_DIR / "figures"
 
 LABELED_CSV = DATA_DIR / "2_labeled_data" / "DATA_LABELED.csv"
 HUMAN_CSV = DATA_DIR / "2_labeled_data" / "500_mau_human_review.csv"

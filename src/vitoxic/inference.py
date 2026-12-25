@@ -105,22 +105,33 @@ class ToxicClassifier:
                 self._sub_cache[token] = v
         return v
 
-    def _conv(self, x: np.ndarray, name: str) -> np.ndarray:
-        """Tích chập giữ nguyên độ dài. ``x``: (n, vào); trọng số: (ra, vào, k)."""
+    def _conv(self, x: np.ndarray, name: str, step: int = 1) -> np.ndarray:
+        """Tích chập giữ nguyên độ dài, giãn cách ``step``. ``x``: (n, vào); trọng số: (ra, vào, k)."""
         w, b = self.t[f"{name}.weight"], self.t[f"{name}.bias"]
         k = w.shape[2]
-        padded = np.pad(x, ((k // 2, k // 2), (0, 0)))
-        windows = np.stack([padded[i : i + len(x)] for i in range(k)], 2)  # (n, vào, k)
+        half = k // 2 * step
+        padded = np.pad(x, ((half, half), (0, 0)))
+        windows = np.stack([padded[i * step : i * step + len(x)] for i in range(k)], 2)
         return windows.reshape(len(x), -1) @ w.reshape(w.shape[0], -1).T + b
 
-    def forward(self, tokens: list[str]) -> tuple[np.ndarray, np.ndarray]:
-        """Trả về (logits của câu, logit độc hại của từng token)."""
+    def trace(self, tokens: list[str]) -> tuple[np.ndarray, np.ndarray]:
+        """Trả về (ma trận đặc trưng token x kênh, logit độc hại của từng token)."""
         x = np.stack([self._embed(t) for t in tokens[:MAX_TOKENS]])
         x = np.concatenate([_relu(self._conv(x, f"convs.{i}")) for i in range(3)], 1)
         x = _relu(self._conv(x, "mix"))
-        spans = x @ self.t["token_out.weight"][0] + self.t["token_out.bias"][0]
+        for i, step in enumerate(self.meta["config"].get("wide", [])):
+            x = x + _relu(self._conv(x, f"wide.{i}", step))
+        return x, x @ self.t["token_out.weight"][0] + self.t["token_out.bias"][0]
+
+    def features(self, tokens: list[str]) -> tuple[np.ndarray, np.ndarray]:
+        """Trả về (véc-tơ đặc trưng của câu, logit độc hại của từng token)."""
+        x, spans = self.trace(tokens)
         spot = 1 / (1 + np.exp(-spans.max()))
-        pooled = np.concatenate([x.max(0), x.mean(0), [spot]])
+        return np.concatenate([x.max(0), x.mean(0), [spot]]), spans
+
+    def forward(self, tokens: list[str]) -> tuple[np.ndarray, np.ndarray]:
+        """Trả về (logits của câu, logit độc hại của từng token)."""
+        pooled, spans = self.features(tokens)
         return self.t["class_out.weight"] @ pooled + self.t["class_out.bias"], spans
 
     # ------------------------------------------------------------------ giao diện

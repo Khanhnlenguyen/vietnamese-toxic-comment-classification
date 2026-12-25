@@ -33,14 +33,27 @@ _VARIANTS: list[tuple[tuple[str, ...], str]] = [
 ]
 
 
+# Chữ Cyrillic trông giống hệt chữ Latin.
+_LOOKALIKES = [("\u0430", "a"), ("\u0435", "e"), ("\u043e", "o"), ("\u0440", "p"), ("\u0441", "c"),
+               ("\u0443", "y"), ("\u0445", "x"), ("\u0456", "i")]  # fmt: skip
+
+
 def _rules() -> list[tuple[str, str]]:
     rules = [
-        (r"[\u0000-\u0008\u000e-\u001f\u0085\u200b-\u200f\ufe0e\ufe0f\u2060\ufeff]", ""),
+        # Ký tự điều khiển, ký tự vô hình và dấu gạch đè lên chữ (n̶g̶u̶).
+        (
+            r"[\u0000-\u0008\u000e-\u001f\u0085\u0334-\u0338\u200b-\u200f\ufe0e\ufe0f\u2060\ufeff]",
+            "",
+        ),
+        *[(f"[{look}]", latin) for look, latin in _LOOKALIKES],
         (r"(?:https?://|www\.)\S+", " <url> "),
         (rf"[{_LN}_.+-]+@[{_LN}_-]+\.[{_LN}_.]+", " <email> "),
         (rf"(?<![{_LN}_])@[{_LN}_.-]+", " <user> "),
         (r"(?<!\p{N})(?:\+?84|0)(?:[ .-]?\p{N}){8,10}(?!\p{N})", " <phone> "),
     ]
+    # Nối các chữ cái đứng riêng bị tách bằng dấu: "n.g.u" thành "ngu".
+    # Dấu * giữ nguyên vì thường thay cho một chữ bị che ("đ*o").
+    rules.append((rf"(?<=(?<![{_LN}])[{_L}])[._\-]+(?=[{_L}](?![{_LN}]))", ""))
     for forms, canonical in _VARIANTS:
         body = "|".join(f.replace(" ", "[ .*]") for f in sorted(forms, key=len, reverse=True))
         rules.append((rf"(?<![{_LN}])(?:{body})(?![{_LN}])", canonical))
@@ -69,9 +82,21 @@ def _prepare(text: object) -> str:
     return unicodedata.normalize("NFC", str(text))
 
 
+_PLAIN = re.compile(rf"[{_LN}]+")
+
+
+def fold(ch: str) -> str:
+    """Chữ thường của một ký tự; phông chữ kiểu (𝗻𝗴𝘂, ⓝⓖⓤ, ｎｇｕ) được đưa về chữ thường gốc."""
+    if ch > "\u2000":
+        plain = unicodedata.normalize("NFKC", ch)
+        if _PLAIN.fullmatch(plain):
+            ch = plain
+    return ch.lower()
+
+
 def normalize(text: object) -> str:
     """Chuẩn hóa một bình luận về dạng dùng để tách từ."""
-    s = "".join(ch.lower() for ch in _prepare(text))
+    s = "".join(fold(ch) for ch in _prepare(text))
     for pattern, replacement in RULES:
         s = pattern.sub(replacement, s)
     return " ".join(s.split())
@@ -87,7 +112,7 @@ def tokenize_with_offsets(text: object) -> list[Token]:
     chars: list[str] = []
     spans: list[tuple[int, int]] = []
     for i, ch in enumerate(_prepare(text)):
-        for low in ch.lower():
+        for low in fold(ch):
             chars.append(low)
             spans.append((i, i + 1))
     s = "".join(chars)

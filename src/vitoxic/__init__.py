@@ -3,7 +3,7 @@
 from .config import ID2LABEL, LABEL2ID, LABELS
 from .preprocessing import normalize, tokenize
 
-__version__ = "3.0.0"
+__version__ = "4.0.0"
 __all__ = ["ID2LABEL", "LABEL2ID", "LABELS", "ToxicClassifier", "normalize", "tokenize"]
 
 
