@@ -534,7 +534,7 @@ def data_flow(g: Drawing, facts: dict) -> None:
     names = {"google_play": ("Google Play", "đánh giá 11 ứng dụng"), "youtube": ("YouTube", "bình luận 10 video"),
              "vihos": ("ViHOS", "đánh dấu từng cụm từ"), "vihsd": ("ViHSD", "ba mức độc hại"), "victsd": ("ViCTSD", "bình luận báo điện tử"),
              "train": ("Để học", "hai thầy và một trò"), "raw": ("Bình luận thô", "chưa gán, chỉ trò học"),
-             "dev": ("Chọn cấu hình", "val và dev"), "exam": ("Đề thi", "không bao giờ dùng để học"),
+             "dev": ("Chọn cấu hình", "val và dev"), "exam": ("Đề thi", "cất riêng, không dùng để dạy trò"),
              "out": ("Bỏ ra ngoài", "trùng nhau hoặc gần trùng đề thi")}  # fmt: skip
     links = facts["links"]
     left = {

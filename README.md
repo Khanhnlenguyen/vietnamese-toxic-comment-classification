@@ -127,7 +127,7 @@ Và các tính năng khác trên [trang web](https://khanhnlenguyen.github.io/vi
   <img src="docs/images/how-it-works.svg" width="100%" alt="Ba chồng bài bay tới hai thầy ViSoBERT, hai thầy dạy cho trò ViToxicCNN nhỏ hơn nhiều, trò chạy trên trang web, tiện ích Chrome, Python và REST API; đề thi được cất riêng từ đầu">
 </picture>
 
-1. **Cất đề thi trước.** Bình luận trùng và gần trùng được gộp lại, chia tập xong mới làm việc khác. Mọi câu học gần trùng với một câu trong đề đều bị bỏ.
+1. **Cất đề thi trước.** Bình luận trùng và gần trùng được gộp lại, chia tập xong mới làm việc khác. Trò không được dạy câu nào gần trùng với một câu trong đề. Thầy thứ nhất thì từng học một số câu như vậy, nên các câu đó bị loại khỏi đề hoặc được chấm riêng ([chi tiết](docs/DATA_CARD.md#dữ-liệu-bên-ngoài)).
 2. **Hai thầy cùng học.** Thầy thứ nhất học nhãn của nhóm và ViHOS, thầy thứ hai học thêm ViHSD. Hai bộ sau do người gán và không có nhãn spam, nên chỉ được dùng để biết câu có độc hại hay không: câu độc hại được học bằng tổng xác suất `offensive + hate_speech` (partial-label learning). Trung bình hai thầy tốt hơn từng thầy.
 3. **Thầy dạy trò.** Trò học xác suất của thầy cho cả câu lẫn từng từ. Thầy đọc câu gốc, còn trò đọc cả bản bỏ dấu và bản viết né, nên trò hiểu được `app nhu cc` hay `n9u`. Từ bình thường cũng bị bẻ chữ, để trò không coi cách viết lạ là độc hại.
 4. **Một tệp trọng số, hai ngôn ngữ.** Trọng số nén int8 và luật tiền xử lý nằm chung một chỗ. Bộ suy luận NumPy và JavaScript đọc cùng tệp đó, có kiểm thử bảo đảm hai bên cho cùng kết quả.
@@ -194,7 +194,7 @@ Bài nộp môn học tăng cường dữ liệu trước khi chia tập, nên 7
 
 Đọc bảng này thế nào:
 
-- **Trên nhãn do người gán, bản web bỏ xa mô hình tuyến tính.** AUROC trên ViHOS là 0,951 so với 0,815, trên ViHSD là 0,917 so với 0,768.
+- **Trên nhãn do người gán, bản web bỏ xa mô hình tuyến tính.** AUROC trên ViHOS là 0,951 so với 0,815, trên ViHSD là 0,917 so với 0,768. Nếu chỉ tính những câu ViHSD mà không thầy nào từng thấy câu gần trùng, bản web đạt 0,905.
 - **Trên nhãn do LLM gán, mô hình tuyến tính nhỉnh nhất** (0,536). Các mạng còn học nhãn người, vốn không phải lúc nào cũng khớp với LLM, nên chịu thiệt ở thước đo này.
 - **Chưng cất có tác dụng.** Cùng một mạng nhỏ, học từ hai thầy thay vì từ nhãn gốc nâng cả năm thước đo, rõ nhất ở test của nhóm (0,471 lên 0,515) và ViCTSD (0,648 lên 0,680). Riêng F1 trên ViHSD ở ngưỡng mặc định thấp hơn một chút (0,770 so với 0,787).
 - **Mức đồng thuận với hai người gán gần như ngang nhau** ở mọi mô hình học máy, vì khoảng tin cậy trên 500 câu còn rộng.
