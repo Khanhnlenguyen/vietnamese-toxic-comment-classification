@@ -5,12 +5,15 @@
 * ``web/data/map.json``: đánh giá ứng dụng trong tập test kèm tọa độ và đặc trưng rút gọn.
 
 Hai tệp sau chứa bình luận gốc nên chỉ lấy câu từ Google Play (nói về ứng dụng, không nói về một
-cá nhân), và bỏ mọi câu có tài khoản, số điện thoại, đường dẫn, email hoặc tên riêng.
+cá nhân), và bỏ mọi câu có tài khoản, số điện thoại, đường dẫn, email, tên riêng hoặc tuổi. Phần còn
+lại đã được đọc toàn bộ; câu bị loại ở bước đó nằm trong ``withheld.txt``. Nếu tập câu thay đổi, hãy
+đọc lại những câu mới.
 """
 
 from __future__ import annotations
 
 import base64
+import hashlib
 import json
 import re
 from collections import Counter
@@ -136,12 +139,30 @@ def sources() -> list[dict]:
 # Hai chữ viết hoa liền nhau giữa câu, hoặc danh xưng đi với tên, thường là tên người.
 NAMES = re.compile(r"(?<=[^.!?\n] )[A-ZĐÀ-Ỹ][a-zà-ỹ]+ [A-ZĐÀ-Ỹ][a-zà-ỹ]+")
 TITLES = re.compile(r"\b(?:anh|chị|cô|chú|bác|ông|bà|tài xế|tên|em) [A-ZĐÀ-Ỹ][a-zà-ỹ]+")
+# Người nổi tiếng thường được nhắc bằng nghề kèm tên viết thường; tuổi và lớp cho biết người viết là trẻ em.
+PEOPLE = re.compile(
+    r"\b(?:nhạc|ca|nghệ|bác) (?:sĩ|sỹ)\b|\bdiễn viên\b|\b(?:youtube|tiktok|stream)er\b"
+    r"|\b\d{1,2} ?tuổi\b|\blớp \d",
+    re.IGNORECASE,
+)
 PRIVATE = {"<user>", "<phone>", "<url>", "<email>"}
+# Câu bị loại sau khi đọc lại toàn bộ phần hiện trên trang.
+WITHHELD = {
+    line
+    for line in (ROOT / "scripts" / "withheld.txt").read_text(encoding="utf-8").split("\n")
+    if line and not line.startswith("#")
+}
+
+
+def fingerprint(text: str) -> str:
+    return hashlib.sha256(tidy_text(text).encode()).hexdigest()[:16]
 
 
 def shareable(text: str, low: int = 12, high: int = 150) -> bool:
     """Câu đủ ngắn để hiện trên trang và không có thông tin định danh."""
-    if not low <= len(text) <= high or NAMES.search(text) or TITLES.search(text):
+    if not low <= len(text) <= high or fingerprint(text) in WITHHELD:
+        return False
+    if any(rule.search(text) for rule in (NAMES, TITLES, PEOPLE)):
         return False
     return not PRIVATE & set(tokenize(text)) and not re.search(r"\d{4,}|@|#", text)
 

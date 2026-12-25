@@ -51,6 +51,12 @@ Riêng thầy a được huấn luyện trước khi có bước lọc này nên
 
 ## Quyền riêng tư
 
-Dữ liệu thô không có tên người đăng, nhưng nội dung bình luận có thể nhắc tên tài khoản hoặc số điện thoại. Mô hình thay các phần này bằng `<user>` và `<phone>` trước khi học.
+Dữ liệu thô không có tên người đăng, nhưng nội dung bình luận có thể nhắc tài khoản hoặc số điện thoại, nhiều nhất là lời nhắc `@tài khoản` trong bình luận YouTube. Mô hình thay các phần này bằng `<user>` và `<phone>` trước khi học.
 
-Trang web hiện một phần bình luận gốc ở mục Thi chấm, Trực lớp và Bản đồ (96 câu và 1.500 câu). Các câu này chỉ lấy từ đánh giá ứng dụng trên Google Play, và đã bỏ mọi câu có tài khoản, số điện thoại, đường dẫn, email, dãy số dài hoặc cụm giống tên người ([`build_site_data.py`](../scripts/build_site_data.py)). Bộ lọc dựa trên luật nên vẫn có thể sót.
+Trang web hiện 96 câu ở mục Thi chấm và 1.500 câu ở mục Trực lớp, Bản đồ. Các câu này:
+
+1. Chỉ lấy từ đánh giá ứng dụng trên Google Play, không lấy bình luận YouTube.
+2. Đã qua bộ lọc tự động: bỏ câu có tài khoản, số điện thoại, đường dẫn, email, dãy số dài, cụm giống tên người, tuổi hoặc lớp học ([`build_site_data.py`](../scripts/build_site_data.py)).
+3. Đã được trợ lý AI đọc lại toàn bộ ngày 25/12/2026. Bảy câu bị loại thêm vì có tên riêng, nhắm vào một người cụ thể hoặc lộ tuổi trẻ em; mã băm của chúng nằm trong [`withheld.txt`](../scripts/withheld.txt).
+
+`tests/test_public_comments.py` kiểm tra lại bước 2 ở mỗi lần đẩy code. Nếu bạn thấy bình luận của mình trên trang và muốn gỡ, hãy mở một issue.

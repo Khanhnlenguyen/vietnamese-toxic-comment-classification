@@ -1,0 +1,9 @@
+# Mã băm (16 ký tự đầu của SHA-256) của những bình luận bị loại khỏi trang web sau khi đọc lại toàn bộ:
+# có tên riêng, nhắm vào một người cụ thể, hoặc lộ tuổi của trẻ em. Lưu mã băm để không lặp lại nội dung.
+5722048f286b8c0d
+5da7fdc15c321bb9
+6f2abfdfcce83280
+8087def538756bae
+99cb5b1df3e785eb
+e8bef4c91a7508de
+ff9e4c9d27ca5271
