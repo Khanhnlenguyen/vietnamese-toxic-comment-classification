@@ -2,10 +2,9 @@
 const CACHE = "cham-binh-luan";
 const CORE = [
   "./", "css/style.css", "manifest.webmanifest", "favicon.svg",
-  ...["app", "batch", "card", "charts", "csv", "desk", "duty", "engine", "lab", "map", "model", "pen", "quiz", "theme", "ui", "worker"].map((f) => `js/${f}.js`),
+  ...["app", "batch", "card", "charts", "csv", "desk", "dots", "duty", "engine", "lab", "map", "model", "pen", "quiz", "theme", "ui", "worker"].map((f) => `js/${f}.js`),
   "model/model.json", "model/model.bin", "data/site.json", "data/quiz.json", "data/map.json",
-  "fonts/playwrite-vn.woff2",
-  ...["vietnamese", "latin"].flatMap((s) => [400, 600, 800].map((w) => `fonts/be-vietnam-pro-${s}-${w}-normal.woff2`)),
+  "fonts/signika-latin.woff2", "fonts/signika-vietnamese.woff2",
 ];
 
 addEventListener("install", (e) => {

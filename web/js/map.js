@@ -29,10 +29,11 @@ export function chart(map, model, input) {
     canvas.height = H * k;
     g.setTransform(k, 0, 0, k, 0, 0);
     const css = getComputedStyle(document.documentElement);
-    colors = Object.fromEntries(["ink", "pen", "paper", ...LABELS].map((c) => [c, css.getPropertyValue(`--${c}`).trim()]));
+    colors = Object.fromEntries(["text", "page", ...LABELS].map((c) => [c, css.getPropertyValue(`--${c}`).trim()]));
   }
-  const px = (p) => 26 + p.x * (W - 52);
-  const py = (p) => 26 + p.y * (H - 52);
+  const side = () => Math.max(20, W * 0.05);
+  const px = (p) => side() + p.x * (W - 2 * side());
+  const py = (p) => 34 + p.y * (H - 68);
   const ease = (t) => 1 - (1 - t) ** 3;
 
   function paint(now = performance.now()) {
@@ -40,12 +41,12 @@ export function chart(map, model, input) {
     g.clearRect(0, 0, W, H);
     // Các chấm rơi từ một chồng bài ở giữa ra đúng chỗ của mình.
     const t = start === null ? 0 : calm.matches ? 1 : Math.max(0, Math.min(1, (now - start) / 1400));
-    const radius = W < 600 ? 2.6 : 3.6;
+    const radius = W < 600 ? 3.2 : 5;
     points.forEach((p, i) => {
       const local = ease(Math.max(0, Math.min(1, t * 1.5 - (i % 97) / 194)));
       const x = W / 2 + (px(p) - W / 2) * local;
       const y = H / 2 + (py(p) - H / 2) * local;
-      g.globalAlpha = (pin ? (pin.near.has(i) ? 1 : 0.28) : 0.82) * Math.min(1, local * 2);
+      g.globalAlpha = (pin ? (pin.near.has(i) ? 1 : 0.3) : 0.85) * Math.min(1, local * 2);
       g.fillStyle = colors[LABELS[p.label]];
       g.beginPath();
       g.arc(x, y, pin?.near.has(i) ? radius + 2 : radius, 0, 7);
@@ -54,16 +55,16 @@ export function chart(map, model, input) {
     g.globalAlpha = 1;
     let moving = t < 1;
     if (hover !== null) {
-      g.strokeStyle = colors.ink;
-      g.lineWidth = 2;
+      g.strokeStyle = colors.text;
+      g.lineWidth = 2.5;
       g.beginPath();
       g.arc(px(points[hover]), py(points[hover]), radius + 4, 0, 7);
       g.stroke();
     }
     if (pin && t === 1) {
       const [x, y] = [px(pin), py(pin)];
-      g.strokeStyle = colors.pen;
-      g.lineWidth = 1.2;
+      g.strokeStyle = colors.text;
+      g.lineWidth = 1.5;
       for (const i of pin.near) g.beginPath(), g.moveTo(x, y), g.lineTo(px(points[i]), py(points[i])), g.stroke();
       const age = calm.matches ? 1 : Math.max(0, Math.min(1, (now - pin.at) / 900));
       if (age < 1) {
@@ -75,11 +76,11 @@ export function chart(map, model, input) {
         g.stroke();
         g.globalAlpha = 1;
       }
-      g.fillStyle = colors.pen;
-      g.strokeStyle = colors.paper;
-      g.lineWidth = 2.5;
+      g.fillStyle = colors.text;
+      g.strokeStyle = colors.page;
+      g.lineWidth = 3;
       g.beginPath();
-      g.arc(x, y, 8, 0, 7);
+      g.arc(x, y, 11, 0, 7);
       g.fill();
       g.stroke();
     }
@@ -142,7 +143,7 @@ export function chart(map, model, input) {
   const field = by("map-input");
   let wait = 0;
   field.addEventListener("input", () => (clearTimeout(wait), (wait = setTimeout(() => place(field.value), 250))));
-  by("map-legend").append(legend(ORDER.map((l) => [l, NAME[l], 1])));
+  by("map-legend").append(legend(ORDER.map((l) => [l, NAME[l]])));
   layout();
   new ResizeObserver(() => (layout(), redraw())).observe(box);
   new MutationObserver(() => (layout(), redraw())).observe(document.documentElement, { attributeFilter: ["data-theme"] });

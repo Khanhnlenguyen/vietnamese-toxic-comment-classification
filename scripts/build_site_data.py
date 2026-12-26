@@ -113,12 +113,13 @@ def terms(min_count: int = 25) -> dict[str, list[dict]]:
         out[name] = [
             {
                 "term": t,
+                "z": float(z[vocab.index(t)]),
                 "rude": bool(set(t.split()) & RUDE),
                 "masked": " ".join(
                     mask_spans(w, [(0, len(w))]) if w in RUDE else w for w in t.split()
                 ),
             }
-            for t in picked
+            for t in sorted(picked, key=lambda t: -z[vocab.index(t)])
         ]
     return out
 

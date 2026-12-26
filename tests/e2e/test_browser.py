@@ -124,6 +124,27 @@ def test_moving_score_stays_between_0_and_10(play, site):
     assert not errors
 
 
+def test_dots_always_add_up_to_100(page):
+    totals = page.evaluate("""async () => {
+        const { share } = await import("./js/dots.js");
+        return Array.from({ length: 200 }, () => {
+            const raw = Array.from({ length: 4 }, () => Math.random() ** 3 + 1e-6);
+            const sum = raw.reduce((a, b) => a + b);
+            const [clean, spam, offensive, hate_speech] = raw.map((v) => v / sum);
+            return share({ clean, spam, offensive, hate_speech }).reduce((a, b) => a + b);
+        });
+    }""")
+    assert set(totals) == {100}
+
+
+def test_page_mood_follows_the_label(page):
+    page.fill("#input", "Giao diện đẹp, học rất vui")
+    page.wait_for_selector("#thu[data-label=clean] #giant span:has-text('Sạch')")
+    page.fill("#input", "")
+    page.wait_for_selector("#thu[data-label=none]")
+    assert page.locator("#giant span").count() == 0
+
+
 def test_link_opens_with_the_same_comment(page, site):
     text = "app như cứt & 100% lừa đảo #1"
     page.goto(f"{site}?a#cau={quote(text)}")

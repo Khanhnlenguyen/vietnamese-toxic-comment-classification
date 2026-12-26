@@ -13,7 +13,6 @@ import subprocess
 import sys
 import tempfile
 import threading
-import time
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -26,6 +25,7 @@ OUT = ROOT / "docs" / "images"
 READY = "/\\d/.test(document.querySelector('#grade').textContent)"
 RUDE = "Đ.m làm ăn kiểu gì v.c.l, trả tiền đây"
 NICE = "Giao diện đẹp, học rất vui"
+TYPED = "App này ngu vl, bug hoài mà không chịu sửa"
 
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -44,52 +44,67 @@ def save(image: Image.Image, name: str) -> None:
     print(f"{path.relative_to(ROOT)}: {path.stat().st_size / 1024:.0f} KB")
 
 
+def crop(page, selector: str, pad: int = 22) -> Image.Image:
+    """Ảnh một phần tử, chừa lề ``pad`` điểm ảnh quanh nó."""
+    box = page.locator(selector).first.evaluate(
+        "e => { const r = e.getBoundingClientRect(); return [r.x + scrollX, r.y + scrollY, r.width, r.height] }"
+    )
+    clip = {"x": max(0, box[0] - pad), "y": box[1] - pad, "width": box[2] + 2 * pad, "height": box[3] + 2 * pad}  # fmt: skip
+    return picture(page.screenshot(full_page=True, clip=clip))
+
+
 def settle(page, selector: str, wait: int = 900) -> None:
     page.evaluate(f"document.querySelector('{selector}').scrollIntoView({{block: 'center'}})")
     page.wait_for_timeout(wait)
 
 
 def demo(browser, url: str) -> None:
-    """GIF: câu mẫu tự viết ra, bị khoanh đỏ, rồi đổi sang câu sạch và nhận phiếu bé ngoan."""
-    page = browser.new_page(bypass_csp=True, viewport={"width": 1120, "height": 860})
+    """GIF: câu mẫu tự viết ra, 100 chấm rơi vào bốn cột, rồi đổi sang câu tục và câu sạch."""
+    page = browser.new_page(bypass_csp=True, viewport={"width": 1200, "height": 840})
     shots: list[tuple[bytes, int]] = []
 
-    def film(ms: int) -> None:
-        end = time.monotonic() + ms / 1000
-        while (start := time.monotonic()) < end:
-            raw = page.screenshot(clip={"x": 0, "y": 76, "width": 1120, "height": 716})
-            page.wait_for_timeout(15)
-            shots.append((raw, round((time.monotonic() - start) * 1000)))
+    def film(ms: int, step: int = 60) -> None:
+        # Đồng hồ của trang chỉ chạy khi được bấm, nên khung hình cách đều dù máy chụp chậm.
+        for _ in range(ms // step):
+            page.clock.run_for(step)
+            shots.append((page.screenshot(), step))
 
+    page.clock.install()
     page.goto(url)
-    page.wait_for_function("document.querySelector('#input').value.length > 1")
-    film(3600)
-    shots.append((shots[-1][0], 1400))
+    page.wait_for_function(READY)
+    page.click("#input")
+    page.clock.pause_at(page.evaluate("Date.now()") / 1000 + 3)
+    page.fill("#input", "")
+    page.clock.run_for(400)
+    for char in TYPED:
+        page.keyboard.type(char)
+        film(60)
+    film(1500)
+    shots.append((shots[-1][0], 1700))
     for text in (RUDE, NICE):
         page.click(f"#samples button:has-text('{text}')")
-        page.evaluate("scrollTo(0, 0)")
-        film(1100)
+        film(1900)
         shots.append((shots[-1][0], 1700))
     page.close()
     frames, times, last = [], [], None
     for raw, ms in shots:
-        image = picture(raw).resize((840, 537), Image.Resampling.LANCZOS)
+        image = picture(raw).resize((800, 560), Image.Resampling.LANCZOS)
         if last is not None and image.tobytes() == last:
             times[-1] += ms
             continue
         last = image.tobytes()
         frames.append(image)
         times.append(ms)
-    # Bảng màu chung: mực, bút đỏ, chữ và màu nhãn pha dần sang trắng, phần còn lại lấy từ ba cảnh.
-    inks = ("#1c4e80", "#c8232c", "#1f2328", "#2ca02c", "#1f77b4", "#ff7f0e", "#d62728")
+    # Bảng màu chung: chữ và màu nhãn pha dần sang trắng, phần còn lại lấy từ ba cảnh.
+    inks = ("#1d2126", "#2ca02c", "#1f77b4", "#ff7f0e", "#d62728")
     ramps = [
         tuple(round(c + (255 - c) * k / 12) for c in ImageColor.getrgb(ink))
         for ink in inks
         for k in range(12)
     ]
-    sheet = Image.new("RGB", (840, 537 * 3))
+    sheet = Image.new("RGB", (800, 560 * 3))
     for k, i in enumerate((len(frames) // 3, len(frames) * 3 // 4, len(frames) - 1)):
-        sheet.paste(frames[i], (0, 537 * k))
+        sheet.paste(frames[i], (0, 560 * k))
     rest = sheet.quantize(255 - len(ramps), dither=Image.Dither.NONE).getpalette()
     palette = Image.new("P", (1, 1))
     palette.putpalette([c for color in ramps for c in color] + rest[: 3 * (255 - len(ramps))])
@@ -116,11 +131,11 @@ def features(browser, url: str) -> None:
     )
     page.goto(url)
     page.wait_for_function(READY)
-    page.fill("#input", "App này ngu vl, bug hoài mà không chịu sửa")
+    page.fill("#input", TYPED)
     for name in ("why", "fix", "dodge", "inside"):
         page.click(f"#tab-{name}")
         page.wait_for_timeout(900)
-        save(picture(page.locator("#inspect").screenshot()), f"features/{name}.png")
+        save(crop(page, "#inspect"), f"features/{name}.png")
     settle(page, "#quiz")
     page.wait_for_selector("#quiz .primary")
     page.click("#quiz .primary")
@@ -128,12 +143,12 @@ def features(browser, url: str) -> None:
         page.locator("#quiz .choices button").nth([0, 0, 0, 0, 0, 0, 0, 0, 2, 0][k]).click()
         page.click("#quiz .primary")
     settle(page, "#quiz")
-    save(picture(page.locator("#quiz .exam").screenshot()), "features/quiz.png")
+    save(crop(page, "#thi .split"), "features/quiz.png")
     page.emulate_media(reduced_motion="no-preference")
     settle(page, ".duty")
     page.click("#feed-toggle")
     page.wait_for_timeout(11_000)
-    save(picture(page.locator(".duty").screenshot()), "features/duty.png")
+    save(crop(page, ".duty"), "features/duty.png")
     page.fill("#map-input", "Quảng cáo nhiều quá, đang học bị ngắt giữa chừng")
     settle(page, "#map", 4500)
     save(picture(page.locator("#map").screenshot()), "features/map.png")
@@ -155,7 +170,7 @@ def pages(browser, url: str) -> None:
     page.goto(url)
     page.wait_for_function(READY)
     page.add_style_tag(
-        content=".bar nav, .bar button, #inspect, .samples { display: none !important }"
+        content=".bar nav, .bar button, .chips, .key { display: none !important } #stamp { display: none !important } .stage { margin-top: -176px } .desk { padding-top: 0 }"
     )
     page.wait_for_timeout(900)
     page.screenshot(path=ROOT / "web" / "og.png")
@@ -189,7 +204,7 @@ def extension(p) -> None:
         )
         pages.mkdir()
         (pages / "index.html").write_text(
-            "<!doctype html><meta charset=utf-8><style>body{margin:0;padding:26px 34px;font:19px/1.5 'Be Vietnam Pro',sans-serif;"
+            "<!doctype html><meta charset=utf-8><style>body{margin:0;padding:26px 34px;font:19px/1.5 Roboto,Arial,sans-serif;"
             "color:#1f2328;background:#fff}h1{font-size:23px;margin:0 0 8px}ul{list-style:none;margin:0;padding:0}"
             "li{display:flex;gap:16px;padding:13px 0;border-top:1px solid #e1e4e8}i{width:44px;height:44px;border-radius:50%;flex:none}"
             f"b{{font-size:16px}}p{{margin:0}}</style><h1>4 bình luận</h1><ul>{rows}</ul>",

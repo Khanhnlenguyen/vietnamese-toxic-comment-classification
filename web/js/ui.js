@@ -55,8 +55,7 @@ addEventListener("scroll", () => (tip.hidden = true), { passive: true });
 
 export const dot = (label) => h("span.dot", { style: `background:var(--${label})` });
 export const legend = (items) =>
-  h("div.legend", {}, ...items.map(([color, text, round]) =>
-    h("span", {}, h(round ? "i.round" : "i", { style: `background:var(--${color})` }), text)));
+  h("div.legend", {}, ...items.map(([color, text]) => h("span", {}, h("i", { style: `background:var(--${color})` }), text)));
 
 export function table(headers, rows, caption = "Xem dạng bảng") {
   const cell = (tag, v, i) => h(i ? `${tag}.num` : tag, {}, v);

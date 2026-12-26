@@ -1,6 +1,5 @@
 // Thi chấm với máy: người xem gán nhãn 10 câu thật rồi so với mô hình, LLM và hai người gán nhãn.
-import { calm, loop, seeded, stroke } from "./pen.js";
-import { NAME, ORDER, dot, h, num, s, shuffle } from "./ui.js";
+import { NAME, ORDER, dot, h, num, shuffle } from "./ui.js";
 
 const LABELS = ["clean", "offensive", "hate_speech", "spam"];
 const ROUND = 10;
@@ -89,20 +88,14 @@ export function quiz(root, items, model) {
     const scores = RATERS.map(([id, name]) => ({ id, name, n: agree(me, (q) => q[id]) })).sort((a, b) => b.n - a.n);
     const humans = agree((q) => q.p1, (q) => q.p2);
     const top = scores.filter((r) => r.n === scores[0].n);
-    const lines = scores.map((r) => {
-      const cell = h("td.num.mark10", {}, h("span", {}, String(r.n)));
-      if (top.includes(r)) requestAnimationFrame(() => {
-        const box = cell.firstChild.getBoundingClientRect();
-        const [w, hh] = [box.width + 26, box.height + 8];
-        cell.append(s("svg", { viewBox: `0 0 ${w} ${hh}`, style: `width:${w}px;height:${hh}px`, "aria-hidden": "true" },
-          stroke(loop({ x: 13, y: 4, w: box.width, h: hh - 8 }, seeded(r.name)), { fresh: !calm.matches, delay: 300, time: 600 })));
-      });
-      return h("tr", {}, h("td", {}, r.name), cell);
-    });
+    const lines = scores.map((r) =>
+      h(top.includes(r) ? "tr.best" : "tr", {}, h("td", {}, r.name),
+        h("td", {}, h("span.tens", { "aria-hidden": "true" }, ...Array.from({ length: ROUND }, (_, i) => h(i < r.n ? "i.on" : "i")))),
+        h("td.num", {}, String(r.n))));
     root.replaceChildren(h("div.exam", {},
       h("p.exam-title", {}, "Học bạ"),
-      h("p.pen.remark-line", {}, top.length > 1 ? `Bạn chấm giống nhất với ${top.map((r) => r.name.toLowerCase()).join(" và ")}.` : `Bạn chấm giống ${top[0].name.toLowerCase()} nhất.`),
-      h("div.columns", {}, h("table.scores", {}, h("thead", {}, h("tr", {}, h("th", {}, "So với"), h("th.num", {}, "Số câu trùng nhãn trên 10"))), h("tbody", {}, ...lines)),
+      h("p.remark-line", {}, top.length > 1 ? `Bạn chấm giống nhất với ${top.map((r) => r.name.toLowerCase()).join(" và ")}.` : `Bạn chấm giống ${top[0].name.toLowerCase()} nhất.`),
+      h("div.columns", {}, h("table.scores", {}, h("thead", {}, h("tr", {}, h("th", {}, "So với"), h("th.num", { colspan: 2 }, "Số câu trùng nhãn"))), h("tbody", {}, ...lines)),
         h("ol.recap", { "aria-label": "Nhãn từng câu" },
           h("li.key-row", { "aria-hidden": "true" }, h("span", {}, "Bạn, máy, người 1, người 2, LLM")),
           ...deck.map((q, i) => {

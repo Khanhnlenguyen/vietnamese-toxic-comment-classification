@@ -56,7 +56,7 @@ export const TRICKS = [
   ["insert", "Chèn ký tự lạ", (w) => `${[...w][0]}~${[...w].slice(1).join("")}`],
 ];
 
-/** Viết lại các từ bị gạch chân theo từng kiểu né, rồi chấm lại. */
+/** Viết lại các từ bị tô đỏ theo từng kiểu né, rồi chấm lại. */
 export function evasions(model, input) {
   const base = model.predict(input);
   const words = splitWords(base.text);
@@ -91,7 +91,7 @@ const POLITE = [
 
 /**
  * Sửa câu theo từ điển trên, rồi gạch bỏ những từ mô hình vẫn thấy độc hại.
- * Trả về các mảnh keep / cut / add để vẽ lại như bài được sửa bằng bút đỏ.
+ * Trả về các mảnh keep / cut / add để vẽ lại như bài được sửa tay.
  */
 export function polish(model, input) {
   const before = model.predict(input);

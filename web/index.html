@@ -7,7 +7,7 @@
     <title>Chấm bình luận: phân loại bình luận độc hại tiếng Việt</title>
     <meta
       name="description"
-      content="Viết một bình luận tiếng Việt, mô hình xếp vào bốn nhãn và gạch chân đúng từ độc hại. Chạy ngay trong trình duyệt, không gửi dữ liệu đi đâu."
+      content="Viết một bình luận tiếng Việt, mô hình xếp vào bốn nhãn và tô đỏ đúng từ độc hại. Chạy ngay trong trình duyệt, không gửi dữ liệu đi đâu."
     />
     <meta property="og:title" content="Chấm bình luận" />
     <meta property="og:description" content="Mô hình học sâu chấm bình luận tiếng Việt ngay trong trình duyệt." />
@@ -15,113 +15,108 @@
     <meta property="og:url" content="https://khanhnlenguyen.github.io/vietnamese-toxic-comment-classification/" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#f4f6f8" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#10231e" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16191d" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="icon-192.png" />
     <link rel="manifest" href="manifest.webmanifest" />
-    <link rel="preload" href="fonts/playwrite-vn.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/signika-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/signika-vietnamese.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="css/style.css" />
     <script src="js/theme.js"></script>
     <script type="module" src="js/app.js"></script>
   </head>
   <body>
     <a class="skip" href="#thu">Bỏ qua, tới phần chấm thử</a>
-    <header class="bar">
-      <a class="brand" href="#thu">Chấm bình luận</a>
-      <nav aria-label="Các phần của trang">
-        <a href="#thi">Thi chấm</a>
-        <a href="#truc-lop">Trực lớp</a>
-        <a href="#ban-do">Bản đồ</a>
-        <a href="#hang-loat">Hàng loạt</a>
-        <a href="#ket-qua">Kết quả</a>
-        <a href="#du-lieu">Dữ liệu</a>
-        <a href="#mang-ve">Mang về dùng</a>
-      </nav>
-      <button id="theme" type="button" class="quiet">Bảng đen</button>
-    </header>
-
     <main>
-      <section id="thu" class="hero">
-        <div class="lead">
-          <h1>Viết một bình luận, máy sẽ chấm.</h1>
-          <p>
-            Mô hình đọc tiếng Việt kiểu mạng xã hội, xếp bình luận vào bốn nhãn và gạch chân đúng từ
-            khiến nó độc hại. Mọi thứ chạy trên máy bạn, không chữ nào được gửi đi.
-          </p>
-        </div>
+      <section id="thu" class="hero" data-label="none">
+        <header class="bar wrap">
+          <a class="brand" href="#thu">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="9" cy="9" r="6.4" fill="var(--clean)" /><circle cx="23" cy="9" r="6.4" fill="var(--spam)" /><circle cx="9" cy="23" r="6.4" fill="var(--offensive)" /><circle cx="23" cy="23" r="6.4" fill="var(--hate_speech)" /></svg>
+            Chấm bình luận
+          </a>
+          <nav aria-label="Các phần của trang">
+            <a href="#thi">Thi chấm</a>
+            <a href="#truc-lop">Trực lớp</a>
+            <a href="#ban-do">Bản đồ</a>
+            <a href="#hang-loat">Hàng loạt</a>
+            <a href="#ket-qua">Kết quả</a>
+            <a href="#du-lieu">Dữ liệu</a>
+            <a href="#mang-ve">Mang về dùng</a>
+          </nav>
+          <button id="theme" type="button" class="quiet">Nền tối</button>
+        </header>
 
-        <div class="paper">
+        <div class="wrap desk">
+          <div class="write">
+            <h1>Viết một bình luận, máy sẽ chấm.</h1>
+            <div class="sheet">
+              <div id="mirror" class="writing" aria-hidden="true"></div>
+              <textarea
+                id="input"
+                class="writing"
+                rows="2"
+                maxlength="2000"
+                spellcheck="false"
+                aria-label="Bình luận cần chấm"
+                placeholder="Viết bình luận vào đây…"
+              ></textarea>
+            </div>
+            <div id="samples" class="chips" aria-label="Câu có sẵn để thử"></div>
+          </div>
           <div class="verdict" id="verdict" aria-live="polite">
-            <div class="grade">
-              <span class="cap" id="grade-label">Điểm văn minh</span>
-              <output id="grade" class="pen" aria-labelledby="grade-label">…</output>
-            </div>
-            <div class="remark">
-              <span class="cap">Lời phê</span>
-              <p id="remark" class="pen">Đang chuẩn bị bút chấm…</p>
-              <div id="stamp"></div>
-            </div>
-          </div>
-          <div class="sheet">
-            <div id="mirror" class="writing" aria-hidden="true"></div>
-            <svg id="pen-layer" aria-hidden="true"></svg>
-            <svg id="pen-tip" viewBox="0 0 64 64" aria-hidden="true">
-              <path d="M0 64l5-15 10 10z" fill="#ffe3c2" />
-              <path d="M0 64l2-6 4 4z" fill="var(--pen)" />
-              <path d="M5 49L44 10l10 10-39 39z" fill="var(--pen)" />
-              <path d="M44 10l6-6c2-2 5-2 7 0l3 3c2 2 2 5 0 7l-6 6z" fill="var(--ink)" />
-            </svg>
-            <textarea
-              id="input"
-              class="writing"
-              rows="3"
-              maxlength="2000"
-              spellcheck="false"
-              aria-label="Bình luận cần chấm"
-              placeholder="Viết bình luận vào đây…"
-            ></textarea>
-          </div>
-          <div class="under">
-            <ul id="bars" class="bars" aria-label="Xác suất từng nhãn"></ul>
-            <div class="masked">
-              <span class="cap">Bản đã che</span>
-              <p id="masked"></p>
-              <div class="row">
-                <button id="copy" type="button">Chép bản đã che</button>
-                <button id="share" type="button">Chép liên kết</button>
-                <button id="save-card" type="button">Tải phiếu chấm</button>
-                <span id="speed" class="note"></span>
-              </div>
-            </div>
-          </div>
-          <div id="inspect">
-            <div role="tablist" aria-label="Xem kỹ bài chấm">
-              <button type="button" role="tab" id="tab-why" data-view="why" aria-controls="inspect-panel" aria-selected="true">Vì sao mất điểm</button>
-              <button type="button" role="tab" id="tab-fix" data-view="fix" aria-controls="inspect-panel" aria-selected="false" tabindex="-1">Sửa bài giúp</button>
-              <button type="button" role="tab" id="tab-dodge" data-view="dodge" aria-controls="inspect-panel" aria-selected="false" tabindex="-1">Thử viết né</button>
-              <button type="button" role="tab" id="tab-inside" data-view="inside" aria-controls="inspect-panel" aria-selected="false" tabindex="-1">Bên trong mô hình</button>
-            </div>
-            <div id="inspect-panel" role="tabpanel" aria-labelledby="tab-why" tabindex="0"><p class="note">Đang tải mô hình…</p></div>
+            <span class="cap" id="grade-label">Điểm văn minh</span>
+            <output id="grade" aria-labelledby="grade-label">…</output>
+            <p id="remark">Đang tải mô hình…</p>
+            <div id="stamp"></div>
           </div>
         </div>
 
-        <div class="samples">
-          <span class="note">Thử với câu có sẵn:</span>
-          <div id="samples" class="chips"></div>
+        <div class="stage wrap">
+          <div id="giant" aria-hidden="true"></div>
+          <canvas id="dots" aria-hidden="true"></canvas>
+        </div>
+        <ul id="bars" class="lanes wrap" aria-label="Xác suất từng nhãn"></ul>
+        <p class="wrap key note"><span>Mỗi chấm là 1% xác suất. Câu bạn viết không rời khỏi máy này.</span> <span id="speed"></span></p>
+      </section>
+
+      <section id="xem-ky" class="wrap">
+        <div class="masked">
+          <div>
+            <span class="cap">Bản đã che</span>
+            <p id="masked"></p>
+          </div>
+          <div class="row">
+            <button id="copy" type="button">Chép bản đã che</button>
+            <button id="share" type="button">Chép liên kết</button>
+            <button id="save-card" type="button">Tải phiếu chấm</button>
+          </div>
+        </div>
+        <div id="inspect">
+          <div role="tablist" aria-label="Xem kỹ bài chấm">
+            <button type="button" role="tab" id="tab-why" data-view="why" aria-controls="inspect-panel" aria-selected="true">Vì sao mất điểm</button>
+            <button type="button" role="tab" id="tab-fix" data-view="fix" aria-controls="inspect-panel" aria-selected="false" tabindex="-1">Sửa bài giúp</button>
+            <button type="button" role="tab" id="tab-dodge" data-view="dodge" aria-controls="inspect-panel" aria-selected="false" tabindex="-1">Thử viết né</button>
+            <button type="button" role="tab" id="tab-inside" data-view="inside" aria-controls="inspect-panel" aria-selected="false" tabindex="-1">Bên trong mô hình</button>
+          </div>
+          <div id="inspect-panel" role="tabpanel" aria-labelledby="tab-why" tabindex="0"><p class="note">Đang tải mô hình…</p></div>
         </div>
       </section>
 
-      <section id="thi">
-        <h2>Thi chấm với máy</h2>
-        <p class="intro">
-          Thế nào là xúc phạm, thế nào là thù ghét? Thử tự gán nhãn 10 bình luận thật rồi xem bạn
-          giống ai: máy, hay những người đã gán nhãn trước bạn.
-        </p>
-        <div id="quiz"></div>
+      <section id="thi" class="band blue">
+        <div class="wrap split">
+          <div>
+            <h2>Thi chấm với máy</h2>
+            <p class="intro">
+              Thế nào là xúc phạm, thế nào là thù ghét? Thử tự gán nhãn 10 bình luận thật rồi xem bạn
+              giống ai: máy, hay những người đã gán nhãn trước bạn.
+            </p>
+          </div>
+          <div id="quiz"></div>
+        </div>
       </section>
 
-      <section id="truc-lop">
+      <section id="truc-lop" class="wrap">
         <h2>Sao đỏ trực lớp</h2>
         <p class="intro">
           Cho mô hình trực một phòng bình luận đang chạy. Kéo độ nghiêm để thấy cái giá phải trả: càng
@@ -135,16 +130,13 @@
             </div>
             <ol id="feed" aria-label="Bình luận đang được duyệt"></ol>
           </div>
-          <div class="desk-side">
+          <div class="judge">
             <label class="strict" for="strict">Độ nghiêm: <b id="strict-word">Vừa phải</b></label>
+            <div id="strict-chart"></div>
             <input id="strict" type="range" min="5" max="95" step="5" value="50" />
             <p id="strict-text" aria-live="polite">Đang tải số liệu…</p>
-            <div id="strict-chart">
-              <div class="legend">
-                <span><i style="background: var(--clean)"></i>Câu độc hại bắt được</span>
-                <span><i style="background: var(--pen)"></i>Câu bình thường bị chặn nhầm</span>
-              </div>
-            </div>
+            <canvas id="crowd" role="img" aria-label="Một nghìn bình luận, mỗi chấm một câu"></canvas>
+            <div id="crowd-key"></div>
             <div id="strict-table"></div>
             <p class="note">Đo trên 6.680 bình luận của ViHSD test, nhãn do người gán.</p>
           </div>
@@ -152,20 +144,22 @@
       </section>
 
       <section id="ban-do">
-        <h2>Bản đồ bình luận</h2>
-        <p class="intro">
-          <span id="map-count">Hơn một nghìn</span> đánh giá ứng dụng trong tập test, xếp theo cách mô hình
-          hiểu chúng: câu nào được hiểu giống nhau thì nằm gần nhau. Viết một câu để xem nó rơi vào đâu.
-        </p>
-        <div class="map-tools">
-          <input id="map-input" type="text" maxlength="200" aria-label="Câu cần đặt lên bản đồ" placeholder="Viết một câu…" />
-          <div id="map-legend"></div>
+        <div class="wrap">
+          <h2>Bản đồ bình luận</h2>
+          <p class="intro">
+            <span id="map-count">Hơn một nghìn</span> đánh giá ứng dụng trong tập test, xếp theo cách mô hình
+            hiểu chúng: câu nào được hiểu giống nhau thì nằm gần nhau. Viết một câu để xem nó rơi vào đâu.
+          </p>
+          <div class="map-tools">
+            <input id="map-input" type="text" maxlength="200" aria-label="Câu cần đặt lên bản đồ" placeholder="Viết một câu…" />
+            <div id="map-legend"></div>
+          </div>
         </div>
         <div id="map"></div>
-        <div id="near" aria-live="polite"></div>
+        <div id="near" class="wrap" aria-live="polite"></div>
       </section>
 
-      <section id="hang-loat">
+      <section id="hang-loat" class="wrap">
         <h2>Chấm hàng loạt</h2>
         <p class="intro">
           Dán mỗi dòng một bình luận, hoặc mở hay kéo thả tệp <code>.csv</code> / <code>.txt</code>. Với CSV, cột
@@ -197,49 +191,71 @@
         </div>
       </section>
 
-      <section id="ket-qua">
+      <section id="ket-qua" class="wrap">
         <h2>Điểm thật thấp hơn điểm đã nộp</h2>
-        <p class="intro" id="audit-text"></p>
-        <figure id="audit-chart"></figure>
-
-        <h3>So sánh các mô hình</h3>
-        <div class="row">
-          <label>Thước đo <select id="metric"></select></label>
+        <div class="pair">
+          <div>
+            <h3>Vì sao điểm giảm</h3>
+            <p class="intro" id="audit-text"></p>
+          </div>
+          <figure id="audit-chart"></figure>
         </div>
-        <p class="intro" id="metric-text"></p>
-        <figure id="model-chart"></figure>
-
-        <h3>Viết né có qua mặt được không</h3>
-        <p class="intro">
-          Người ta tách chữ, bỏ dấu, thay chữ bằng số để lách bộ lọc. Danh sách từ cấm gục ngay, còn mô
-          hình đọc từng mẩu ký tự và cả câu xung quanh.
-        </p>
-        <figure id="robust-chart"></figure>
-
-        <h3>Mô hình nhầm ở đâu</h3>
-        <div class="row">
-          <label>Mô hình <select id="confusion-model"></select></label>
+        <div class="pair">
+          <div>
+            <h3>So sánh các mô hình</h3>
+            <label class="pick">Thước đo <select id="metric"></select></label>
+            <p class="intro" id="metric-text"></p>
+          </div>
+          <figure id="model-chart"></figure>
         </div>
-        <figure id="confusion-chart"></figure>
+        <div class="pair">
+          <div>
+            <h3>Viết né có qua mặt được không</h3>
+            <p class="intro">
+              Người ta tách chữ, bỏ dấu, thay chữ bằng số để lách bộ lọc. Danh sách từ cấm gục ngay, còn mô
+              hình đọc từng mẩu ký tự và cả câu xung quanh.
+            </p>
+          </div>
+          <figure id="robust-chart"></figure>
+        </div>
+        <div class="pair">
+          <div>
+            <h3>Mô hình nhầm ở đâu</h3>
+            <label class="pick">Mô hình <select id="confusion-model"></select></label>
+            <p class="intro">Mỗi hàng là 100% số câu của một nhãn thật, mỗi cột là nhãn mô hình đoán. Đoán đúng thì nằm trên đường chéo.</p>
+          </div>
+          <figure id="confusion-chart"></figure>
+        </div>
       </section>
 
-      <section id="du-lieu">
-        <h2>Người và máy chưa thống nhất thế nào là độc hại</h2>
-        <p class="intro" id="human-text"></p>
-        <figure id="human-chart"></figure>
-
-        <h3>Nguồn bình luận</h3>
-        <figure id="source-chart"></figure>
-
-        <h3>Từ đặc trưng của từng nhãn</h3>
-        <p class="intro">
-          Từ xuất hiện trong một nhãn nhiều hơn hẳn các nhãn khác. Từ tục được che, bấm để xem.
-        </p>
-        <div id="terms" class="terms"></div>
-        <button id="reveal" type="button" aria-pressed="false">Hiện từ bị che</button>
+      <section id="du-lieu" class="band">
+        <div class="wrap">
+          <h2>Người và máy chưa thống nhất thế nào là độc hại</h2>
+        <div class="pair">
+          <div>
+            <h3>Gán lại 500 câu</h3>
+            <p class="intro" id="human-text"></p>
+          </div>
+          <figure id="human-chart"></figure>
+        </div>
+        <div class="pair">
+          <div>
+            <h3>Nguồn bình luận</h3>
+            <p class="intro" id="source-text"></p>
+          </div>
+          <figure id="source-chart"></figure>
+        </div>
+          <h3>Từ đặc trưng của từng nhãn</h3>
+          <p class="intro">
+            Từ xuất hiện trong một nhãn nhiều hơn hẳn các nhãn khác, chữ càng lớn thì càng đặc trưng. Từ tục được che, bấm để xem.
+          </p>
+          <div id="terms" class="terms"></div>
+          <button id="reveal" type="button" aria-pressed="false">Hiện từ bị che</button>
+        </div>
       </section>
 
-      <section id="mang-ve">
+      <section id="mang-ve" class="band green">
+        <div class="wrap">
         <h2>Mang về dùng</h2>
         <div class="columns">
           <div>
@@ -279,9 +295,10 @@ clf.predict("App này ngu vl").toxicity;</code></pre>
             </div>
           </div>
         </div>
+        </div>
       </section>
 
-      <section id="gioi-han">
+      <section id="gioi-han" class="wrap">
         <h2>Nên và không nên dùng vào việc gì</h2>
         <div class="columns">
           <div>
@@ -304,11 +321,16 @@ clf.predict("App này ngu vl").toxicity;</code></pre>
       </section>
     </main>
 
-    <footer>
-      <p>
-        Đồ án môn Học sâu của Nhóm 8, lớp DHKHMT19A, Trường Đại học Công nghiệp TP.HCM: Huỳnh Quốc
-        Anh, Trần Quang Hưng, Nguyễn Lê Nguyên Khánh. Mở rộng từ bài đã nộp tháng 5/2026.
-      </p>
+    <footer class="wrap">
+      <div>
+        <p>Đồ án môn Học sâu, Nhóm 8, lớp DHKHMT19A<br />Khoa Công nghệ Thông tin, Trường Đại học Công nghiệp TP.HCM</p>
+        <ul>
+          <li>Huỳnh Quốc Anh</li>
+          <li>Trần Quang Hưng</li>
+          <li>Nguyễn Lê Nguyên Khánh</li>
+        </ul>
+        <p>Giảng viên hướng dẫn: TS. Đặng Thị Phúc</p>
+      </div>
       <p>
         Dữ liệu và mô hình bên thứ ba:
         <a href="https://aclanthology.org/2023.eacl-main.47/">ViHOS</a>,

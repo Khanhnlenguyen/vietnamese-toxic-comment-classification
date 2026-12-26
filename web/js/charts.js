@@ -5,8 +5,8 @@ const by = (id) => document.getElementById(id);
 /** Khung vẽ chấm theo hàng: mỗi hàng có tên ở trên và một trục ngang dùng chung. */
 function dotRows({ rows, min, max, ticks, fmt, draw, label }) {
   const narrow = innerWidth < 760;
-  const [W, left, right] = narrow ? [340, 8, 40] : [980, 300, 56];
-  const rowH = narrow ? 58 : 46;
+  const [W, left, right] = narrow ? [340, 8, 42] : [800, 290, 52];
+  const rowH = narrow ? 58 : 48;
   const H = rows.length * rowH + 34;
   const x = (v) => left + ((v - min) / (max - min)) * (W - left - right);
   const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, role: "group", "aria-label": label });
@@ -25,7 +25,7 @@ function dotRows({ rows, min, max, ticks, fmt, draw, label }) {
 }
 
 const circle = (x, y, color, text) =>
-  hint(s("circle", { cx: x, cy: y, r: 7, class: "mark", fill: `var(--${color})`, stroke: "var(--paper)", "stroke-width": 2 }), text);
+  hint(s("circle", { cx: x, cy: y, r: 9, class: "mark", fill: `var(--${color})`, stroke: "var(--paper)", "stroke-width": 2 }), text);
 
 // ------------------------------------------------------------------ rò rỉ dữ liệu
 
@@ -42,12 +42,12 @@ export function auditChart(audit) {
       g.append(s("line", { x1: x(r.b), x2: x(r.a), y1: y, y2: y, stroke: "var(--before)", "stroke-width": 2 }));
       g.append(circle(x(r.a), y, "before", `${r.name}\nChia sau khi tăng cường: ${num(r.a, 3)}`));
       g.append(circle(x(r.b), y, "ink", `${r.name}\nChia trước khi tăng cường: ${num(r.b, 3)}`));
-      g.append(s("text", { x: x(r.b) - 14, y: y + 5, "text-anchor": "end" }, num(r.b, 2)));
-      g.append(s("text", { x: x(r.a) + 14, y: y + 5, class: "m" }, num(r.a, 2)));
+      g.append(s("text", { x: x(r.b) - 16, y: y + 5, "text-anchor": "end", class: "b" }, num(r.b, 2)));
+      g.append(s("text", { x: x(r.a) + 16, y: y + 5, class: "m" }, num(r.a, 2)));
     },
   });
   by("audit-chart").replaceChildren(
-    legend([["before", "Cách chia đã nộp (tăng cường rồi mới chia)", 1], ["ink", "Cách chia đúng (chia rồi mới tăng cường)", 1]]),
+    legend([["before", "Cách chia đã nộp (tăng cường rồi mới chia)"], ["ink", "Cách chia đúng (chia rồi mới tăng cường)"]]),
     svg,
     h("figcaption", {}, "Điểm F1, cao hơn là tốt hơn. Cùng mô hình, cùng cách tiền xử lý, chỉ đổi thứ tự chia tập và tăng cường dữ liệu."),
     table(["Mô hình", "Chia sai", "Chia đúng"], rows.map((r) => [r.name, num(r.a, 3), num(r.b, 3)])),
@@ -103,17 +103,17 @@ export function modelChart(results) {
       draw(g, r, y, x) {
         const lo = Math.max(metric.min, r.ci[0]);
         g.append(s("line", { x1: x(lo), x2: x(r.ci[1]), y1: y, y2: y, stroke: "var(--before)", "stroke-width": 2, "stroke-linecap": "round" }));
-        g.append(circle(x(r.v), y, r.strong ? "pen" : "ink", `${r.name}\n${num(r.v, 3)} (95%: ${num(r.ci[0], 3)} đến ${num(r.ci[1], 3)})`));
+        g.append(circle(x(r.v), y, r.strong ? "offensive" : "ink", `${r.name}\n${num(r.v, 3)} (95%: ${num(r.ci[0], 3)} đến ${num(r.ci[1], 3)})`));
         g.append(s("text", { x: x(r.ci[1]) + 10, y: y + 5, class: r.strong ? "b" : "" }, num(r.v, 2)));
         if (ref && r === rows[0]) {
-          const bottom = y + (rows.length - 0.5) * (innerWidth < 760 ? 58 : 46);
+          const bottom = y + (rows.length - 0.5) * (innerWidth < 760 ? 58 : 48);
           g.append(s("line", { x1: x(ref[0]), x2: x(ref[0]), y1: 0, y2: bottom, stroke: "var(--muted)", "stroke-width": 1.5, "stroke-dasharray": "6 4" }));
           g.append(s("text", { x: x(ref[0]) + 8, y: 12, class: "m" }, `${ref[1]}: ${num(ref[0], 2)}`));
         }
       },
     });
     by("model-chart").replaceChildren(svg,
-      h("figcaption", {}, "Chấm đỏ là mô hình đang chạy trên trang này."),
+      h("figcaption", {}, "Chấm cam là mô hình đang chạy trên trang này."),
       table(["Mô hình", "Điểm", "Cận dưới", "Cận trên"], rows.map((r) => [r.name, num(r.v, 3), num(r.ci[0], 3), num(r.ci[1], 3)])));
   };
   select.addEventListener("change", draw);
@@ -140,8 +140,7 @@ export function confusionChart(results) {
           `${NAME[label]} được đoán là ${NAME[guess]}\n${num(n)} trong ${num(total)} câu`));
       });
     });
-    by("confusion-chart").replaceChildren(h("div.heat", {}, ...cells),
-      h("figcaption", {}, "Mỗi hàng là 100% số câu của một nhãn thật; cột là nhãn mô hình đoán. Ô đậm trên đường chéo là đoán đúng."));
+    by("confusion-chart").replaceChildren(h("div.heat", {}, ...cells));
   };
   select.addEventListener("change", draw);
   draw();
@@ -157,12 +156,12 @@ export function robustChart(results) {
     draw(g, r, y, x) {
       g.append(s("line", { x1: x(r.a), x2: x(r.b), y1: y, y2: y, stroke: "var(--before)", "stroke-width": 2 }));
       g.append(circle(x(r.a), y, "before", `${r.name}\nDanh sách từ cấm: ${pct(r.a)}`));
-      g.append(circle(x(r.b), y, "pen", `${r.name}\nMô hình web: ${pct(r.b)}`));
-      g.append(s("text", { x: x(r.b) + (r.b >= r.a ? 14 : -14), y: y + 5, "text-anchor": r.b >= r.a ? "start" : "end", class: "b" }, pct(r.b)));
+      g.append(circle(x(r.b), y, "offensive", `${r.name}\nMô hình web: ${pct(r.b)}`));
+      g.append(s("text", { x: x(r.b) + (r.b >= r.a ? 16 : -16), y: y + 5, "text-anchor": r.b >= r.a ? "start" : "end", class: "b" }, pct(r.b)));
     },
   });
   by("robust-chart").replaceChildren(
-    legend([["before", "Danh sách từ cấm", 1], ["pen", "Mô hình đang chạy trên trang này", 1]]), svg,
+    legend([["before", "Danh sách từ cấm"], ["offensive", "Mô hình đang chạy trên trang này"]]), svg,
     h("figcaption", {}, `Tỷ lệ phát hiện trên ${num(results.robustness.n)} câu độc hại của ViHOS test, sau khi bẻ mọi từ bị đánh dấu theo từng kiểu.`),
     table(["Kiểu viết", "Danh sách từ cấm", "Mô hình web"], rows.map((r) => [r.name, pct(r.a), pct(r.b)])));
 }
@@ -200,8 +199,8 @@ export function humanChart(results) {
 export function sourceChart(data) {
   const lines = h("div.lines");
   for (const r of data.sources) lines.append(h("span", {}, r.name), stack(r.counts, r.total, true), h("span.num", {}, num(r.total)));
+  by("source-text").textContent = `${num(data.total)} bình luận có nhãn, từ 11 ứng dụng trên Google Play và 10 video YouTube. Ứng dụng học tiếng nhận nhiều lời khen, còn Grab, Zalo và Shopee nhận nhiều lời nặng. Số bên phải là số bình luận.`;
   by("source-chart").replaceChildren(legend(ORDER.map((l) => [l, NAME[l]])), lines,
-    h("figcaption", {}, `${num(data.total)} bình luận có nhãn, từ 11 ứng dụng trên Google Play và 10 video YouTube. Số bên phải là số bình luận.`),
     table(["Nguồn", ...ORDER.map((l) => NAME[l]), "Tổng"], data.sources.map((r) => [r.name, ...ORDER.map((l) => num(r.counts[l])), num(r.total)])));
 }
 
@@ -210,7 +209,7 @@ export function termsList(data) {
   const button = by("reveal");
   const draw = (open) => box.replaceChildren(...ORDER.map((l) =>
     h("div", {}, h("h4", {}, h("span.dot", { style: `background:var(--${l})` }), NAME[l]),
-      h("ol", {}, ...data.terms[l].map((t) => h("li", {}, open || !t.rude ? t.term : t.masked))))));
+      h("ol", {}, ...data.terms[l].map((t) => h("li", { style: `--c:var(--${l});--z:${(t.z / Math.max(...data.terms[l].map((x) => x.z))) ** 1.6}` }, open || !t.rude ? t.term : t.masked))))));
   button.addEventListener("click", () => {
     const open = button.getAttribute("aria-pressed") !== "true";
     button.setAttribute("aria-pressed", open);

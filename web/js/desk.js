@@ -1,14 +1,15 @@
-// Bàn chấm: ô viết, điểm, lời phê, con dấu và ba cách xem kỹ bài.
+// Bàn chấm: ô viết, điểm, lời phê, 100 chấm và bốn cách xem kỹ bài.
 import { card } from "./card.js";
+import { pile } from "./dots.js";
 import { ask } from "./engine.js";
 import { TRICKS } from "./lab.js";
-import { calm, correct, stamp } from "./pen.js";
-import { NAME, ORDER, dot, h, num, pct } from "./ui.js";
+import { calm, stamp } from "./pen.js";
+import { NAME, ORDER, h, num, pct } from "./ui.js";
 
 const by = (id) => document.getElementById(id);
 const input = by("input");
 const mirror = by("mirror");
-const sheet = mirror.parentElement;
+const hero = by("thu");
 
 const SAMPLES = [
   "App này ngu vl, bug hoài mà không chịu sửa",
@@ -21,19 +22,17 @@ const SAMPLES = [
 
 let model = null;
 let result = null;
-let marks = [];
-let worst = -1;
 let seen = new Set();
+let rain = true; // câu mới thì cả 100 chấm rơi lại từ đầu
 let shownScore = null; // số đang hiện
 let nextScore = null; // số đang chạy tới
 let shownStamp = "";
 
 const bars = Object.fromEntries(ORDER.map((label) => {
-  const fill = h("div.fill", { style: `background:var(--${label});width:0` });
-  const value = h("b", {}, "0%");
-  const row = h("li", {}, h("span", {}, NAME[label]), h("div.track", {}, fill), value);
+  const value = h("b", {}, "–");
+  const row = h("li", { style: `--c:var(--${label})` }, h("span", {}, NAME[label]), value);
   by("bars").append(row);
-  return [label, { row, fill, value }];
+  return [label, { row, value }];
 }));
 
 function remark(r, words) {
@@ -55,24 +54,32 @@ function mark(r) {
     const last = spans.at(-1);
     if (last && t.start <= last.end + 1 && !/\S/.test(r.text.slice(last.end, t.start))) {
       last.end = Math.max(last.end, t.end);
-      last.peak = Math.max(last.peak, t.toxicity);
-    } else spans.push({ start: t.start, end: t.end, peak: t.toxicity });
+    } else spans.push({ start: t.start, end: t.end });
   }
   const parts = [];
   let at = 0;
-  marks = spans.map(({ start, end }) => {
-    const m = h("mark", {}, r.text.slice(start, end));
-    parts.push(r.text.slice(at, start), m);
+  const now = new Set();
+  for (const { start, end } of spans) {
+    const word = r.text.slice(start, end);
+    // Chỉ từ mới bị bắt mới quét màu, nên gõ tiếp không làm cả bài nhấp nháy.
+    parts.push(r.text.slice(at, start), h(seen.has(word) ? "mark" : "mark.fresh", {}, word));
+    now.add(word);
     at = end;
-    return m;
-  });
-  worst = spans.reduce((a, x, i) => (x.peak > 0.85 && (a < 0 || x.peak > spans[a].peak) ? i : a), -1);
+  }
+  seen = now;
   // Ký tự cuối giữ cho dòng mới (vừa bấm Enter) có chiều cao.
   mirror.replaceChildren(...parts, `${r.text.slice(at)}\u200b`);
   return spans.map((x) => r.text.slice(x.start, x.end));
 }
 
-const redPen = () => (seen = correct(by("pen-layer"), sheet, marks, worst, seen));
+const dots = pile(by("dots"), calm);
+
+/** Chữ khổng lồ ở nền và màu nền đổi theo nhãn. */
+function mood(label) {
+  if (hero.dataset.label === label) return;
+  hero.dataset.label = label;
+  by("giant").replaceChildren(...(NAME[label] ? [h("span", {}, NAME[label])] : []));
+}
 
 function showScore(score) {
   const out = by("grade");
@@ -101,16 +108,18 @@ export function grade() {
   const text = input.value;
   if (!model || !text.trim()) {
     mirror.textContent = `${text}\u200b`;
-    marks = [];
     result = null;
-    redPen();
+    seen = new Set();
     if (!model) return;
     by("grade").firstChild.data = "…";
     shownScore = nextScore = null;
     showStamp("");
     by("remark").textContent = "Chờ bài viết.";
     by("masked").textContent = "";
-    for (const b of Object.values(bars)) (b.fill.style.width = "0"), (b.value.textContent = "0%"), (b.row.className = "");
+    for (const b of Object.values(bars)) (b.value.textContent = "–"), (b.row.className = "");
+    mood("none");
+    dots.clear();
+    rain = true;
     return void inspect();
   }
   const t0 = performance.now();
@@ -123,7 +132,9 @@ export function grade() {
     input.setSelectionRange(back, back);
   }
   r.words = mark(r);
-  redPen();
+  mood(r.label);
+  dots.set(r.probabilities, rain);
+  rain = false;
   const score = 10 * (1 - r.toxicity);
   r.score = score;
   r.remark = remark(r, r.words);
@@ -133,7 +144,6 @@ export function grade() {
   by("masked").textContent = r.masked;
   by("speed").textContent = `Chấm trong ${ms < 1 ? "chưa tới 1" : num(ms)} ms`;
   for (const [label, b] of Object.entries(bars)) {
-    b.fill.style.width = `${r.probabilities[label] * 100}%`;
     b.value.textContent = pct(r.probabilities[label]);
     b.row.className = label === r.label ? "top" : "";
   }
@@ -152,10 +162,11 @@ const VIEWS = {
     const r = await ask("influence", text);
     if (!current()) return;
     const removed = new Set();
+    const most = Math.max(0.12, ...r.effects.map(Math.abs));
     const line = h("p.verdict-line", { "aria-live": "polite" });
     const chips = r.words.map((w, i) => {
       const e = r.effects[i];
-      const size = Math.min(1, Math.abs(e) / 0.5);
+      const size = Math.abs(e) / most;
       const chip = h("button.word", { type: "button", "aria-pressed": "false",
         style: `--w:${size.toFixed(2)};--c:var(--${e >= 0 ? "pen" : "clean"})`,
         title: `${e >= 0 ? "Kéo điểm xuống" : "Kéo điểm lên"} ${num(Math.abs(e) * 10, 1)}` }, w.text);
@@ -166,7 +177,7 @@ const VIEWS = {
       });
       return chip;
     });
-    // Hai từ nặng trong cùng một câu che cho nhau, nên thử bỏ cả từ nặng nhất lẫn mọi từ bị gạch chân.
+    // Hai từ nặng trong cùng một câu che cho nhau, nên thử bỏ cả từ nặng nhất lẫn mọi từ bị tô đỏ.
     const top = r.effects.indexOf(Math.max(...r.effects));
     const without = (set) => {
       const rest = r.words.filter((_, i) => !set.has(i)).map((w) => w.text).join(" ");
@@ -186,7 +197,7 @@ const VIEWS = {
       line.replaceChildren(`Khi bỏ ${removed.size} từ đã gạch, bài được `, h("b", {}, `${num(score, 1)} điểm`), ".");
     }
     tell();
-    panel.replaceChildren(h("p.note", {}, "Từ càng đậm càng ảnh hưởng tới điểm: đỏ kéo xuống, xanh kéo lên. Bấm để gạch bỏ thử."), h("div.words", {}, ...chips), line);
+    panel.replaceChildren(h("p.note", {}, "Từ càng to càng ảnh hưởng tới điểm: đỏ kéo xuống, xanh kéo lên. Bấm vào một từ để gạch bỏ thử."), h("div.words", {}, ...chips), line);
   },
 
   async fix(text, current) {
@@ -219,11 +230,11 @@ const VIEWS = {
     const grid = h("div.inside", { style: `--n:${tokens.length}` }, ...tokens.map((t, i) =>
       h(`div.slice${t.flagged ? ".bad" : ""}`, { style: `animation-delay:${i * 45}ms` },
         h("b", {}, t.text),
-        h("div.cells", { "aria-hidden": "true" }, ...channels.map((c) => h("i", { style: `opacity:${(0.07 + 0.93 * Math.max(0, c.v[i])).toFixed(2)}` }))),
+        h("div.cells", { "aria-hidden": "true" }, ...channels.map((c) => h("i", { style: `--v:${(0.14 + 0.86 * Math.max(0, c.v[i])).toFixed(2)}` }))),
         h("div.tube", { "aria-hidden": "true" }, h("i", { style: `height:${(t.toxicity * 100).toFixed(0)}%` })),
         h("span", {}, pct(t.toxicity)))));
     panel.replaceChildren(
-      h("p.note", {}, "Mỗi cột là một từ sau chuẩn hóa. Ô càng đậm thì đặc trưng đó càng mạnh; các đặc trưng do mô hình tự học. Cột dưới cùng là khả năng từ đó độc hại."),
+      h("p.note", {}, "Mỗi cột là một từ sau chuẩn hóa. Chấm càng to thì đặc trưng đó càng mạnh; các đặc trưng do mô hình tự học. Cột dưới cùng là khả năng từ đó độc hại."),
       h("div.table-wrap", { style: "max-height:none" }, grid),
       result.tokens.length > LIMIT ? h("p.note", {}, `Đang hiện ${LIMIT} từ đầu.`) : h("p.verdict-line", {}, "Cộng cả câu: ", ...ORDER.flatMap((l, i) => [i ? ", " : "", `${NAME[l].toLowerCase()} `, h("b", {}, pct(result.probabilities[l]))]), "."));
   },
@@ -280,7 +291,7 @@ input.addEventListener("input", () => {
   frame = requestAnimationFrame(grade);
 });
 by("samples").append(...SAMPLES.map((text) =>
-  h("button", { type: "button", onclick: () => ((input.value = text), (seen = new Set()), grade()) }, text)));
+  h("button", { type: "button", onclick: () => ((input.value = text), (seen = new Set()), (rain = true), grade()) }, text)));
 
 export function flash(button, text, ms = 1600) {
   const old = button.dataset.label ?? (button.dataset.label = button.textContent);
@@ -313,7 +324,7 @@ by("save-card").addEventListener("click", async (e) => {
   const button = e.currentTarget;
   if (!result) return flash(button, "Chưa có bài");
   const blob = await card({ masked: result.masked, score: num(result.score, 1), remark: result.remark.replace(/“([^”]*)”/g, (_, w) => `“${w[0]}${"*".repeat(Math.max(1, w.length - 1))}”`),
-    label: result.label, stamp: by("stamp").firstChild });
+    label: result.label, probabilities: result.probabilities });
   const a = h("a", { href: URL.createObjectURL(blob), download: "phieu-cham.png" });
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
@@ -346,14 +357,11 @@ async function demo(text) {
 export function open(ready) {
   model = ready;
   input.value = shared() || input.value;
-  addEventListener("hashchange", () => shared() && ((input.value = shared()), (seen = new Set()), grade(), scrollTo({ top: 0 })));
+  addEventListener("hashchange", () => shared() && ((input.value = shared()), (seen = new Set()), (rain = true), grade(), scrollTo({ top: 0 })));
   if (calm.matches || scrollY > 200 || input.value) {
     input.value ||= SAMPLES[0];
     grade();
   } else demo(SAMPLES[0]);
-  // Phông viết tay tải xong thì vị trí chữ thay đổi, vẽ lại nét bút cho khớp.
-  new ResizeObserver(redPen).observe(mirror);
-  document.fonts.ready.then(redPen);
 }
 
 mirror.textContent = `${input.value}\u200b`;
